@@ -6,10 +6,9 @@ package net.snowtiger.spliced.search.coursingorder
 
 object OnePartLongSearch extends CoursingOrderSearch
 {
-	val GoodCO = Set("23456", "23564", "24365", "24536", "24653", "25346", "26435",
-		"32465", "34256", "35426", "35642", "42356", "43265", "46532",
-		"52436", "53246", "53462", "54326", "54632", "56234", "56342", "56423",
-		"62345", "62453", "63425", "63542", "64235", "64352", "65243", "65324", "65432").map(CoursingOrder(_))
+	/** The six in-course coursing orders with the least music: average CompLib score over all leads of the JaddLongLength methods */
+	val WorstCO = Set("36452", "25463", "42563", "52643", "26543", "34562").map(CoursingOrder(_))
+	val GoodCO = CoursingOrder.positive.toSet -- WorstCO
 	val OkCO = CoursingOrder.positive
 
 	//val AllCalls = List(Before(), Middle(), Wrong(), Home())
@@ -24,7 +23,8 @@ object OnePartLongSearch extends CoursingOrderSearch
 	def main(args: Array[String])
 	{
 		//searchOneVisitLimitBadCO(Start, Set(Start), Nil, 0)
-		searchOneVisit(Start, Set(Start), Nil)
+		//searchOneVisit(Start, Set(Start), Nil)
+		searchAllGoodCO(Start, Set(Start), Nil)
 		//searchMultiVisit(Start, Map(), Map(), Set(Start), Home(), Nil)
 	}
 
@@ -74,6 +74,39 @@ object OnePartLongSearch extends CoursingOrderSearch
 				else if (nBadCO<MAX_BAD_CO)
 					searchOneVisitLimitBadCO(newCO, found+newCO, call::revCalls, nBadCO+1)
 			}
+		}
+	}
+
+	private lazy val nextGoodCOs = GoodCO.map{(co)=> co -> AllCalls.map(_.permute(co)).filter(GoodCO)}.toMap
+	private lazy val previousGoodCOs = GoodCO.map{(co)=> co -> GoodCO.filter(nextGoodCOs(_).contains(co)).toList}.toMap
+
+	/**
+	 * Finds callings which visit every good coursing order exactly once, and no others. Abandons a calling as soon as it
+	 * leaves some unvisited coursing order with no way in or no way out; without this the search is impracticably slow.
+	 */
+	def searchAllGoodCO(current: CoursingOrder, found: Set[CoursingOrder], revCalls: List[CallType])
+	{
+		def isStillToCome(co: CoursingOrder) = co==End || !found.contains(co)
+
+		for (call <- AllCalls)
+		{
+			val newCO = call.permute(current)
+			def canBeEntered(co: CoursingOrder) = previousGoodCOs(co).exists{(from)=> from==newCO || (from!=current && !found.contains(from))}
+			def canBeLeft(co: CoursingOrder) = nextGoodCOs(co).exists{(to)=> to!=newCO && isStillToCome(to)}
+			def strandsAnotherCO =
+				nextGoodCOs(current).exists{(co)=> co!=newCO && isStillToCome(co) && !canBeEntered(co)} ||
+				previousGoodCOs(newCO).exists{(co)=> !found.contains(co) && !canBeLeft(co)}
+
+			if (newCO==End)
+			{
+				if (found.size==GoodCO.size)
+				{
+					val calls = (call::revCalls).reverse
+					println(""+found.size+" / "+calls.mkString(" ")+" / "+printComp(calls))
+				}
+			}
+			else if (GoodCO.contains(newCO) && !found.contains(newCO) && !strandsAnotherCO)
+				searchAllGoodCO(newCO, found+newCO, call::revCalls)
 		}
 	}
 
