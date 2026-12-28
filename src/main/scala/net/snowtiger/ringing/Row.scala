@@ -71,7 +71,7 @@ case class Row(bells: Seq[Char])
 		bells.zipWithIndex.map((x)=> Math.abs(x._2+1-other.placeOf(getBellNoFor(x._1)))).sum
 	}
 
-	/** Moves bells numbers up (+ve delta) or down (-ve). Row("2134").shift(1) = Row("3254"). */
+	/** Moves bells numbers up (+ve delta) or down (-ve). Row("2134").shift(1) = Row("3245"). */
 	def shift(delta: Int) = Row(bells.map{shiftBell(_, delta)}.mkString)
 	private def shiftBell(bellChar: Char, delta: Int) =
 	{
@@ -311,7 +311,7 @@ object Row
 	def isCoursingPairPrinciple(b1: Int, b2: Int, nbells: Int): Boolean =
 	{
 		if (b1>b2)
-			isCoursingPair(b2, b1, nbells)
+			isCoursingPairPrinciple(b2, b1, nbells)
 		else
 			(b2-b1==2 || (b1==1 && b2==2) || (b1==nbells-1 && b2==nbells))
 	}

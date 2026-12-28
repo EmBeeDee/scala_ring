@@ -41,7 +41,7 @@ case class Perm(val perm: String)
 		if (n==0)
 			new Perm(Row(size))
 		else if (n<0)
-			inverse*n
+			inverse*(-n)
 		else
 		{
 			var perm = this
