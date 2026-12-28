@@ -48,7 +48,7 @@ object Davies10Holdsworth extends SplicedGenerator with SearchDefinitionBase wit
 
 	def scoreFn(comp: Composition) = score1(comp)
 
-	//def generate() = tunnel(this)
+	//def generate() = reanneal(this)
 	def generate() = new MultiMethodGenerator(this, extraMethods).multi(200000)
 	//override def generate() = prettyPrint()
 

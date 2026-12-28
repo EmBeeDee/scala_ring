@@ -44,7 +44,7 @@ object HullMax extends SplicedGenerator with SearchDefinitionBase
 
 	val methods = List(new1, new2, rigel, bristol)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//override val seed = Some("HullMax/RXYZ3.txt")
 	//def generate() = prettyPrint()
 

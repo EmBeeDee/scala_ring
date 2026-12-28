@@ -61,7 +61,7 @@ object MarchbankMajor extends SplicedGenerator with SearchDefinitionBase with St
 
 	//override val seed = Some("T 5120 4-Spliced (Score=33524, COM=98, LR=7, ATW=196, music=637/184/42/42/9/3/49/43/307, LWM=93)  WBWE-E- EWBWW- EAAEA- AEE-WEWBE-W- BWWE-B BBE-BW B- E-WEEW WE-WWWWW W-WA- BAE-A-EAA-WEEWW W-WA- AEE-A-AAAAA-AEEWBE- A(36/103) B(22/77) E(48/168) W(54/289)  (LTLM=11, LA=34, homes=13) ATW")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate(): Unit = onenudge(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()

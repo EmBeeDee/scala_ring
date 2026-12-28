@@ -36,7 +36,7 @@ object BondRoyal extends SplicedGenerator with SearchDefinitionBase
 	//override val seed: Option[String] = Some("T 5072 3-Spliced (Score=3007997, COM=36, LR=9, ATW=243, music=373/12/94/4, LWM=33)  YYYYY-L L- BBBBBBBB- LY-BBYBB-L-B-BBBBBBBB-YB-YYYY-LLL LLLLLL-YYYY-YY-LB- LLLLLLLLL-YYYY YYYYY-L L- BBBBBBBB- LY-BBYBB-L-B-BBBBBBBB-YB-YYYY-LLL LLLLLL-YYYY-YY-LB- LLLLLLLLL-YYYY B(46/130) L(46/88) Y(44/155)  (LTLM=7, LA=21, homes=6) ATW")
 	//override val seed: Option[String] = Some("T 5072 3-Spliced (Score=3003963, COM=38, LR=9, ATW=243, music=373/12/94/4, LWM=33)  YYYYY-L L- BBBBBBBB- LY-BBYBB-L-Y-BBBBBBBB-YB-YYYY-LLL LLLLLL-YYYY-YY-LB- LLLLLLLLL-YYYY YYYYY-L L- BBBBBBBB- LY-BBYBB-L-Y-BBBBBBBB-YB-YYYY-LLL LLLLLL-YYYY-YY-LB- LLLLLLLLL-YYYY B(44/130) L(46/88) Y(46/155)  (LTLM=7, LA=21, homes=6) ATW")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	def scoreFn(comp: Composition) = scoreTweak(comp)

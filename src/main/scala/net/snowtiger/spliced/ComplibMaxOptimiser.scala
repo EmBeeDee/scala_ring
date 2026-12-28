@@ -28,7 +28,7 @@ object ComplibMaxOptimiser extends SplicedGenerator with SearchDefinitionBase
 	val calling = callingReading3Spliced
 	//override val seed = Some("AlanReadingORABS/ORABS.txt")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	val complibMusic = new CompositeMusic(new MusicRun(4), new MusicRun(5), new MusicRun(6), new MusicRun(7), new MusicRun(8), new MusicRun(9), new MusicRun(10), new MusicRun(11), new Music56Rollup(), new Music65Rollup())
 	override lazy val musicDefs = Array(complibMusic, new MusicRun(4), new MusicRun(5), new MusicRun(5), new MusicRun(6), new MusicRun(7), new MusicRun(8), new MusicRun(9), new MusicRun(10), new MusicRun(11), new Music56Rollup(), new Music65Rollup())

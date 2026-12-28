@@ -38,7 +38,7 @@ object PooleHandstrokeHomeRoyal extends SplicedGenerator with SearchDefinitionBa
 	val calling = (if (bellBobbedThroughFirst==2) "MI MI XB XB IV IV BS BS FF " else "FF MI MI XB XB IV IV BS BS ") +
 								(if (secondPlaceFinish) "Wh" else "Hh")
 
-	//def generate() = tunnel(this)
+	//def generate() = reanneal(this)
 	override val seed = Some("PooleHandstrokeHome/pretty8.txt")
 	def generate() = prettyPrint()
 

@@ -71,7 +71,7 @@ object Hull2Royal extends SplicedGenerator with SearchDefinitionBase
 	def scoreFn(comp: Composition) = musicScore(comp)
 
 	//def generate() = prettyPrint()
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = onenudge(this)
 	//def generate() = new MultiMethodGenerator(this, extraMethods).multi(400000)
 

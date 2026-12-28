@@ -69,7 +69,7 @@ object ProjectPickledEgg extends SplicedGenerator with SearchDefinitionBase with
 	val methods = List(cambridge, yorkshire, cornwall, superlative, bristol, lessness)
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0

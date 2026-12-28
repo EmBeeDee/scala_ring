@@ -38,7 +38,7 @@ object PooleASCYMax extends SplicedGenerator with SearchDefinitionBase
 				1*(comp.longestAbsence)-1*comp.leadsToLastMethod -
 				10*comp.leadsWithoutMusic
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	/** Leads in the node passed as a convenience, to avoid cost of regen */

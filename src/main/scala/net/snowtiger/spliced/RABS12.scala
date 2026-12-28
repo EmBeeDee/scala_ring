@@ -93,7 +93,7 @@ object RABS12 extends SplicedGenerator with SearchDefinitionBase
 	val scoreFn = ScoreFactory.levenshteinPartMusicFinder
 
 	//def generate() = onenudge(this)
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	*/
 
 	///*

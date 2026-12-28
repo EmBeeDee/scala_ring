@@ -28,6 +28,6 @@ object Davies10 extends SplicedGenerator with SearchDefinitionBase with NiceMeth
 	override val seed = Some("onepart2\\BCDL.txt")
 	def scoreFn(comp: Composition) = ScoreFactory.musicFinder(comp)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 }

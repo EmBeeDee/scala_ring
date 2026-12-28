@@ -63,7 +63,7 @@ object Nottingham8 extends SplicedGenerator with SearchDefinitionBase with NiceM
 
 	//override val seed: Option[String] = Some("T 5088 7-Spliced (Score=7011772, COM=133, LR=3, ATW=343, music=311/68/65/22/1/1, LWM=64)  C-MBBLM- LL-MBMBL-SAL LASM-LMC-L SM-AS-SS-A-L MA-MDC-D-C-B-CC-SAS-CLA-CLL-SA-SD- B- BLDB-A-D- LALAA- B- SSS-MBMM- LLMBM-MMCB-AL-MDSD-DD-M-AS-DAD-B B- DC-DADBC-LDSA-C-B B- BC-D-AA L-LS- ADBA-DS-B-CCDA-M- DCL- SM-MCLLC M-SC- MCDS-C- LSDA- CDC- A(23/39) B(20/35) C(23/58) D(23/64) L(25/42) M(23/37) S(22/36)  (LTLM=35, LA=41, homes=23) ATW")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0

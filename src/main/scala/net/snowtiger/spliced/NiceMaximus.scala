@@ -107,7 +107,7 @@ object NiceMaximus extends SplicedGenerator with SearchDefinitionBase
 	def scoreFn(comp: Composition) = ScoreFactory.levenshteinPartMusicFinder(comp)
 
 	//def generate() = onenudge(this)
-	//def generate() = tunnel(this)
+	//def generate() = reanneal(this)
 	def generate() = prettyPrint()
 
 	override def acceptSplice(splice: Splice) = splice.methods.size<5 || splice.com<=0

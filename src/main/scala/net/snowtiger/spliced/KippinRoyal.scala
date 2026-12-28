@@ -83,7 +83,7 @@ object KippinRoyal extends SplicedGenerator with SearchDefinitionBase
 				4*(comp.longestAbsence)-8*comp.leadsToLastMethod -
 				1*comp.leadsWithoutMusic
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	override lazy val calls = List(Royal.Bob, Royal.Single, Royal.BigBob)
 

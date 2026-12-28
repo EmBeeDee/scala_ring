@@ -163,7 +163,7 @@ object PPE3Part extends SplicedGenerator with SearchDefinitionBase
 
 	override lazy val musicDefs = Array(new StandardMajorMusic(), new Music56Rollup(), new MusicLB(5), new Music65Rollup(), new MusicQueens(), new MusicQueensRow)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = onenudge(this)
 
 	/** Leads in the node passed as a convenience, to avoid cost of regen */

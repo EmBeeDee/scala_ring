@@ -40,7 +40,7 @@ object PooleJabber2Max extends SplicedGenerator with SearchDefinitionBase
 				1*comp.leadsWithoutMusic -
 				comp.falseScore*45
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = greedy(this)
 	//def generate() = prettyPrint()
 

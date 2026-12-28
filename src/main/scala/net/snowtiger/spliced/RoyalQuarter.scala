@@ -49,7 +49,7 @@ object RoyalQuarter extends SplicedGenerator with SearchDefinitionBase
 
 	//override val seed: Option[String] = Some("T 1320 3-Spliced (Score=3002490, COM=19, LR=9, ATW=152, music=315/16/85/8, LWM=0)  BBBBBBBBB'L' L'B'YBYYLB- L-B-YBBYBB L-B'YBBYB' B(21/252) L(5/14) Y(7/49)  (LTLM=12, LA=12, homes=4, balance=23%)")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	def scoreFn(comp: Composition) = musicScore(comp)
 

@@ -223,7 +223,7 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate(): Unit = onenudge(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()

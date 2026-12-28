@@ -62,5 +62,5 @@ object TrickyOnes extends SplicedGenerator with SearchDefinitionBase
 			filter(methodAssessor.hasNewWork(methods))
 
 	//def generate() = new MultiMethodGenerator(this, extraMethods).multi(100000)
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 }

@@ -37,7 +37,7 @@ object MaxQuarter extends SplicedGenerator with SearchDefinitionBase
 	//val methods = List(snowtiger, barford, lincolnshire, zanussi, superlative, bristol, yorkshire)
 
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	def scoreFn(comp: Composition) = musicScore(comp)
 

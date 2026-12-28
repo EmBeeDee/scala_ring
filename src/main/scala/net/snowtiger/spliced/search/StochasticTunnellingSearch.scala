@@ -3,81 +3,93 @@ package net.snowtiger.spliced.search
 import net.snowtiger.spliced.composition.Composition
 
 import scala.collection.immutable.TreeSet
+import scala.util.Random
 
 /**
+ * Stochastic tunnelling, from "A Stochastic Tunneling Approach for Global Minimization of Complex Potential Energy
+ * Landscapes", W. Wenzel and K. Hamacher, Phys. Rev. Lett. 82, 3003 (1999), https://arxiv.org/abs/physics/9903008.
+ * <p>
+ * Moves are accepted or rejected on a transformed energy, 1-exp(-gamma*(e-bestE)), instead of the energy itself. This is
+ * zero at the best composition found so far, and flattens out towards one for much worse compositions. High barriers
+ * (for example, falseness) therefore cost little more to cross than moderate ones.
+ * <p>
+ * There is no cooling schedule. The inverse temperature beta is adjusted to hold the average transformed energy at
+ * a threshold, which balances local search near the best composition against tunnelling away from it. The paper says to
+ * reduce beta when the average is above the threshold, but that drives the average further away; here beta is increased.
+ *
  * @author mark
+ * @param gamma Sets the scale of the flattening: energies more than a few multiples of 1/gamma above the best look alike.
+ *              Depends on the size of the score differences between compositions.
  */
-
-class StochasticTunnellingSearch(searchDef: SearchDefinition, maxK: Int, timeLimit: Long) extends SimulatedAnnealingSearch(searchDef)
+class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gamma: Double) extends SearchBase(searchDef)
 {
-	def this(searchDef: SearchDefinition) = this(searchDef, 10000000, -1L)
+	def this(searchDef: SearchDefinition) = this(searchDef, 10000000, 1.0/2000)
 
-	//val baseK = 1.2
-	val baseK = 1.5
-	//val baseK = 16.0
-	//val kMult = 1.2
-	//val kMult = 1.4
-	val kMult = 2.0
-	//val kMult = 4.0
+	val tunnellingThreshold = 0.03
+	val movesPerBetaChange = 100
+	val betaFactor = 1.1
+	val movesPerProgressReport = 1000000
 
-	//val baseK = 20.0
-	//val kMult = 1.4
-	//val kMult = 2.0
-
-	var searchHistory: List[SearchHistory] = Nil
-
-
-	override def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
+	def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
 	{
 		val seedComp = sortedSeeds.head
+		out.println("Seeding from: "+seedComp)
 		highestMusicComp = seedComp
 		highestMusic = seedComp.music
-		tunnelSearch(seedComp)
+		search(seedComp, maxMoves)
 	}
 
-	def tunnelSearch(comp: Composition)
+	def search(comp: Composition, kMax: Int) =
 	{
-		out.println("Seeding from: "+comp.toString)
-		val t = System.currentTimeMillis()
-		var newT = t
-		var thisK = baseK
-		var current = comp
-		var nSearches = 0
-
-		while (thisK<maxK && (timeLimit<0 || newT-t < timeLimit))
+		var state = comp
+		var e = energy(state)
+		var best = comp
+		var bestE = e
+		var beta = 1.0
+		var tunnelTotal = 0.0
+		for (k <- 1 to kMax)
 		{
-			val startTime = System.currentTimeMillis()
-			val intK = thisK.toInt
-			val newComp = search(current, intK)
-			val duration = System.currentTimeMillis() - startTime
-			val perfString = " ["+{if (duration==0) "inf" else ""+(intK.toLong*1000/duration)}+" moves/s]"
-			keepBest(newComp)
-			if (newComp.compare(current)<0)
+			for (newState <- randomMoveAllowFalse(state, 0))
 			{
-				out.println("Seeding from new best: "+newComp +perfString)
-				if (out!=System.out)
-					print(".")
-				current = newComp
-				searchHistory = SearchHistory(newComp.score, thisK, 1+nSearches)::searchHistory
-				thisK = baseK
+				val newE = energy(newState)
+				if (acceptMove(tunnelEnergy(e, bestE), tunnelEnergy(newE, bestE), beta))
+				{
+					state = newState
+					e = newE
+					if (newE < bestE)
+					{
+						best = newState.toImmutableComp
+						bestE = newE
+					}
+					keepBest(newState)
+				}
+				else
+				{
+					newState.undoLastReplace()
+				}
 			}
-			else
+			tunnelTotal+= tunnelEnergy(e, bestE)
+			if (k%movesPerBetaChange==0)
 			{
-				thisK*= kMult
-				nSearches+= 1
-				out.println("Score is still "+current.score+", reseeding with k="+thisK+" from "+newComp +perfString)
+				beta = adjustBeta(beta, tunnelTotal/movesPerBetaChange)
+				tunnelTotal = 0.0
 			}
-			newT = System.currentTimeMillis()
+			if (k%movesPerProgressReport==0)
+				out.println("Best after "+k+" moves: "+best)
 		}
+		best
 	}
 
-	override def outputSearchHistory()
-	{
-		if (searchHistory.size==0)
-			println("Search failed to improve score")
-		else
-			println("Search took "+searchHistory.size+" steps to reach best score "+searchHistory.head.score)
-	}
+	def energy(comp: Composition) = -comp.score
 
-	case class SearchHistory(score:Int, k: Double, nSearches: Int)
+	/** Zero at the best energy, approaching one far above it, and negative for a new best */
+	def tunnelEnergy(e: Int, bestE: Int): Double = 1-math.exp(-gamma*(e-bestE))
+
+	def acceptMove(tunnelE: Double, newTunnelE: Double, beta: Double) =
+		newTunnelE<=tunnelE || math.exp(beta*(tunnelE-newTunnelE)) > Random.nextDouble()
+
+	/** Cools when the search is mostly tunnelling, and heats when it is stuck close to the best composition */
+	def adjustBeta(beta: Double, averageTunnelE: Double) =
+		if (averageTunnelE>tunnellingThreshold) beta*betaFactor else beta/betaFactor
+
 }

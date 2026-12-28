@@ -43,7 +43,7 @@ object Reading_ORABS12 extends SplicedGenerator with SearchDefinitionBase
 	val calling = callings(compNum)
 	override val seed = Some("T 5136 6-Spliced (Score=6109902, COM=83, LR=2, ATW=726, music=163/66/24/8/1, LWM=49)  RSAROZSSA-BRR-SRAOSS- ZZ- ORSSZOB-ZZ-AZRZZ A- ZRZOORZ-RZOO-A SSOZ-SZO O- BBOBABOBO-BRSOORZ-BBRZ- SSOBB- ABBRZB-ZSS-RZAAR-BBAB-AARAAOAAR- A(17/40) B(18/38) O(18/26) R(18/10) S(16/27) Z(20/22)  (LTLM=9, LA=29, homes=10) ATW")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	override lazy val musicDefs = Array(new MusicLB(4), new MusicLB(5), new MusicLB(6), new Music56Rollup(), new Music65Rollup())
 

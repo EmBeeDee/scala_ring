@@ -57,7 +57,7 @@ object BradshawMax extends SplicedGenerator with SearchDefinitionBase
 	val methods = List(azura, roaring, bristol, euximoor, jabberwock)
 
 	val calling = callings(compNum)
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	override val seed = Some("BradshawMax/JURBE.txt")
 	//def generate() = prettyPrint()
 

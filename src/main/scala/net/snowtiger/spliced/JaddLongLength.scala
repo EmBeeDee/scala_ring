@@ -170,7 +170,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 	//def generate() = onenudge(this)
-	def generate(): Unit = tunnel(this)
+	def generate(): Unit = reanneal(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()
 	//def generate() = compareCallings()

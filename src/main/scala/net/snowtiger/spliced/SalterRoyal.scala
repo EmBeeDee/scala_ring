@@ -27,7 +27,7 @@ object SalterRoyal extends SplicedGenerator with SearchDefinitionBase
 	//override val seed: Option[String] = Some("T 5000 5-Spliced (Score=5007748, COM=105, LR=2, ATW=405, music=658/179/55/26/10, LWM=21)  BK-KRRTTKRS'B' B-KSBBSK-BBSSS'B'SKBKTSB' R'TRKBKK- KTTTKTS'B'TKRKBKT-SRKSKRS- KRRKSS'RRS'B-SBKTTTK-SBKTRR'TSTR'SSBBS KB'T'RTTRT-SSSRRSB B-TRTTRTR'TRKB'TTSBBS B(24/117) K(24/152) R(24/103) S(26/137) T(27/149)  (LTLM=4, LA=21, homes=14) ATW")
 
 	//def generate() = prettyPrint()
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = genetic(this)
 	//def generate() = new MultiMethodGenerator(this, extraMethods).multi(400000)
 

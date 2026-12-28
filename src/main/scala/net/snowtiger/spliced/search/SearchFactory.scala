@@ -25,6 +25,9 @@ trait SearchFactory
 	def anneal(searchDef: SearchDefinition) =
 		doSearch(new SimulatedAnnealingSearch(searchDef))
 
+	def reanneal(searchDef: SearchDefinition) =
+		doSearch(new RepeatedAnnealingSearch(searchDef))
+
 	def tunnel(searchDef: SearchDefinition) =
 		doSearch(new StochasticTunnellingSearch(searchDef))
 

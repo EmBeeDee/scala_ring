@@ -35,7 +35,7 @@ object PooleRABSMax extends SplicedGenerator with SearchDefinitionBase
 				1*comp.leadsWithoutMusic -
 				comp.falseScore*25
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 }

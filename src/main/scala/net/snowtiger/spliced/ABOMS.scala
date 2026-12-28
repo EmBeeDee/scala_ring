@@ -507,7 +507,7 @@ object ABOMS extends SplicedGenerator with SearchDefinitionBase
 	println("COMP "+compNum)
 
 	val calling = callings(compNum-1)
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = new MultiMethodGenerator(this, extraMethods).multi(400000)
 	//override val seed = Some("BradshawMax/JURBE.txt")
 	//override val seed: Option[String] = Some("T 5088 5-Spliced (Score=5012968, COM=78, LR=4, ATW=605, music=296/142/57/23/6, LWM=23)  GGASAZZGG-AGGO-ZGGGGZSS- AGZ-G-ZSAA-SSZ- ZSAOZA-SAS-OOZZOZZOZ G- SSZ-AO-AASAZAAG-OZOZOOOZO OO- AAAS-OGA-ZAZASZ S-AGGO-OAZAZ-ZSAGG-SSZ- A(25/81) G(19/57) O(18/41) S(18/45) Z(26/72)  (LTLM=12, LA=26, homes=8) ATW")

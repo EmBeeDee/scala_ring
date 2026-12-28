@@ -26,7 +26,7 @@ object AJG_ORABS12 extends SplicedGenerator with SearchDefinitionBase
 	val calling = "HH MM N'W' N'W'WWHH N'W' N'W'W BF'NW II' MMBF'I'B "
 	override val seed = Some("GeorgeSalter_AJG_ORABS/ORABS2.txt")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	override lazy val musicDefs = Array(new MusicLB(4), new MusicLB(5), new MusicLB(6), new Music56Rollup(), new Music65Rollup())

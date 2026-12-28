@@ -110,7 +110,7 @@ object HowesCambridgeBlue extends SplicedGenerator with SearchDefinitionBase wit
 
 	override val seed: Option[String] = Some("T 5088 4-Spliced (Score=4010750, COM=93, LR=8, ATW=196, music=546/118/47/17, LWM=46)  DDSDSDS-TTTT-T BSD-TTB- SS- BT-BT- BT-DSSSDS D-T BB-SSSSS-SS DSDD-SS-BDDB-T B- S-T BT-D- BT-TB- B- DDSSDDS-TBD D-BD-SSSDS D-BBB BBBB-DDDSDD D-BDBSD-BBB BBBB-D- BSBDB-BBB BB-SDSSD D-DSD-T-D- D-T TTTTTT-DDDSDD S-BBTBS-B-SD BT-T B- B(46/226) D(46/125) S(43/166) T(25/29)  (LTLM=12, LA=35, homes=29, balance=54%) ATW")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0
 

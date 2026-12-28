@@ -38,7 +38,7 @@ object OUSRoyal extends SplicedGenerator with SearchDefinitionBase
 	val calling = calling4
 
 	override val seed = Some("ousRoyal/calling4_lowCOM.txt")
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//override val seed = Some("ousRoyal/pretty.txt")
 	//def generate() = prettyPrint()
 

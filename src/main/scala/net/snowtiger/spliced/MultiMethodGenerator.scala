@@ -3,7 +3,7 @@ package net.snowtiger.spliced
 import java.io.{OutputStream, PrintStream}
 
 import net.snowtiger.ringing.NamedMethod
-import net.snowtiger.spliced.search.{ClonedSearchDef, SearchDefinition, StochasticTunnellingSearch}
+import net.snowtiger.spliced.search.{ClonedSearchDef, SearchDefinition, RepeatedAnnealingSearch}
 
 /**
  * @author mark
@@ -30,7 +30,7 @@ class MultiMethodGenerator(val baseDef: SearchDefinition, extraMethods: List[Nam
 
 			val maxTime = maxK*12
 
-			val searcher = new StochasticTunnellingSearch(searchDef, maxK, maxTime)
+			val searcher = new RepeatedAnnealingSearch(searchDef, maxK, maxTime)
 			{
 				override val nCompsToKeep: Int = 1
 			}

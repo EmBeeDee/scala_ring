@@ -43,6 +43,6 @@ object Davies10Mark2 extends SplicedGenerator with SearchDefinitionBase with Nic
 				//sf.atwBoost
 	}
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 }

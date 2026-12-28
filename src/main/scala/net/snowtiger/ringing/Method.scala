@@ -29,7 +29,7 @@ class Method(val nbells: Int, val lead: Seq[PN])
 	def this(nbells: Int, halfLeadPn: Seq[PN], leadHead: PN) = this(nbells, halfLeadPn++((leadHead+:halfLeadPn).reverse.tail))
 	def this(nbells: Int, halfLeadPn: String, leadHead: String) = this(nbells, PN.parse(halfLeadPn, nbells), PN(leadHead))
 
-	override def hashCode() = lead.hashCode()
+	override lazy val hashCode: Int = lead.hashCode()
 
 	/** Equality based on equivalence of place notation - but does not check rotations */
 	override def equals(obj: scala.Any) = obj match

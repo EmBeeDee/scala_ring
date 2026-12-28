@@ -33,7 +33,7 @@ object Pullin8 extends SplicedGenerator with SearchDefinitionBase with NiceMetho
 	// T 5024 8-Spliced (Score=8014166, COM=133, LR=3, ATW=392, music=201/46/59/16/20/10/1/0/1/0, LWM=86)  DKD-SOYESY- YQQYQ-K YDKK-KSOQK-PEPE- KSQDKK-SQ- SEP'SYYQ' OYOYES' YYS'O- YS-KYQQ' QSDQ'SY-OY- OOQSS- OQQD- OYES-ED-EPOD E-YE PES-O PED-E- DEP- OOOSS- POPP-YQ-KY QQYD-DQY- DD- K- D-KKK E-YSEP- E-DEDQ-E-OPPOP D-POP POPE-DE- DD- PS- D(21/31) E(21/29) K(15/23) O(20/19) P(19/31) Q(19/16) S(20/33) Y(22/19)  (LTLM=24, LA=56, homes=28) ATW
 	// T 5056 8-Spliced (Score=8014170, COM=133, LR=3, ATW=392, music=202/46/59/16/20/10/1/0/1/0, LWM=86)  DKD-SOYESY- YQQYQ-K YDKK-KSOQK-PEPE- KSSEDKK-SQ- SEP'SYYQ' OYOYES' YYS'O- YS-KYQQ' QSDQ'SY-OY- OOQSS- OQQD- OYES-ED-EPOD E-YE PES-O PED-E- DEP- OOOSS- POPP-YQ-KY QQYD-DQY- DD- K- D-KKK E-YSEP- E-DEDQ-E-OPPOP D-POP POPE-DE- DD- PS- D(21/31) E(22/30) K(15/23) O(20/19) P(19/31) Q(18/15) S(21/34) Y(22/19)  (LTLM=24, LA=56, homes=28) ATW
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0

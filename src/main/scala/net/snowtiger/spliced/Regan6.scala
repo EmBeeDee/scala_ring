@@ -62,7 +62,7 @@ object Regan6 extends SplicedGenerator with SearchDefinitionBase with StandardMe
 	//val methods = List(superlative, lessness, bristol, cornwall, london, yorkshire)
 	//val methods = List(superlative, cornwall, yorkshire, bristol)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0

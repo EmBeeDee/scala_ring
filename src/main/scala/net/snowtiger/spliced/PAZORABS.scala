@@ -108,7 +108,7 @@ object PAZORABS extends SplicedGenerator with SearchDefinitionBase
 				(if (comp.isAtw) 1000+comp.music(0) else 0)
 
 	//def generate() = onenudge(this)
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	override def acceptSplice(splice: Splice) = splice.methods.size<=8 || splice.com<=0

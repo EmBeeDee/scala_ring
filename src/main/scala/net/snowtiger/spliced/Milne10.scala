@@ -54,5 +54,5 @@ object Milne10 extends SplicedGenerator with SearchDefinitionBase
 	override val seed = Some("pooh\\"+touch._2+".txt")
 	def scoreFn(comp: Composition) = ScoreFactory.atwFinder(comp)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 }

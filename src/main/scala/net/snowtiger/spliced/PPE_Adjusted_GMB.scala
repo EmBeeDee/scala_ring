@@ -200,8 +200,8 @@ object PPE_Adjusted_GMB extends SplicedGenerator with SearchDefinitionBase with 
 
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
-	//def generate() = tunnel(this)
-	def generate(): Unit = tunnel(this)
+	//def generate() = reanneal(this)
+	def generate(): Unit = reanneal(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()
 	//def generate() = compareCallings()

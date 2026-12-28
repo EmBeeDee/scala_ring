@@ -26,7 +26,7 @@ object GunningBristolSixteen extends SplicedGenerator with SearchDefinitionBase
 
 	override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	val single = Call('s', 's', "s", PN("1278"))

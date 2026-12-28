@@ -31,6 +31,6 @@ object RW_PPE_Quarters extends SplicedGenerator with SearchDefinitionBase with N
 
 	override lazy val musicDefs = Array(new StandardMajorMusic(), new Music56Rollup(), new MusicLB(5), new Music65Rollup(), new MusicQueens(), new MusicQueensRow)
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 
 }

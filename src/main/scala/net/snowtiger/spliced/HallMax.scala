@@ -38,7 +38,7 @@ object HallMax extends SplicedGenerator with SearchDefinitionBase
 	//override val seed = Some("maxHall/hall2.txt")
 	//override val seed = Some("maxHall/2part1hall.txt")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	//def scoreFn(comp: Composition) = ScoreFactory.atwFinder(comp)

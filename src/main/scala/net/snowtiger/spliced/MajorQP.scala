@@ -72,7 +72,7 @@ object MajorQP extends SplicedGenerator with SearchDefinitionBase with StandardM
 	}
 	*/
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	def scoreFn(comp: Composition) = ScoreFactory(comp).qpFinder

@@ -29,7 +29,7 @@ object HallRoyal extends SplicedGenerator with SearchDefinitionBase
 
 	//override val seed: Option[String] = Some("T 5120 4-Spliced (Score=4011724, COM=86, LR=3, ATW=322, music=790/585/131/29/15/8, LWM=20)  E-YT- BEY-EEBEEBET-BBYBB-TETTTE T-YYTYYTYY- YBBYBB- BETTY-TY E-YE- ETTEEEB-EEEBETE B(28/171) E(42/386) T(30/158) Y(28/75)  (LTLM=3, LA=17, homes=7)")
 
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = prettyPrint()
 
 	val complibMusic = new CompositeMusic(new MusicRun(4), new MusicRun(5), new MusicRun(6), new MusicRun(7), new MusicRun(8), new MusicRun(9), new Music56Rollup(), new Music65Rollup())

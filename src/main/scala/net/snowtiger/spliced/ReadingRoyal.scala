@@ -36,7 +36,7 @@ object ReadingRoyal extends SplicedGenerator with SearchDefinitionBase
 	//override val seed = Some("AlanReadingRoyal/BIMY2.txt")
 
 	//def generate() = prettyPrint()
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//def generate() = genetic(this)
 	//def generate() = new MultiMethodGenerator(this, extraMethods).multi(400000)
 

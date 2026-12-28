@@ -104,7 +104,7 @@ object OUSRoyal2 extends SplicedGenerator with SearchDefinitionBase
 	override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 	override val seed = Some("ousRoyal2/BRST.txt")
-	def generate() = tunnel(this)
+	def generate() = reanneal(this)
 	//val seed = Some("ousRoyal/pretty.txt")
 	//def generate() = prettyPrint()
 
