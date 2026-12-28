@@ -239,15 +239,17 @@ class Tables(searchDef: SearchDefinition)
 		def generateAllNodes()
 		{
 			var progress = new TableBuildProgress(1000, out)
+			var nGenerated = 0
 			for (compNode <- compPlan.calling; splices <- splices(compNode.nodeType))
 			{
 				val node = nodeTable.getExisting( NodeImpl(compNode.startLH, compNode.nodeType, splices) )
 				if (!node.isInTable)
 					addToTable(node)
+				nGenerated+= 1
 				progress.emit
 			}
 			out.println()
-			out.println(nodeTable.size+" nodes included in table")
+			out.println(nodeTable.size+" usable nodes, from "+nGenerated+" generated")
 		}
 
 		time("Node build", generateAllNodes())
@@ -387,7 +389,8 @@ class Tables(searchDef: SearchDefinition)
 	 * composition; in other words, nodes which can never be used. There are surprisingly many of these in most
 	 * composition plans. After the first pruning pass it may be that, because there are fewer alternatives in a given
 	 * position, there are now new nodes elsewhere which are false with that position; hence we repeat the pruning
-	 * operation until no more nodes are pruned.
+	 * operation until no more nodes are pruned. Each pass only needs to check against the positions which lost alternatives
+	 * in the pass before.
 	 * <p>
 	 * Note that this algorithm was impracticably slow to start with: a typical composition plan might have a total of
 	 * one million nodes, so in theory 1 trillion operations to check them all against each other. However by grouping
@@ -397,14 +400,12 @@ class Tables(searchDef: SearchDefinition)
 	 */
 	def pruneNodes()
 	{
-		var totalNodesPruned = 0
-		var stillPruning = true
-		while (stillPruning)
-		{
-			val nPruned = pruneNodesIteration()
-			totalNodesPruned+= nPruned
-			if (nPruned==0) stillPruning=false
-		}
+		def countAlternatives = nodeAlternatives.values.map{_.size}.sum
+		val nBefore = countAlternatives
+		var changedLHs = compPlan.calling.map{_.startLH}.toList.distinct
+		while (!changedLHs.isEmpty)
+			changedLHs = pruneNodesIteration(changedLHs)
+		val totalNodesPruned = nBefore-countAlternatives
 		out.println("Total of "+totalNodesPruned+" nodes removed, "+nodeAlternatives.values.map{_.size}.sum+" remaining")
 		assert(nodeAlternatives.values.forall(!_.isEmpty), "No possible alts for nodes "+nodeAlternatives.filter{_._2.isEmpty}.map{_._1})
 	}
@@ -412,18 +413,42 @@ class Tables(searchDef: SearchDefinition)
 	val callingMethodSet = Set(searchDef.getCallingMethod)
 	def inSeed(node: Node) = node.methodsUsed==callingMethodSet
 
-	def pruneNodesIteration() =
+	/** The alternatives at one position of the composition, for checking nodes from other positions against */
+	private class PrunePosition(lh: Row)
 	{
-		// Form tree of leads for each node type - must redo this for each iteration, as altNode lists get smaller
-		def makeLeadTree(lh: Row) = new LeadTree(nodeAlternatives(lh).map{(node)=> nodeLeads(node.n)}.toList)
-		val leadTrees = Map[Row,LeadTree]() ++ compPlan.calling.map{(n)=> (n.startLH, makeLeadTree(n.startLH))}
+		private val leadTree = new LeadTree(nodeAlternatives(lh).map{(node)=> nodeLeads(node.n)}.toList)
+		/** Leads of the last alternative found to be true. Often true against the next node too, which saves a search. */
+		private var lastTrueLeads: Option[List[Int]] = None
+
+		def allFalse(node: Node): Boolean =
+		{
+			if (lh==node.startLH || lastTrueLeads.exists{ _.forall{!node.falseLeads.contains(_)} })
+				false
+			else
+			{
+				val trueLeads = leadTree.findTrue(node)
+				if (trueLeads.isDefined)
+					lastTrueLeads = trueLeads
+				trueLeads.isEmpty
+			}
+		}
+	}
+
+	/** Prunes nodes which are false with every alternative at any one of the given positions; returns the positions which lost nodes. */
+	private def pruneNodesIteration(checkLHs: List[Row]): List[Row] =
+	{
+		val positions = checkLHs.map{ new PrunePosition(_) }
+		// If one node is false against a position, the next one often is too, so try that position first
+		var lastFalse = positions.head
 
 		def isInevitablyFalse(node: Node) =
-		{
-			def canBeTrue(lh: Row) = lh==node.startLH || leadTrees(lh).canBeTrue(node)
-			compPlan.calling.exists{(n)=> ! canBeTrue(n.startLH)}
-		}
+			lastFalse.allFalse(node) || (positions.find{_.allFalse(node)} match
+			{
+				case Some(position) => lastFalse = position; true
+				case None => false
+			})
 
+		var prunedLHs = List[Row]()
 		var totalNodesPruned = 0
 		for (compNode <- compPlan.calling)
 		{
@@ -434,11 +459,14 @@ class Tables(searchDef: SearchDefinition)
 			val nRemoved = alts.size-trueAlts.size
 			totalNodesPruned+= nRemoved
 			if (nRemoved>0)
+			{
 				nodeAlternatives+= lh->trueAlts
+				prunedLHs::= lh
+			}
 			//out.println(" "+nRemoved+" nodes pruned, "+trueAlts.size+" remaining.")
 		}
 		out.println(totalNodesPruned+" nodes pruned in this iteration")
-		totalNodesPruned
+		prunedLHs
 	}
 
 	def rankNode(node: Node)
@@ -496,12 +524,24 @@ class Tables(searchDef: SearchDefinition)
 			headTree.map{ case (lead, xs)=> (lead, new LeadTree(xs.map{_.tail})) }.toArray
 		}
 
-		def canBeTrue(node: Node): Boolean =
+		/** Finds the leads of an alternative in this tree which is true against the given node, if there is one */
+		def findTrue(node: Node): Option[List[Int]] =
 		{
 			if (leaves.isEmpty)
-				true
+				Some(Nil)
 			else
-				leaves.exists{(x)=> !node.falseLeads.contains(x._1) && x._2.canBeTrue(node)}
+			{
+				var found: Option[List[Int]] = None
+				var i = 0
+				while (found.isEmpty && i<leaves.length)
+				{
+					val (lead, tree) = leaves(i)
+					if (!node.falseLeads.contains(lead))
+						found = tree.findTrue(node).map{lead::_}
+					i+= 1
+				}
+				found
+			}
 		}
 
 		def nFalse(node: Node): Int =
