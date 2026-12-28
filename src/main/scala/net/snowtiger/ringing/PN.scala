@@ -94,7 +94,7 @@ case class PN(pn: String)
 				case _ => cur = place :: cur
 			}
 		addConsec()
-		buf.reverse.toList
+		buf.toList
 	}
 
 	def nConsecutives: Int = consecutives.map(_.nPlaces-1).sum
