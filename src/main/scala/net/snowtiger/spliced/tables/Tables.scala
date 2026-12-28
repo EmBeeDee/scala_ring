@@ -135,7 +135,7 @@ class Tables(searchDef: SearchDefinition)
 	 */
 	private def buildLeadFalse()
 	{
-		var progress = new TableBuildProgress(10, out)
+		var progress = new TableBuildProgress(100, out)
 
 		def genPlainCourse(startLH: Row, revLHs: List[Row], method: NamedMethod): List[Lead] =
 		{
@@ -238,7 +238,7 @@ class Tables(searchDef: SearchDefinition)
 	{
 		def generateAllNodes()
 		{
-			var progress = new TableBuildProgress(1000, out)
+			var progress = new TableBuildProgress(10000, out)
 			var nGenerated = 0
 			for (compNode <- compPlan.calling; splices <- splices(compNode.nodeType))
 			{
@@ -441,12 +441,17 @@ class Tables(searchDef: SearchDefinition)
 		// If one node is false against a position, the next one often is too, so try that position first
 		var lastFalse = positions.head
 
+		val progress = new TableBuildProgress(5000, out)
+
 		def isInevitablyFalse(node: Node) =
+		{
+			progress.emit
 			lastFalse.allFalse(node) || (positions.find{_.allFalse(node)} match
 			{
 				case Some(position) => lastFalse = position; true
 				case None => false
 			})
+		}
 
 		var prunedLHs = List[Row]()
 		var totalNodesPruned = 0
