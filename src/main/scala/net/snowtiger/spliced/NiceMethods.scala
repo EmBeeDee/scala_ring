@@ -16,7 +16,7 @@ trait NiceMethods
 
 	// Used in both Davies10 and RobSpecial
 	val bristol = NamedMethod("Bristol", 8, "-58-14.58-58.36.14-14.58-14-18", "18")				// mx, cps
-	val cornwall = NamedMethod("Cornwall", 8, "-56-14-56-38-14-58-14-58", "18")						// l, cps
+	val cornwall = NamedMethod("O Cornwall", 8, "-56-14-56-38-14-58-14-58", "18")						// l, cps
 	val venusium = NamedMethod("Venusium", 8, "-56-14.56-58.36-14-58-36-18", "18")				// j, G
 
 	// Used in GriffithsMajor

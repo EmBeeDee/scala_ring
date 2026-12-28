@@ -97,6 +97,8 @@ case class PN(pn: String)
 		buf.reverse.toList
 	}
 
+	def nConsecutives: Int = consecutives.map(_.nPlaces-1).sum
+
 	/** Returns true if the pair (lowPlace, lowPlace+1) are allowed to swap */
 	def allowsSwap(lowPlace: Int) =
 	{

@@ -1,7 +1,7 @@
 package net.snowtiger.spliced.tables
 
 import net.snowtiger.ringing.{Method, NamedMethod, Row}
-import net.snowtiger.spliced.composition.{Call, NodeType, _}
+import net.snowtiger.spliced.composition._
 import net.snowtiger.spliced.search.SearchDefinition
 
 import scala.collection.immutable.TreeSet
@@ -144,11 +144,11 @@ class Tables(searchDef: SearchDefinition)
 		}
 
 		for (compNodeHead <- compPlan.nodeStartLeads; method <- methods)
-			genPlainCourse(compNodeHead, List(compNodeHead), method).foreach{ (l)=> addLead(l); progress.emit }
+			genPlainCourse(compNodeHead, List(compNodeHead), method).foreach{ (l)=> addLead(l, true); progress.emit }
 		// Must also add the excluded leads, in order to generate cross-falseness against the desired leads
 		for (lead <- compPlan.excludedLeads)
 		{
-			addLead(lead);
+			addLead(lead, false);
 			compPlan.excludedMusic = compPlan.excludedMusic + lead.music
 			progress.emit
 		}
@@ -170,14 +170,18 @@ class Tables(searchDef: SearchDefinition)
 		methodLeadCounts.clear()
 	}
 
-	def addLead(lead: Lead)
+	/** Normally when adding a lead, we calculate its rows for each part in a multipart.
+	 *  However this method is also called for "excluded leads", which are <em>not</em>
+	 *  assumed to be present in each part. */
+	def addLead(lead: Lead, multiPart: Boolean)
 	{
 		if (!leadRows.contains(lead))
 		{
 			// Generate rows for lead for all parts, and calculate music
 			lead.music = new MusicCount(compPlan.musicDefs)
 			var rowsPerPart = List[List[Row]]();
-			for (lh <- compPlan.permuteByPartEnds(lead.startLH))
+			val lhs = if (multiPart) compPlan.permuteByPartEnds(lead.startLH) else List(lead.startLH)
+			for (lh <- lhs)
 			{
 				val buf = ListBuffer[Row]()
 				lead.method.generateLead(lh, buf)

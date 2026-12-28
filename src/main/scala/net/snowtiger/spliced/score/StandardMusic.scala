@@ -2,6 +2,7 @@ package net.snowtiger.spliced.score
 
 import net.snowtiger.ringing.{CompositeMusic, Music, Row}
 import net.snowtiger.spliced.StandardMethods
+import net.snowtiger.spliced.score.SpecialRows.{queens, reverseWaterfall, waterfall}
 
 object StandardMusic extends StandardMethods
 {
@@ -10,7 +11,12 @@ object StandardMusic extends StandardMethods
 		val m = new MusicCompLib
 		val rows = lessness.generateFullCourse(Row(8))
 		println(rows.map(m.countMusic).sum)
+		println()
+		println("Queens: "+queens(8))
+		println("Waterfall: "+waterfall(8))
+		println("Reverse Waterfall: "+reverseWaterfall(8))
 	}
+
 }
 
 /**
@@ -36,11 +42,27 @@ class Music4Course extends Music
 		val back4 = List(row.placeOf(n-3), row.placeOf(n-2), row.placeOf(n-1), row.placeOf(n))
 		val lowestPlace = back4.min
 		val back4Shifted = back4.map{_ - lowestPlace}
-		if (back4Shifted==tittumsUp || back4Shifted==tittumsDown || back4Shifted==pbUp || back4Shifted==pbDown)
-			1
-		else
-			0
+		scoreIfTrue(back4Shifted==tittumsUp || back4Shifted==tittumsDown || back4Shifted==pbUp || back4Shifted==pbDown)
 	}
+	override def name: String = "4course"
+}
+
+class Music3Course extends Music
+{
+	val tittumsUp = List(0,2,4)
+	val tittumsDown = tittumsUp.reverse
+	val pbUp = List(0,4,2)
+	val pbDown = pbUp.reverse
+
+	def countMusic(row: Row) =
+	{
+		val n = row.nbells
+		val back3 = List(row.placeOf(n-2), row.placeOf(n-1), row.placeOf(n))
+		val lowestPlace = back3.min
+		val back3Shifted = back3.map{_ - lowestPlace}
+		scoreIfTrue(back3Shifted==tittumsUp || back3Shifted==tittumsDown || back3Shifted==pbUp || back3Shifted==pbDown)
+	}
+	override def name: String = "3course"
 }
 
 /**
@@ -63,22 +85,58 @@ class Music56Rollup extends Music
 		m
 	}
 
+	override def name: String = "56s"
 }
 
-/**
- * Also works with higher stages.  Counts runs 657-n off the back ascending only.
- */
 class Music65Rollup extends Music
 {
 	def countMusic(row: Row) =
 	{
 		val n = row.nbells
+		scoreIfTrue(row.bellAt(5)==6 && row.bellAt(6)==5 && row.bellAt(7)==7 && ascendingRun(row, 7, n))
+	}
+	override def name: String = "65s"
+}
+
+
+/**
+ * Also works with higher stages.  Counts runs 5-n front and back, ascending only
+ */
+class MusicComplib56Rollup extends Music
+{
+	def countMusic(row: Row) =
+	{
+		val n = row.nbells
 		var m = 0
-		if (row.bellAt(5)==6 && row.bellAt(6)==5 && row.bellAt(7)==7 && ascendingRun(row, 7, n))
+		if (row.bellAt(5)==5 && ascendingRun(row, 5, n))
+			m+= 1
+		else if (row.bellAt(1)==5 && ascendingRun(row, 1, n-4))
 			m+= 1
 		m
 	}
+
+	override def name: String = "complib56s"
 }
+
+/**
+ * Also works with higher stages.  Counts 6578... front and back, ascending only
+ */
+class MusicComplib65Rollup extends Music
+{
+	def countMusic(row: Row) =
+	{
+		val n = row.nbells
+		var m = 0
+		if (row.bellAt(5)==6 && row.bellAt(6)==5 && row.bellAt(7)==7  && ascendingRun(row, 7, n))
+			m+= 1
+		else if (row.bellAt(1)==6 && row.bellAt(2)==5 && row.bellAt(3)==7 && ascendingRun(row, 3, n-4))
+			m+= 1
+		m
+	}
+
+	override def name: String = "complib56s"
+}
+
 
 /** Counts CRUs at the back. Works on Major and higher even stages. */
 class MusicCRU extends Music
@@ -88,14 +146,12 @@ class MusicCRU extends Music
 	def countMusic(row: Row) =
 	{
 		val n = row.nbells
-		var m = 0
-		if (combinationBells(row.bellAt(5)) && combinationBells(row.bellAt(6)) && row.bellAt(7)==7 && ascendingRun(row, 7, n))
-			m+= 1
-		m
+		scoreIfTrue(combinationBells(row.bellAt(5)) && combinationBells(row.bellAt(6)) && row.bellAt(7)==7 && ascendingRun(row, 7, n))
 	}
+	override def name: String = "cru"
 }
 
-/** Counts forward CRUs at the front, a la CompLib. Works on Major and higher even stages. */
+/** Counts forward CRUs at the front, a la CompLib. These literally go e.g. 4678xxxx. Works on Major and higher even stages. */
 class MusicCRUFront extends Music
 {
 	val combinationBells = Set(4,5,6)
@@ -104,10 +160,9 @@ class MusicCRUFront extends Music
 	{
 		val n = row.nbells
 		var m = 0
-		if (combinationBells(row.bellAt(1)) && combinationBells(row.bellAt(2)) && row.bellAt(3)==7 && ascendingRun(row, 3, n-4))
-			m+= 1
-		m
+		scoreIfTrue(combinationBells(row.bellAt(1)) && combinationBells(row.bellAt(2)) && row.bellAt(3)==7 && ascendingRun(row, 3, n-4))
 	}
+	override def name: String = "frontcru"
 }
 
 /** Counts combinations of the back four bells, front or back */
@@ -124,6 +179,7 @@ class MusicBack4Combinations extends Music
 			m+= 1
 		m
 	}
+	override def name: String = "back4combs"
 }
 
 /** Counts back-4 and "named change" combinations scored by CompLib. Only works on 8 bells! */
@@ -140,6 +196,7 @@ class MusicCompLibMajorCombinations extends Music
 	val r3578 = Row("3578")
 	val r3468 = Row("3468")
 	val r2468 = Row("2468")
+	val r1357 = Row("1357")
 
 	def countMusic(row: Row) =
 	{
@@ -148,27 +205,33 @@ class MusicCompLibMajorCombinations extends Music
 		var m = 0
 		val frontFour = row.extract(1,4)
 		val backFour = row.extract(5,8)
-		// Note many are double-counted by CompLib
-		m+= 2*scoreMatch(backFour, r7568)
-		m+= 2*scoreMatch(backFour, r5768)
+		// Note some rows are double-counted by CompLib, under "5678 combinations" and "Combinations from named rows"
 		m+= scoreMatch(backFour, r5678)
-		m+= scoreMatch(backFour, r8765)
-		m+= scoreMatch(backFour, r7658)
+		m+= scoreMatch(backFour, r6578)
+		m+= 2*scoreMatch(backFour, r7568)
+		m+= 2*scoreMatch(backFour, r7658)
+		m+= 2*scoreMatch(backFour, r8765)
+		m+= scoreMatch(backFour, r5768)
+
 		m+= scoreMatch(backFour, r7468)
 		m+= scoreMatch(backFour, r3478)
 		m+= scoreMatch(backFour, r3578)
 		m+= scoreMatch(backFour, r3468)
 		m+= scoreMatch(backFour, r2468)
-		m+= 2*scoreMatch(frontFour, r6578)
+		m+= scoreMatch(backFour, r1357)
+
 		m+= scoreMatch(frontFour, r5678)
+		m+= scoreMatch(frontFour, r6578)
 		m+= scoreMatch(frontFour, r8765)
 		m+= scoreMatch(frontFour, r7568)
 		m+= scoreMatch(frontFour, r7658)
-		m+= scoreMatch(frontFour, r5768)
+
+		// "Tittums"
 		if (row.bellAt(2)==5 && row.bellAt(4)==6 && row.bellAt(6)==7 && row.bellAt(8)==8)
 			m+= 1
 		m
 	}
+	override def name: String = "complibmajor"
 }
 
 class MusicNearMiss extends Music
@@ -178,11 +241,31 @@ class MusicNearMiss extends Music
 		val rounds = Row(row.nbells)
 		val matches = rounds.bells.zip(row.bells).map((p)=> p._1==p._2)
 		val nonMatches = matches.dropWhile(_==true).reverse.dropWhile(_==true)
-		if (nonMatches.size==2)
-			1
+		scoreIfTrue(nonMatches.size==2)
+	}
+	override def name: String = "nearmisses"
+}
+
+/** This is a Complib metric; counts certain rows with more than one pair swapped; only valid on 8 bells */
+class MusicCombinationNearMiss extends Music
+{
+	override def countMusic(row: Row) =
+	{
+		if (row.nbells==8)
+			scoreMatch(row, Row("12346587"))+
+				scoreMatch(row, Row("12354768"))+
+				scoreMatch(row, Row("12435687"))+
+				scoreMatch(row, Row("12436578"))+
+				scoreMatch(row, Row("12436587"))+
+				scoreMatch(row, Row("13245768"))+
+				scoreMatch(row, Row("13254768"))+
+				scoreMatch(row, Row("21345687"))+
+				scoreMatch(row, Row("21346587"))+
+				scoreMatch(row, Row("21436587"))
 		else
 			0
 	}
+	override def name: String = "combinationnearmisses"
 }
 
 /** Counts runs of the given length, either ascending or descending and front or back */
@@ -201,48 +284,43 @@ class MusicRun(runLength: Int) extends Music
 				m+= 1
 		m
 	}
+	override def name: String = runLength+"runs"
 }
 
-/** Counts all runs, from minRunLength up to nbells, adds them all together */
+/** Counts all runs, from minRunLength up to nbells, adds them all together.
+ *  Unlike CompLib's run counts, this does include rounds and backrounds, however since CompLib
+ *  counts those separately as named changes, it's all the same in the end. */
 class MusicMultiRun(val minRunLength: Int) extends Music
 {
 	val runCounters = (minRunLength to 20).map(new MusicRun(_)).toList
 
 	override def countMusic(row: Row) =
 		runCounters.take(row.nbells-minRunLength+1).map(_.countMusic(row)).sum
+
+	override def name: String = "multiruns"
 }
 
 /** Tries to replicate CompLib music scores, including internal runs of n-4 bells or more,
-	* plus CRUs and back bell combinations on eight bells. Doesn't include many named changes. */
+	* plus CRUs and back bell combinations on eight bells. Doesn't include many named changes, or any wraps, so
+  * on a typical Major composition may be 10 points or so too low. */
 class MusicCompLib extends Music
 {
-	val common = new CompositeMusic(new MusicMultiRun(4), new Music56Rollup, new Music65Rollup, new MusicNearMiss,
-		new MusicQueensRow, new MusicTittumsRow, new MusicKingsRow)
-	val major = new CompositeMusic(new MusicCRU, new MusicCRUFront, new MusicCompLibMajorCombinations)
+	val common = new CompositeMusic(new MusicMultiRun(4), new MusicComplib56Rollup, new MusicComplib65Rollup,
+		new MusicNearMiss, new MusicQueensRow, new MusicTittumsRow, new MusicKingsRow, new MusicWaterfall)
+	val major = new CompositeMusic(new MusicCRU, new MusicCRUFront, new MusicCompLibMajorCombinations, new MusicCombinationNearMiss)
 
 	override def countMusic(row: Row) = common.countMusic(row) + countStageSpecific(row)
 
 	def countStageSpecific(row: Row): Int =
 	{
 		val nbells = row.nbells
-		val multiRunInternal = new MusicMultiRun(nbells-4)
-		var score = countInternalMusic(row, multiRunInternal)
 		if (nbells==8)
-			score+= major.countMusic(row)
-		score
-	}
-
-	protected def countInternalMusic(row: Row, runCounter: MusicMultiRun): Int =
-	{
-		if (row.nbells-2>=runCounter.minRunLength)
-		{
-			val internalRow = row.extract(2,row.nbells-1)
-			runCounter.countMusic(internalRow) + countInternalMusic(internalRow, runCounter)
-		}
+			major.countMusic(row)
 		else
 			0
 	}
 
+	override def name: String = "complib"
 }
 
 /** Counts runs including those split by a cyclic row such as (on eight) 43287651. Ignores the treble (but not completely...). */
@@ -251,6 +329,7 @@ class MusicCyclicRun(runLength: Int) extends MusicRun(runLength)
 	override protected def isSucceedingBell(row: Row, placeOfSmaller: Int, placeOfBigger: Int) =
 		super.isSucceedingBell(row, placeOfSmaller, placeOfBigger) ||
 				(row.bellAt(placeOfSmaller)==row.nbells && row.bellAt(placeOfBigger)==2)
+	override def name: String = "cyclicruns"
 }
 
 class MusicAscendingRunTenorBehind(runLength: Int, finishingBell: Int) extends Music
@@ -260,11 +339,10 @@ class MusicAscendingRunTenorBehind(runLength: Int, finishingBell: Int) extends M
 		val n = row.nbells
 		if (row.bellAt(n)!=n || row.bellAt(n-1)!=finishingBell)
 			0
-		else if (descendingRun(row, n-runLength, n-1))
-			1
 		else
-			0
+			scoreIfTrue(descendingRun(row, n-runLength, n-1))
 	}
+	override def name: String = "ascendingruntotenor"
 }
 
 class MusicLB(runLength: Int, maxBell: Int) extends Music
@@ -284,6 +362,7 @@ class MusicLB(runLength: Int, maxBell: Int) extends Music
 			m+= 1
 		m
 	}
+	override def name: String = "lb"
 }
 
 /**
@@ -306,14 +385,16 @@ class MusicQueens extends Music
 			good = good && (b1==n-6 || b1==n-5)
 		else if (n>8)
 			good = good && b1==n-6
-		if (good) 1 else 0
+		scoreIfTrue(good)
 	}
+	override def name: String = "queens"
 }
 
 /** Count actual queens row */
 class MusicQueensRow extends Music
 {
 	def countMusic(row: Row) = scoreMatch(row, SpecialRows.queens(row.nbells))
+	override def name: String = "queens"
 }
 
 class MusicWhittingtonsRow extends Music
@@ -325,17 +406,32 @@ class MusicWhittingtonsRow extends Music
 		assert(row.nbells == 8, "Whittingtons only defined on 8")
 		scoreMatch(row, whittingtons8)
 	}
+
+	override def name: String = "whittingtons"
 }
 
 /** Count actual kings row */
 class MusicKingsRow extends Music
 {
 	def countMusic(row: Row) = scoreMatch(row, SpecialRows.kings(row.nbells))
+
+	override def name: String = "kings"
 }
 
 class MusicTittumsRow extends Music
 {
 	def countMusic(row: Row) = scoreMatch(row, SpecialRows.tittums(row.nbells))
+
+	override def name: String = "tittums"
+}
+
+/** Counts both 87123456 and "reverse waterfall", 65432178, on eight and higher numbers */
+class MusicWaterfall extends Music
+{
+	def countMusic(row: Row) = scoreMatch(row, SpecialRows.waterfall(row.nbells)) +
+			scoreMatch(row, SpecialRows.reverseWaterfall(row.nbells))
+
+	override def name: String = "waterfall"
 }
 
 /** Counts +1 for rows which are handstroke or backstroke leads of Plain Bob at the same stage. */
@@ -343,15 +439,14 @@ class MusicPlainCourseLeads extends Music
 {
 	override def countMusic(row: Row) =
 	{
-		if (row.bellAt(1)==1 && row.isPlainBob)
-			1
-		else
-			0
+		scoreIfTrue(row.bellAt(1)==1 && row.isPlainBob)
 	}
+	override def name: String = "plaincourse"
 }
 
 object SpecialRows
 {
+
 	def queens(n: Int) =
 	{
 		var queens: List[Int] = Nil
@@ -382,5 +477,17 @@ object SpecialRows
 			revTittums = (i+halfN)::i::revTittums
 		val tittums = Row(revTittums.reverse)
 		tittums
+	}
+
+	/** This is GACJ/Complib one: 87123456 on 8, similar for higher numbers; not defined on less than 6. */
+	def waterfall(n: Int) = {
+		val bells = (n to 7 by -1).toList ++ (1 to 6).toList
+		Row(bells)
+	}
+
+	/** This is GACJ/Complib one: 65432178 on 8, similar for higher numbers; not defined on less than 6. */
+	def reverseWaterfall(n: Int) = {
+		val bells = (6 to 1 by -1).toList ++ (7 to n).toList
+		Row(bells)
 	}
 }

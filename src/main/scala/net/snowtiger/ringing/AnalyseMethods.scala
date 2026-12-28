@@ -10,8 +10,25 @@ object AnalyseMethods
 {
 	def main(args: Array[String]): Unit =
 	{
+		analyseRoyal()
+		//analyseMax()
+	}
+
+	def analyseMax() {
 		val nbells = 12
 		val methods = /*MethodLibrary.surpriseLibraries.getLibrary(nbells).methods ++ */MethodLibrary.delightLibraries.getLibrary(nbells).methods
+		val analyser = AnalyseMethods(methods)
+		println("Best course-4: ")
+		analyser.printBestCoursingFour(40)
+		println
+		println("Most interesting: ")
+		analyser.printMostInterestingMax(20)
+	}
+
+	def analyseRoyal() {
+		val nbells = 10
+		val methods = (MethodLibrary.surpriseLibraries.getLibrary(nbells).methods ++
+				MethodLibrary.delightLibraries.getLibrary(nbells).methods).filter(m=> m.lhGroup=="d1" || m.lhGroup=="e")
 		val analyser = AnalyseMethods(methods)
 		println("Best course-4: ")
 		analyser.printBestCoursingFour(40)

@@ -1,6 +1,6 @@
 package net.snowtiger.spliced
 
-import net.snowtiger.ringing.{CompositeMusic, Music, NamedMethod, Row}
+import net.snowtiger.ringing.{CompositeMusic, NamedMethod, Row, UnnamedMusic}
 import net.snowtiger.spliced.composition._
 import net.snowtiger.spliced.generator.SplicedGenerator
 import net.snowtiger.spliced.score._
@@ -93,7 +93,7 @@ object GunningMax extends SplicedGenerator with SearchDefinitionBase
 
 	private def goodNode(node: Node) = node.leadsWithoutMusic==0
 
-	class Music7890ETOffFront extends Music
+	class Music7890ETOffFront extends UnnamedMusic
 	{
 		def countMusic(row: Row) =
 		{

@@ -1,6 +1,6 @@
 package net.snowtiger.spliced
 
-import net.snowtiger.ringing.{Music, NamedMethod, Row}
+import net.snowtiger.ringing.{NamedMethod, Row, UnnamedMusic}
 import net.snowtiger.spliced.composition.{Composition, Major}
 import net.snowtiger.spliced.generator.SplicedGenerator
 import net.snowtiger.spliced.score._
@@ -22,15 +22,18 @@ object Nottingham8 extends SplicedGenerator with SearchDefinitionBase with NiceM
 
 	val calling_r3 = 			"MH IBF WWM FWWW IF IWWW BWHH WBHHH MH WVBFI FFWH VVVWH IWMH WMM WHH WMH WHHH"
 
-	val calling = calling_r3
+	val calling = calling_r2
 
-	val methods = List(cassiobury, cornwall, glasgow, superlative, cambridge, london, lessness, bristol)
+	//val methods = List(cassiobury, cornwall, glasgow, superlative, cambridge, london, lessness, bristol)
 	// Now with the Core 7
 	//val methods = List(yorkshire, cornwall, superlative, cambridge, london, lessness, bristol)
 	// Now with Renaissance methods
 	//val methods = List(malpas, superlative, adelaide, deva, cornwall, lessness, bristol)
 
-	override val seed: Option[String] = Some("nottingham8/nottingham8_r3.txt")
+	// With methods from a Ben White-Horne comp
+	val methods = List(bolonium, glasgow, cambridge, london, superlative, mareham, bristol)
+
+	//override val seed: Option[String] = Some("nottingham8/nottingham8_r3.txt")
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 	// Core 7 - calling_r1_ext
@@ -96,7 +99,7 @@ object Nottingham8 extends SplicedGenerator with SearchDefinitionBase with NiceM
 				(if (comp.isAtw) 100 else 0) +
 				comp.music(0)+comp.music(1)
 
-	val backRounds = new Music()
+	val backRounds = new UnnamedMusic()
 	{
 		override def countMusic(row: Row) = if (row.reverse.isRounds) 1 else 0
 	}

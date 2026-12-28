@@ -83,6 +83,22 @@ class Potential4RunSearch(requiredScorePerRow: Double, requiredTotalScore: Int)
 	override def scoreFn(row: Row) = row.countPotentialRuns(4, true)
 }
 
+class CoursingGroupSearch(requiredScorePerRow: Double, requiredTotalScore: Int)
+		extends MethodSearchParams(requiredScorePerRow, requiredTotalScore)
+{
+	override def scoreFn(row: Row) =
+	{
+		val n = row.nbells
+		val bells = row.asBellNumbers.toArray
+		val front4 = bells.slice(0,4)
+		val back4 = bells.slice(n-4, n)
+		val s = (if (Row.isCoursingSetNewImpl(n, front4)) 1 else 0) + (if (Row.isCoursingSetNewImpl(n, back4)) 1 else 0)
+		if (s>1)
+			println(s)
+		s
+	}
+}
+
 class Potential4RunDifficultySearch(requiredScorePerRow: Double, requiredTotalScore: Int, requiredPathScore: Int, minDifficulty: Int)
 		extends PathSearchParams(requiredScorePerRow, requiredTotalScore, requiredPathScore)
 {
@@ -90,6 +106,17 @@ class Potential4RunDifficultySearch(requiredScorePerRow: Double, requiredTotalSc
 	override def calcRequiredIncrementalPathScore(nRows: Int) = (nRows-graceRows)*requiredPathScore.toDouble/(16-graceRows)
 
 	override def scoreFn(row: Row) = row.countPotentialRuns(4, true)
+
+	override def acceptMethod(method: NamedMethod) = super.acceptMethod(method) && method.difficulty>=minDifficulty
+}
+
+class RunDifficultySearch(runSize: Int, requiredScorePerRow: Double, requiredTotalScore: Int, requiredPathScore: Int, minDifficulty: Int)
+		extends PathSearchParams(requiredScorePerRow, requiredTotalScore, requiredPathScore)
+{
+	val graceRows = 4
+	override def calcRequiredIncrementalPathScore(nRows: Int) = (nRows-graceRows)*requiredPathScore.toDouble/(16-graceRows)
+
+	override def scoreFn(row: Row) = row.countRunPositions(runSize)
 
 	override def acceptMethod(method: NamedMethod) = super.acceptMethod(method) && method.difficulty>=minDifficulty
 }
@@ -114,7 +141,7 @@ abstract class PathSearchParams(requiredScorePerRow: Double, requiredTotalScore:
 class Course4DifficultySearch(requiredScorePerRow: Double, requiredTotalScore: Int, requiredPathScore: Int, minDifficulty: Int)
 		extends PathSearchParams(requiredScorePerRow, requiredTotalScore, requiredPathScore)
 {
-	val graceRows = 12 // 6
+	val graceRows = 6
 	override def calcRequiredIncrementalPathScore(nRows: Int) = (nRows-graceRows)*requiredPathScore.toDouble/(24-graceRows)
 
 	override def scoreFn(row: Row) = row.coursingScore(4)*2

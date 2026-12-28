@@ -230,6 +230,10 @@ trait Composition extends Ordered[Composition]
 	def balanceString = sortedMethodsUsed.zip(methodCountMusicZip).map( (p)=> p._1.toString+"("+p._2._1+"/"+p._2._2+") " ).mkString
 	def fullOutput = nodes.mkString("\n")
 	def countHomes = callingString.filter(_==' ').size
+	def balancePercent = {
+		val mc = methodCounts(sortedMethodsUsed)
+		100*mc.min/mc.max
+	}
 
 	override def toString =
 	{
@@ -244,7 +248,7 @@ trait Composition extends Ordered[Composition]
 		", LWM="+leadsWithoutMusic+
 		/* ", false="+falseScore+ */
 		") "+callingString+" "+balanceString+
-		" (LTLM="+leadsToLastMethod+", LA="+longestAbsence+", homes="+countHomes+")" +
+		" (LTLM="+leadsToLastMethod+", LA="+longestAbsence+", homes="+countHomes+", balance="+balancePercent+"%)" +
 		(if (isAtw) " ATW" else "")
 	}
 }

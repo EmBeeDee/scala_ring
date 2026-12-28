@@ -35,8 +35,10 @@ object BradshawMax extends SplicedGenerator with SearchDefinitionBase
 	val neptune = NamedMethod("Neptune", 12, "3x5.4x5x36.2x7.58.6x2.7.2x8.9x8x9", "12")	// c
 	val parsons = NamedMethod("p Parsons Pleasure", 12, "3Tx5T.14x5Tx3Tx34x5Tx16x7T.16x16.9T.18x10.ET", "12") // d2
 
-	val callings = Array("WWH WWWH MMH MWMH WMWH",
-		"WWHH MMH MW MH WWHH WWW MH")
+	val callings = Array(
+		"WWH WWWH MMH MWMH WMWH",
+		"WWHH MMH MW MH WWHH WWW MH"
+	)
 
 	//val calling = "H MWW MH WH MH"							// RAP
 	//val calling = "H MWH MH' M'W MWHH MH"							// MBD1
@@ -55,9 +57,9 @@ object BradshawMax extends SplicedGenerator with SearchDefinitionBase
 	val methods = List(azura, roaring, bristol, euximoor, jabberwock)
 
 	val calling = callings(compNum)
-	//def generate() = tunnel(this)
+	def generate() = tunnel(this)
 	override val seed = Some("BradshawMax/JURBE.txt")
-	def generate() = prettyPrint()
+	//def generate() = prettyPrint()
 
 
 	override lazy val musicDefs = Array(new MusicLB(4), new MusicLB(5), new MusicLB(6), new Music56Rollup(), new Music65Rollup())

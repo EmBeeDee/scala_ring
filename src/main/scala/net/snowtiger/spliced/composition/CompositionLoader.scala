@@ -28,13 +28,18 @@ class CompositionLoader(compPlan: CompositionPlan, methods: List[NamedMethod])
 			}
 	}
 
-	protected def parseLine(line: String) =
+	protected def parseLine(line: String): Option[String] =
 	{
-		val i1 = line.indexOf(')')
-		val i2 = line.indexOf('(', i1+1)
-		if (i1<0 || i2<0)
-			None
-		Some(line.substring(i1+2, i2-2).filter(_!=' '))
+		if (line.startsWith("F"))
+			parseLine(line.substring(line.indexOf(')')+1))
+		else
+		{
+			val i1 = line.indexOf(')')
+			val i2 = line.indexOf('(', i1 + 1)
+			if (i1 < 0 || i2 < 0)
+				None
+			Some(line.substring(i1 + 2, i2 - 2).filter(_ != ' '))
+		}
 	}
 
 	protected def parseNodes(compStr: String, compPlan: CompositionPlan) =

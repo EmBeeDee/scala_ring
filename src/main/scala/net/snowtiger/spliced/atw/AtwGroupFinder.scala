@@ -1,7 +1,7 @@
 package net.snowtiger.spliced.atw
 
 import net.snowtiger.ringing.{PN, Row}
-import net.snowtiger.spliced.composition._
+import net.snowtiger.spliced.composition.Stage
 import net.snowtiger.spliced.search.coursingorder.CoursingOrder
 
 /**
@@ -31,7 +31,7 @@ object AtwGroupFinder extends AtwHelper
 		var cosFound: Set[Set[CoursingOrder]] = Set()
 		val protoMethods = ('A' to 'G').map{new ProtoMethod(_, permAGroup)}
 
-		def find(atw: Atw, rotation: Int, rotStarts: List[Row], chsLeft: Set[Row])
+		def find(atw: Atw, rotation: Int, rotStarts: List[Row], chsLeft: Set[Row]): Unit =
 		{
 			if (rotation>=plainCoursePerms.size)
 				outputAtwCourses(rotStarts.reverse)
@@ -77,8 +77,8 @@ object AtwGroupFinder extends AtwHelper
 				{
 					// Rotate so the lone CO is always the plain course
 					val targetSingle = CoursingOrder.Start
-					val perm = groupedCos.last.head.coPerm(targetSingle)
-					groupedCos = groupedCos.map{_.map(_.permCO(perm))}
+					val perm = groupedCos.last.head.bellsPerm(targetSingle) // TODO check this is right and not placesPerm!
+					groupedCos = groupedCos.map{_.map(_.permBy(perm))}
 					val extras = groupedCos.map{ groupExtra(_) }
 					val setsFound = groupedCos.toSet
 					val outputCos = groupedCos.map{_.map{ (co) => co+co.sign }.mkString("(",",",")") }

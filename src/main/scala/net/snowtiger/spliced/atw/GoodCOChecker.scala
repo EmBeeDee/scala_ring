@@ -21,8 +21,7 @@ object GoodCOChecker
 		var bestStartingCO: CoursingOrder = null
 		for (co <- cos)
 		{
-			val perm = co.coPerm(Start)
-			val permuted = cos.map{ _.permCO(perm)}
+			val permuted = cos.map{ _.permBellsBy(co)}
 			val score = check(permuted)
 			if (score>bestScore || (score==bestScore && co==Start))
 			{

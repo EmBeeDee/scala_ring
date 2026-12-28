@@ -21,8 +21,8 @@ case class InputComp(nbells: Int, calling: String, score: Int, rotateTo: String,
 	def getCompCOsRotated: List[List[CoursingOrder]] =	courses.map{(c)=> genCOs(rotateTo, c.coList)}
 	private def genCOs(rotateToRounds: String, cos: List[String]): List[CoursingOrder] =
 	{
-		val perm = CoursingOrder(rotateToRounds).coPerm(CoursingOrder.Start)
-		val permedCOs = cos.map{CoursingOrder(_).permCO(perm)}
+		val perm = CoursingOrder(rotateToRounds).bellsPerm(CoursingOrder.Start)  // TODO check this is right and not placesPerm!
+		val permedCOs = cos.map{CoursingOrder(_).permBy(perm)}
 		permedCOs
 	}
 	private def getCOs(cos: List[String]): List[CoursingOrder] = cos.map{CoursingOrder(_)}

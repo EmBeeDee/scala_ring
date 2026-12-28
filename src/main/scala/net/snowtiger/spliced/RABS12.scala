@@ -3,8 +3,9 @@ package net.snowtiger.spliced
 import net.snowtiger.ringing.NamedMethod
 import net.snowtiger.spliced.composition.Composition
 import net.snowtiger.spliced.generator.SplicedGenerator
-import net.snowtiger.spliced.score.ScoreFactory
+import net.snowtiger.spliced.score.{Music56Rollup, Music65Rollup, MusicLB, ScoreFactory}
 import net.snowtiger.spliced.search.SearchDefinitionBase
+import net.snowtiger.spliced.tables.Splice
 
 /**
  * @author mark
@@ -67,11 +68,18 @@ object RABS12 extends SplicedGenerator with SearchDefinitionBase
 		"MM'W' MW' H'"		// 44 457
 	)
 
+	val compPooley1 = "MH W WH H MH MW WH H"
+	val compPooley2 = "W WH H M MH MW MW WH H"
+	val compPooley3 = "H WH MH W M W WH H WH"
+	val compPooley4 = "WW MH W M W WH H WH"
+	val compPooley5 = "H W M M W M W WH H WH"
+
 	//val calling = "H MWW MH WH MH"							// RAP
 	//val calling = "H MWH MH' M'W MWHH MH"							// MBD1
 	//val calling = "MH W MWH"							// MBD1
-	val compNum = 4
-	println("COMP "+compNum)
+	val compNum = 12
+	//println("COMP "+compNum)
+	//val calling = callings(compNum)
 
 	/*
 	//val methods = List(avon, rigel, strathclyde, bristol)
@@ -94,11 +102,36 @@ object RABS12 extends SplicedGenerator with SearchDefinitionBase
 	//val methods = List(avon, rigel, strathclyde, bristol)
 	val methods = List(avon, rigel, zanussi, bristol)
 
-	val calling = callings(compNum)
+	val calling = compPooley4*2
 
-	def scoreFn(comp: Composition) = ScoreFactory.atwFinder(comp)
+	override val seed = Some("T 5040 4-Spliced (Score=4021177, COM=46, LR=12, ATW=484, music=194/97/31/15/4, LWM=37)  BBBBBBBBBBB-BRR-ZRZ-RRAAAAAR- AAAARRRA-ZZ ZZA-ZZZZZZAZ-A-R- A- RRZA-R- BBBBBBBBBBB-BRR-ZRZ-RRAAAAAR- AAAARRRA-ZB-ZZZZZZAZ-A-R- A- RRZA-R- A(29/56) B(25/64) R(26/22) Z(25/52)  (LTLM=19, LA=43, homes=9) ATW")
 
-	def generate() = tunnel(this)
+	override lazy val musicDefs = Array(new MusicLB(4), new MusicLB(5), new MusicLB(6), new Music56Rollup(), new Music65Rollup())
+
+	def scoreFn2(comp: Composition) =
+		comp.methodsUsed.size*1000000 +
+				comp.atwScore*45 + (if (comp.isAtw) 100 else 0) +
+				comp.com*(-10) +
+				ScoreFactory.balanceScore2(comp) +
+				ScoreFactory.normalLenScore(comp)*30 -
+				comp.falseScore * 70 +
+				(comp.music(0)*2+comp.music(1)+comp.music(2)+comp.music(3)*2+comp.music(4))
+
+	def scoreFn(comp: Composition) =
+		comp.methodsUsed.size*1000000 +
+				comp.atwScore*45 + (if (comp.isAtw) 100 else 0) +
+				ScoreFactory.strictLenScore(comp)*25 -
+				comp.falseScore * 75 +
+				ScoreFactory.balanceScore2(comp)*280 +
+				//comp.music(0)
+				(comp.music(0)*2+comp.music(1)+comp.music(2)+comp.music(3)*2+comp.music(4))/4
+
+	def generate() = onenudge(this)
 	//*/
+
+	override def acceptSplice(splice: Splice) =
+	{
+		splice.com<5
+	}
 
 }

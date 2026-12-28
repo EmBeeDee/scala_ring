@@ -56,16 +56,27 @@ case class ScoreFactory(comp: Composition)
 		strictLenScore + atwBoost -
 		60*comp.falseScore +
 		3*(balanceScore)+1*(atwScore) +
-		(4*music(0)+10*music(1)+2*music(2)) -
-		5*longestNoComRun -
+		(5*music(0)+10*music(1)+2*music(2)) -
+		20*longestNoComRun -
 		/* (if (comp.com>12) 25*(comp.com-12) else 0) - */
-		0*(comp.longestAbsence)-0*comp.leadsToLastMethod -
+		5*(comp.longestAbsence)-10*comp.leadsToLastMethod -
 		1*comp.leadsWithoutMusic
 
+	def musicFinder3 =
+		methodsUsed.size*1000000 +
+				strictLenScore + atwBoost -
+				60*comp.falseScore +
+				3*(balanceScore)+1*(atwScore) +
+				3*music(0) -
+				20*longestNoComRun -
+				/* (if (comp.com>12) 25*(comp.com-12) else 0) - */
+				5*(comp.longestAbsence)-10*comp.leadsToLastMethod -
+				1*comp.leadsWithoutMusic
+
 	// For quarter peals
-	def qpFinder = methodsUsed.size*1000000 + 3*(balanceScore)+0*(atwScore) +
-			(2*music(0)+3*music(1)+music(2)) - 12*longestNoComRun - 5*longestAbsence +
-			ScoreFactory.qpLenScore(comp) - 10*comp.falseScore
+	def qpFinder = methodsUsed.size*1000000 + 7*(balanceScore)+0*(atwScore) +
+			(3*music(0)+0*music(1)+0*music(2)) - 5*longestNoComRun - 2*longestAbsence +
+			ScoreFactory.qpLenScore(comp) - 20*comp.falseScore
 
 	def qpFinderAtw = methodsUsed.size*1000000 + 3*(balanceScore)+10*(atwScore) +
 			(2*music(0)+3*music(1)+music(2)) - 12*longestNoComRun - 5*longestAbsence +
@@ -78,7 +89,7 @@ case class ScoreFactory(comp: Composition)
 
 object ScoreFactory
 {
-	val maxLen = 5100
+	val maxLen = 5120
 
 	def levenshteinPartAtwFinder(comp: Composition) = ScoreFactory(comp).levenshteinPartAtwFinder
 
@@ -96,6 +107,8 @@ object ScoreFactory
 
 	def musicFinder2(comp: Composition) = ScoreFactory(comp).musicFinder2
 
+	def musicFinder3(comp: Composition) = ScoreFactory(comp).musicFinder3
+
 
 	def methodCounts(comp: Composition) = comp.methodCounts(comp.methodsUsed.toList)
 
@@ -106,6 +119,12 @@ object ScoreFactory
 	}
 
 	def leastPopularMethodCount(comp: Composition) = comp.leastPopularMethodCount(methodCounts(comp))
+
+	def balanceScore(comp: Composition, nMethods: Int) = {
+		val counts = methodCounts(comp)
+		val leastPop = if (nMethods>comp.methodsUsed.size) 0 else comp.leastPopularMethodCount(counts)
+		leastPop - comp.mostPopularMethodCount(counts)
+	}
 
 	// Any balance difference of less than the number of methods is perfection. (Eh - why??!)
 	def balanceScore(comp: Composition) =
@@ -119,13 +138,20 @@ object ScoreFactory
 		if (bal<=0) 0 else -bal
 	}
 
+	// Equals maxAtw when composition is ATW, half that if 1 away, a third that if 2 away, etc
+	def atwMagnetScore(comp: Composition): Int =
+	{
+		val maxAtw = comp.tables.methods.size*(comp.tables.method1.nLeads^2)
+		(maxAtw.toDouble/(1+maxAtw-comp.atwScore)).toInt
+	}
+
 	def laxLenScore(comp: Composition) =
 	{
 		val length = comp.length
 		if (length<5000)
-			(length-5100)/10
-		else if (length>maxLen)
-			(maxLen-length)/100
+			(length-5184)/10
+		else if (length>5184)
+			(5184-length)/100
 		else
 			0
 	}
@@ -139,13 +165,14 @@ object ScoreFactory
 		else
 			0
 	}
-	def strictLenScore(comp: Composition): Int =
+	def strictLenScore(comp: Composition): Int = strictLenScore(comp, 5000, maxLen)
+	def strictLenScore(comp: Composition, min: Int, max: Int): Int =
 	{
 		val length = comp.length
-		if (length<5000)
-			(length-5100)/2
-		else if (length>maxLen)
-			(maxLen-length)/2
+		if (length<min)
+			(length-max)/2
+		else if (length>max)
+			(max-length)/2
 		else
 			0
 	}
@@ -158,7 +185,7 @@ object ScoreFactory
 		{
 			var score = ((5000-comp.length)*scorePerRow).toInt
 			if (length>maxLen)
-				score+= (maxLen-length)/2
+				score+= (maxLen-length)
 			score
 		}
 	}

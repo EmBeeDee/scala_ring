@@ -15,7 +15,7 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 
 	override lazy val methodsUsed: Set[NamedMethod] = methodUseTracker.methodUse.keySet
 
-	override def methodCounts(methods: List[NamedMethod]) = methods.map(methodUseTracker.methodUse)
+	override def methodCounts(methods: List[NamedMethod]) = methods.map(m => methodUseTracker.methodUse.getOrElse(m, 0))
 
 	override def atwScore = methodUseTracker.atwScore
 

@@ -1,5 +1,9 @@
 package net.snowtiger.spliced.search
 
+import net.snowtiger.spliced.composition.Composition
+
+import scala.collection.immutable.TreeSet
+
 
 /**
  * @author mark
@@ -7,21 +11,28 @@ package net.snowtiger.spliced.search
 
 trait SearchFactory
 {
+	var search:SearchBase = null
+
 	def greedy(searchDef: SearchDefinition) =
-		new GreedySearch(searchDef).varyFromSeed()
+		 doSearch(new GreedySearch(searchDef))
 
 	def onenudge(searchDef: SearchDefinition) =
-		new OneNudgeSearch(searchDef).varyFromSeed()
+		doSearch(new OneNudgeSearch(searchDef))
 
 	def squeeze(searchDef: SearchDefinition) =
-		new SqueezeSearch(searchDef).varyFromSeed()
+		doSearch(new SqueezeSearch(searchDef))
 
 	def anneal(searchDef: SearchDefinition) =
-		new SimulatedAnnealingSearch(searchDef).varyFromSeed()
+		doSearch(new SimulatedAnnealingSearch(searchDef))
 
 	def tunnel(searchDef: SearchDefinition) =
-		new StochasticTunnellingSearch(searchDef).varyFromSeed()
+		doSearch(new StochasticTunnellingSearch(searchDef))
 
 	def genetic(searchDef: SearchDefinition) =
-		new GeneticSearch(searchDef).varyFromSeed()
+		doSearch(new GeneticSearch(searchDef))
+
+	private def doSearch(searcher: SearchBase): TreeSet[Composition] = {
+		search = searcher
+		searcher.varyFromSeed()
+	}
 }

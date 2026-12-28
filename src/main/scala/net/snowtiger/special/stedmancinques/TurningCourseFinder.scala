@@ -1,6 +1,6 @@
 package net.snowtiger.special.stedmancinques
 
-import net.snowtiger.ringing.{Music, Perm, Row}
+import net.snowtiger.ringing.{Music, Perm, Row, UnnamedMusic}
 import net.snowtiger.spliced.score.{Music4Course, Music56Rollup, MusicQueens, MusicRun}
 
 /**
@@ -30,17 +30,37 @@ object TurningCourseFinder
 	val sixPerms = List(Perm("1234567890E"),Perm("132547698E0"),Perm("3124567890E"),Perm("321547698E0"),Perm("2314567890E"),Perm("213547698E0"))
 	val twelvePerms = twelves.toMap
 
-	val MIN_QUEENS = 1
+	val MIN_QUEENS = 0
+	val SINGLES_AT_END = true
 
 	def main(args: Array[String]): Unit =
 	{
+		//search(Row("******7890E"), Row("******87E90"), 16)
+
 		//search(Row("****658709E"), Row("****658709E"), 20)
-		//search(Row("****567890E"), Row("****6587E90"), 20)
-		//search(Row("****6587E90"), Row("****658709E"), 18)
+		//search(Row("****567890E"), Row("****6587E90"), 18)
+		//search(Row("****567890E"), Row("****658709E"), 18)
+		//search(Row("****6587E90"), Row("****658709E"), 20)
 		//search(Row("14326587E90"), Row("1432658709E"), 20)
 
-		search(Row("****567809E"), Row("****567809E"), 22)
+		//search(Row("****567809E"), Row("****567809E"), 22)
+		//search(Row("****6*8709E"), Row("****6*8709E"), 22)
+
+		//search(Row("*****678E90"), Row("*****678E90"), 22)
 		//search(Row("****6587E90"), Row("****6587E90"), 22)
+		//search(Row("****6*87E90"), Row("****6*87E90"), 22)
+
+		//search(Row("****567890E"), Row("****5678E90"), 18)
+		//search(Row("*****678E90"), Row("****6*87E90"), 22)
+		//search(Row("2314567890E"), Row(""), 22)
+		//search(Row("53126487E90"), Row("2431658709E"), 20)
+
+		//search(Row("23416587E90"), Row("43256187E90"), 22)
+
+		search(Row("2314567890E"), Row("14326587E90"), 20)
+		//search(Row("53126487E90"), Row("2351648709E"), 22)
+
+		//search(Row("32416587E90"), Row("2341658709E"), 22)
 	}
 
 	def search(start: Row, finish: Row, maxSixes: Int): Unit =
@@ -84,7 +104,7 @@ object TurningCourseFinder
 		if (slowChainOK)
 		// Protocol is to allow singles only at the end of a sequence of calls, i.e. -S not S-
 		// Note this can affect music
-			for ((s, perm) <- (if (comp.endsWith("S")) plainStarts else twelves))
+			for ((s, perm) <- (if (comp.endsWith("S") && SINGLES_AT_END) plainStarts else twelves))
 				search1(comp + s, current.apply(perm), sixesLeft-2, newSlowChain, params)
 	}
 
@@ -92,7 +112,18 @@ object TurningCourseFinder
 	val musicCourse = new Music4Course()
 	val music4run = new MusicRun(4)
 	val musicQueens = new MusicQueens()
-
+	val potentialLB4Back = new UnnamedMusic {
+		override def countMusic(row: Row): Int = {
+			val n = row.nbells
+			if ((n - 3 to n).forall(row.bellAt(_) < 7)) 1
+			else 0
+		}
+	}
+	val potentialLB5Front = new UnnamedMusic {
+		override def countMusic(row: Row): Int = {
+			if ((1 to 5).forall(row.bellAt(_)<7)) 1 else 0
+		}
+	}
 
 	def output(start: Row, comp: String): Unit =
 	{
@@ -103,7 +134,9 @@ object TurningCourseFinder
 		// Recover all rows and count music. TODO music may change with singles moved/added within sequences of calls.
 		val allRows = recoverRows(start, comp)
 		def musStr(music: Music, name: String) = " "+name+"="+music.countMusic(allRows)
-		val music = musStr(music56, "56") + musStr(musicCourse, "4course") + musStr(music4run, "4run") + musStr(musicQueens, "queens")
+		val music = musStr(music56, "56") + musStr(musicCourse, "4course") + musStr(music4run, "4run") +
+				musStr(musicQueens, "queens") + musStr(potentialLB4Back, "potLB4back") +
+				musStr(potentialLB5Front, "potLB5front")
 		val len = comp.length
 		if (musicQueens.countMusic(allRows)>=MIN_QUEENS)
 			println(comp + music + "  " + byCallingPos + "("+len+")")

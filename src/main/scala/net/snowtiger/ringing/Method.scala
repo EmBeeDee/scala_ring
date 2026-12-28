@@ -87,6 +87,13 @@ class Method(val nbells: Int, val lead: Seq[PN])
 		ret.toList
 	}
 
+	def generateLeadAndNextLH(start: Row): (List[Row],Row) =
+	{
+		val ret = new ListBuffer[Row]()
+		val nextLH = generateLead(start, ret)
+		(ret.toList, nextLH)
+	}
+
 	def generateFullCourse(startRow: Row): List[Row] =
 	{
 		val ret = new ListBuffer[Row]

@@ -1,162 +1,162 @@
 package net.snowtiger.special.stedmancinques
 
-import net.snowtiger.ringing.{PN, Perm, Row}
+import net.snowtiger.ringing.{Perm, Row}
 import net.snowtiger.special.stedmancinques.StedmanCourse._
 
-import scala.collection.mutable
 
-/**
- * @author mark
- */
 object StedmanCourse
 {
-	val positions = List(5, 6, 7, 9, 14, 16, 18, 19)
-	val perms = Map(5->MainPos("425631"), 6->MainPos("135264"), 7->MainPos("315264"), 9->SinglePos("163452"), 14->SinglePos("124356"),
-		16->SinglePos("126453"), 18->MainPos("436512"), 19->MainPos("235164"))
-	val postCourseEndPns = PN.parse("E.3.1.3.1.3.E.1.3.1.3.1", 11)
-	val preCourseEndPns = PN.parse("1.3.1.3.1.E.3.1.3.1.3", 11)
-	val back4Set = Set("1234", "2143", "2345", "3254", "3456", "4365", "4321", "3412", "5432", "4523", "6543", "5634")
-	val back5Set = Set("12345", "23456", "54321", "65432")
-	val front5Set = back5Set++"34567"
+	val dodgePerm = Perm("132547698E0")
+	val inSixPerm = Perm("3124567890E")
 
-	val courseCache = mutable.Map[(Row,String),StedmanCourse]()
+	val slowSixPerms = Map("P"->Perm("241638507E9"), "B"->Perm("2416385970E"), "S"->Perm("241638597E0"))
+	val quickSixPerms = Map("P"->Perm("124638507E9"), "B"->Perm("1246385970E"), "S"->Perm("124638597E0"))
+	val perms = Array(quickSixPerms, slowSixPerms)
+
+	val back4 = List("1234", "2345", "3456", "4321", "5432", "6543", "4567", "7654")
+	val back5 = List("12345", "23456", "54321", "65432", "34567", "76543")
+	val front5Perms = List("12345", "23145", "31245", "21354", "13254", "32154").map(Perm)
+	val front5 = back5.map(Row(_)).flatMap((r)=> front5Perms.map(r.apply(_))).map(_.toString)
 
 	def apply(ch: String, calling: String) = new StedmanCourse(Row(ch), calling)
 
-	def ifMusical(ch: Row, calling: String): Option[StedmanCourse] =
-	{
-		val course = courseCache.getOrElseUpdate(Tuple2(ch, calling), StedmanCourse(ch, calling))
-		if (course.nMusic>0)
-			Some(course)
-		else
-			None
-	}
-
-	trait Calls
-	{
-		val perms:Map[Char,Perm]
-		def perm(row: Row, call: Char): Row = row.apply(perms(call))
-	}
-
-	case class MainPos(plainStr: String) extends Calls
-	{
-		assert(plainStr.length==6)
-		val plain = Perm(plainStr)
-		val perms = Map('P'->plain, 'B'->Perm("126435").permuteBy(plain), 'S'->Perm("126453").permuteBy(plain))
-	}
-
-	case class SinglePos(singleStr: String) extends Calls
-	{
-		val perms = Map('P'->Perm("123456"), 'S'->Perm(singleStr))
+	def main(args: Array[String]): Unit = {
+		val course = StedmanCourse("1243658709E", "3 4 s12 17")
+		println(course.courseEnd+" "+course.music)
 	}
 }
 
-case class StedmanCourse(courseHead: Row, calling: String)
+trait StedmanUnit
 {
+	def courseHead: Row
+	def courseEnd: Row
+	def calling: String
+	def music: List[String]
+	def truthRows: Set[Row]
+	def score56: Int
+	def scoreBackLB5: Int
+	def queens: Int
+	def musicScore: Int
+	def sortPreference: Int
+	def isPartEnd(startCH: Row): Boolean
+	def nCalls = 1+calling.count(_==' ')
+}
+
+trait StedmanBlock[T <: StedmanBlock[T]] extends StedmanUnit
+{
+	def withNewCourseHead(newCH: Row): T
+
+	def trueWith(other: Set[Row]) = truthRows.forall(!other.contains(_))
+}
+
+case class StedmanCourse(courseHead: Row, calling: String) extends StedmanBlock[StedmanCourse]
+{
+	private val queensStr = "680T"
 	val (courseEnd, music, truthRows) = parseCalling
-	val (frontMusic, backMusic) = music.partition{_.startsWith("f")}
-	val nMusic = backMusic.size
+	private val (frontMusic, backMusic) = music.partition{_.startsWith("f")}
+	private val queensMusic = backMusic.filter(_==queensStr)
 	/** This counts 65 course ends if sixthHomePos==5 */
 	val score56 = if (courseHead.bellAt(if (LBStedman.sixthHomePos==5) 6 else 5)==5) 1 else 0
+	private val backMusicCounts = (backMusic.size+score56)*3 - (queensMusic.size*2)
 	val scoreBackLB5 = backMusic.count{_.length>4}
-	val musicScore = nMusic*3 + frontMusic.size + score56 + scoreBackLB5
+	val queens: Int = queensMusic.size
+	val musicScore = backMusicCounts + frontMusic.size + scoreBackLB5*3
 	val sortPreference = -100*musicScore + calling.length
+	val musicStr = music.mkString(", ")+(if (score56>0) ", 56" else "")
 
-	override def toString = courseHead+" -> "+courseEnd+" ("+musicScore+") "+calling+" "+music.mkString("(",", ",")")
+	override def withNewCourseHead(newCH: Row) = StedmanCourse(newCH, calling)
 
-	def trueWith(other: Set[String]) = truthRows.forall(!other.contains(_))
+	override def isPartEnd(startCH: Row): Boolean = true
+
+	override def toString = courseHead+" -> "+courseEnd.extract(1,6)+" ("+musicScore+") "+calling+" ("+musicStr+")"
 
 	/** Gives course end, list of music, strings for truth-checking */
-	def parseCalling: (Row,List[String],Set[String]) =
+	private def parseCalling: (Row,List[String],Set[Row]) =
 	{
 		var calls = calling.split(' ').toList
 		var music = List[String]()
-		var truthStrings = Set[String]()
+		var sixEnds = Set[Row]()
 
-		val longCourseHead = Row(courseHead.toString+"8709E")
-		var openingRows = PN.generateRows(longCourseHead, postCourseEndPns)
-		music++= openingRows.flatMap(isFrontRun)
-		truthStrings++= openingRows.map{_.toString}.grouped(6).map{_.max}
-
-		var row = courseHead
-		var posChar = 'a'
-		for (callPos <- positions)
-		{
-			var call = 'P'
-			if (calls.nonEmpty)
-			{
-				if (calls.head==""+callPos)
-				{
-					call = 'B'
+		def getCall(callPos: Int): String = {
+			if (calls.isEmpty)
+				"P"
+			else {
+				if (calls.head == "" + callPos)	{
 					calls = calls.tail
+					"B"
 				}
-				else if (calls.head=="s"+callPos)
-				{
-					call = 'S'
+				else if (calls.head == "s" + callPos)	{
 					calls = calls.tail
+					"S"
 				}
+				else "P"
 			}
-			row = perms(callPos).perm(row, call)
-			extractMusic(callPos, row) match
-			{
-				case Some(m) => music = m::music
-				case None => // no-op
-			}
-			truthStrings+= ""+posChar+row
-			posChar = (posChar+1).toChar
-			//println(row+" "+call)
 		}
-		val courseEnd = row.apply(Perm("123546"))
-		//println(courseEnd)
 
-		val longCourseEnd = Row(courseEnd.toString+"8709E")
-		var closingRows = longCourseEnd::PN.generateRows(longCourseEnd, preCourseEndPns)
-		music++= closingRows.flatMap(isFrontRun)
-		truthStrings++= closingRows.map{_.toString}.grouped(6).map{_.max}
-
-		(courseEnd, music, truthStrings)
+		val longCourseHead = Row(courseHead.toString)
+		var row = longCourseHead
+		for (pos <- 1 to 22) {
+			def applyCall(call: String) = {
+				sixEnds += row
+				val inSix = row.apply(inSixPerm)
+				sixEnds += inSix
+				sixEnds += inSix.apply(inSixPerm)
+				music ++= extractMusic(row)
+				row = row.apply(perms(pos % 2)(call))
+				//println(row+" "+call)
+			}
+			applyCall(getCall(pos))
+		}
+		(row, music, sixEnds)
 	}
 
-	def extractMusic(pos: Int, row: Row): Option[String] =
-	{
-		if (pos==5 || pos==6 || pos==18)
-		{
-			val back4 = row.toString.substring(2)
-			val back5 = getBack5(pos, row)
-			if (is5run(back5))
-				Some(back5)
-			else if (is4run(back4))
-				Some(back4)
-			else
-				None
-		}
-		else
-			None
-	}
-
-	def getBack5(pos: Int, row: Row): String =
+	private def extractMusic(row: Row): List[String] =
 	{
 		val rowStr = row.toString
-		if (pos==5)
-			rowStr.substring(1)
-		else if (pos==6)
-			""+rowStr(1)+rowStr(3)+rowStr(2)+rowStr(5)+rowStr(4)
-		else
-			""
+		val revRowStr = rowStr.reverse
+		val revHandStr = row.apply(dodgePerm).toString.reverse
+		var results = front5.filter(rowStr.startsWith).map("f"+_)
+		back5.find(revRowStr.startsWith).orElse(back5.find(revHandStr.startsWith)).
+				orElse(back4.find(revRowStr.startsWith)).orElse(back4.find(revHandStr.startsWith)).
+				map(_.reverse).orElse(queensPresent(revRowStr)).orElse(queensPresent(revHandStr)).
+				foreach{m=> results = m::results}
+		results
 	}
 
-	def is4run(back4: String) = back4Set.contains(back4)
-
-	def is5run(back5: String) = back5Set.contains(back5)
-
-	def isFrontRun(row: Row): Option[String] =
-	{
-		val rowStr = row.toString
-		if (rowStr.startsWith("123546") || front5Set.contains(rowStr.substring(0,5)))
-			Some("f"+rowStr.substring(0,5))
-		else
-			None
-	}
+	private def queensPresent(revRowStr: String): Option[String] = //None
+		Option.when(revRowStr.startsWith("086"))(queensStr)
 
 }
 
+case class StedmanMultiCourse(courseHead: Row, calling: String, partEndPerm: Perm) extends StedmanBlock[StedmanMultiCourse]
+{
+	val courses = genCourses
+	val firstPartCourse = courses.head
+	override val courseEnd: Row = firstPartCourse.courseEnd
+	override val music: List[String] = courses.flatMap(_.music)
+	override val truthRows: Set[Row] = courses.map(_.truthRows).toSet.flatten
+	override val score56: Int = courses.map(_.score56).sum
+	override val scoreBackLB5: Int = courses.map(_.scoreBackLB5).sum
+	override val queens: Int = courses.map(_.queens).sum
+	override val musicScore: Int = courses.map(_.musicScore).sum
+	override val sortPreference: Int = courses.map(_.sortPreference).sum
+	override def withNewCourseHead(newCH: Row): StedmanMultiCourse = StedmanMultiCourse(newCH, calling, partEndPerm)
+
+	override def isPartEnd(startCH: Row): Boolean = courses.tail.exists(_.courseEnd==startCH)
+
+	override def toString = courseHead+" -> "+courseEnd.extract(1,6)+" ("+musicScore+") "+calling+" "+
+			courses.map(_.musicStr).mkString("(", ") (", ")")
+
+	private def genCourses: List[StedmanCourse] =
+	{
+		var courses = List(StedmanCourse(courseHead, calling))
+		var ch = courseHead.permuteBy(partEndPerm)
+		while (ch!=courseHead)
+		{
+			courses = StedmanCourse(ch, calling)::courses
+			ch = ch.permuteBy(partEndPerm)
+		}
+		courses.reverse
+	}
+
+}

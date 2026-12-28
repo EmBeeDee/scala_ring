@@ -43,15 +43,20 @@ case class Row(bells: Seq[Char])
 	/** permute by the <em>places</em> specified in the perm, e.g. 4231.apply(2314) = 2341 */
 	def apply(perm: Perm) = Row(perm.permuteBy(toPerm))
 
-	/** permute by the <em>bells</em> specified in the perm, e.g. 4231.apply(2314) = 4312 */
+	/** permute by the <em>bells</em> specified in the perm, e.g. 4231.permuteBy(2314) = 4312 */
 	def permuteBy(perm: Perm) = Row(toPerm.permuteBy(perm))
 
 	def placeOf(bell: Int) = bells.indexOf(Rounds(bell - 1)) + 1
 
 	def bellAt(pos: Int) = getBellNoFor(bells(pos-1))
-	def asBellNumbers = (1 to nbells).map(bellAt).toList
+	def asBellNumbers = bells.map(getBellNoFor).toList
 
 	def isMasked(pos: Int) = bells(pos-1)==MaskChar
+
+	def matches(other: Row): Boolean =
+		nbells==other.nbells && bells.zip(other.bells).forall(p=> matches(p._1,p._2))
+
+	private def matches(a: Char, b:Char): Boolean = a==b || a==MaskChar || b==MaskChar
 
 	def bellsInSamePlace(other: Row): Seq[Int] =
 	{
@@ -174,9 +179,16 @@ case class Row(bells: Seq[Char])
 	def isCoursingPairOrTreble(b1: Int, b2: Int) = b1==1 || b2==1 || isCoursingPair(b1, b2)
 	def allCoursing(bells: List[Int]) = bells.sliding(2).forall{(pair)=> isCoursingPair(pair.head, pair.tail.head)}
 
+	def isCoursingPairPrinciple(b1: Int, b2: Int) = Row.isCoursingPairPrinciple(b1, b2, nbells)
+	def allCoursingPrinciple(bells: List[Int]) = bells.sliding(2).forall{(pair)=> isCoursingPairPrinciple(pair.head, pair.tail.head)}
+
 	/** For treble-dominated, PB-leadhead methods only: works out the number of n-tuples which are in course */
 	def coursingScore(size: Int) =
 		(oddsThenEvens++oddsThenEvens.slice(0, size-1)).sliding(size).map{ (bells)=> if (allCoursing(bells)) 1 else 0}.sum
+
+	/** As {@link #coursingScore) but includes the treble */
+	def coursingScorePrinciple(size: Int) =
+		(oddsThenEvens++oddsThenEvens.slice(0, size-1)).sliding(size).map{ (bells)=> if (allCoursingPrinciple(bells)) 1 else 0}.sum
 
 	def pnBetween(other: Row): Option[PN] =
 	{
@@ -195,17 +207,21 @@ case class Row(bells: Seq[Char])
 	def maskFrontBellsNotTreble(n: Int) = Row(bells.map{ (c)=> val b=getBellNoFor(c); if (b>1 && b<=n) MaskChar else c })
 
 	/** Replaces bells n..tenor inclusive with a * character */
-	def maskBackBells(n: Int) = Row(bells.map{ (c)=> if (getBellNoFor(c)>=n) MaskChar else c })
+	def maskBackBells(n: Int): Row = maskBackBells(n, MaskChar)
+
+	def maskBackBells(n: Int, mask: Char): Row = Row(bells.map{ (c)=> if (getBellNoFor(c)>=n) mask else c })
 
 	private def getBellNoFor(c: Char) = Rounds.indexOf(c)+1
 
 	def inSameCycle(bell1: Int, bell2: Int) = cyclePattern(bell1) == cyclePattern(bell2)
 
 	/** Early row is this, later row is other.
-		* The result is: this.permuteBy( this.permutationBetween(other) ) == other  */
+	 * The result is: this.permuteBy( this.permutationBetween(other) ) == other
+	 * It gives the permutation by bells, not places. */
 	def permutationBetween(other: Row) = toPerm.inverse.permuteBy(other.toPerm)
-	// Incorrect version, apparently "corrected" from the above, despite successful use of the original in "reflectAroundPivot" method below...
-	//def permutationBetween2(other: Row) = other.toPerm.permuteBy(toPerm.inverse)
+
+	/** As above, but gives the permutation by places, not bells. */
+	def permutationBetween2(other: Row) = other.toPerm.permuteBy(toPerm.inverse)
 
 	def reflectAroundPivot(prePivotRow: Row, pivotPN: PN):Option[Row] = reflectAroundPivot(prePivotRow, prePivotRow.apply(pivotPN))
 
@@ -291,6 +307,17 @@ object Row
 			b1>1 && (b2-b1==2 || (b1==2 && b2==3) || (b1==nbells-1 && b2==nbells))
 	}
 
+	/** For principles - includes the treble */
+	def isCoursingPairPrinciple(b1: Int, b2: Int, nbells: Int): Boolean =
+	{
+		if (b1>b2)
+			isCoursingPair(b2, b1, nbells)
+		else
+			(b2-b1==2 || (b1==1 && b2==2) || (b1==nbells-1 && b2==nbells))
+	}
+
+	/** Returns true for e.g. 24 or 53, but false for 42 or 35. */
+
 	/** Returns true for e.g. 24 or 53, but false for 42 or 35. */
 	def isCoursingPairRightHunting(b1: Int, b2: Int, nbells: Int): Boolean =
 	{
@@ -298,7 +325,8 @@ object Row
 		forwardCoursing.sliding(2).contains(List(b1,b2))
 	}
 
-	/** For treble-dominated, PB-leadhead methods only */
+	/** For treble-dominated, PB-leadhead methods only.
+	 *  See the alternative implementation below - need to work out which is better. */
 	def isCoursingSet(bells: Array[Int], nbells: Int): Boolean =
 	{
 		def ascendsByTwos(xs: Array[Int]) =
@@ -326,6 +354,31 @@ object Row
 			true
 		else
 			false
+	}
+
+	/** Returns true if the given set of bells can be put in a coursing relationship with each other.
+	 *  For treble-dominated methods - assumes the treble can never be in a coursing relationship with another bell.
+	 *  See the alternative implementation above - need to work out which is better. */
+	def isCoursingSetNewImpl(nbells: Int, bells: IndexedSeq[Int]): Boolean =
+	{
+		val n = bells.size
+		def isCoursingSetSorted(sorted: IndexedSeq[Int]): Boolean = {
+			val deltas = sorted.sliding(2).map(xs=> xs(1)-xs(0)).toIndexedSeq
+			if (sorted(0)<2)
+				false
+			else if (sorted(0)==2)
+				deltas.dropWhile(_ == 1).forall(_ == 2)
+			else if (sorted(n-1)==nbells)
+				deltas.reverse.dropWhile(_ == 1).forall(_ == 2)
+			else
+				deltas.forall(_ == 2)
+		}
+		if (n<2)
+			true
+		else if (n==2)
+			isCoursingPair(bells(0), bells(1), nbells)
+		else
+			isCoursingSetSorted(bells.sorted)
 	}
 
 	/** Returns true if the bells given can create a run anywhere in the plain course of the (PB-leadhead) method.

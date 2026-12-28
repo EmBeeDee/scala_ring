@@ -19,7 +19,7 @@ class CompositionOutputter(comp: InputComp, lhGroups: List[List[String]])
 	{
 		var out = ""
 		var prevCall = "H"
-		var co = CoursingOrder("53246")
+		var co = CoursingOrder.Start
 		for (call <- calling)
 		{
 			val course = coursesByCO(co)

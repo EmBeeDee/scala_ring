@@ -15,7 +15,7 @@ object QSetCompLinker extends CoursingOrderSearch
 
 	val Start = CoursingOrder.Start
 
-	val CosToLink = Set("53246", "43526", "63425", "65324", "34625", "53624", "43652", "43256", "53426", "63524", "64325", "35624", "43625", "53642")
+	val CosToLink = Set("42356","62453","53246","25346","23564","23456","24536","53462","24653","26435","35426")
 
 	def main(args: Array[String])
 	{

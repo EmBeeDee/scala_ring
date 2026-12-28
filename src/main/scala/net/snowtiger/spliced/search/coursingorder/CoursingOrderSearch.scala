@@ -10,6 +10,9 @@ class CoursingOrderSearch
 {
 	def coFromCH(ch: String) = CoursingOrder( Row(ch).coursingOrder() )
 
+	val callMap: Map[Char, CallType] =
+		Set[CallType](Before(), Middle(), Wrong(), Home(), Out(), In(), Fifths()).map(cp => (cp.name(0),cp)).toMap
+
 	trait CallType
 	{
 		def permute(co: CoursingOrder):CoursingOrder
@@ -44,5 +47,29 @@ class CoursingOrderSearch
 		def permute(co: CoursingOrder) = co.home
 		def permuteSingle(co: CoursingOrder) = co.singleHome
 		def name = "H"
+	}
+
+	/** Far call */
+	case class Out() extends CallType
+	{
+		def permute(co: CoursingOrder) = co.out
+		def permuteSingle(co: CoursingOrder) = co.singleOut
+		def name = "O"
+	}
+
+	/** Far call */
+	case class In() extends CallType
+	{
+		def permute(co: CoursingOrder) = co.in
+		def permuteSingle(co: CoursingOrder) = co.singleIn
+		def name = "I"
+	}
+
+	/** Far call */
+	case class Fifths() extends CallType
+	{
+		def permute(co: CoursingOrder) = co.fifths
+		def permuteSingle(co: CoursingOrder) = co.singleFifths
+		def name = "V"
 	}
 }

@@ -21,7 +21,7 @@ class GreedySearch(searchDef: SearchDefinition) extends SearchBase(searchDef)
 	{
 		val QuickRun = true
 
-		val MaxPerLevel = if (QuickRun) 50 else 500
+		val MaxPerLevel = if (QuickRun) 25 else 500
 		val MaxFalseNodes = 2
 
 		var nTriesScoreNoBetter = 0
@@ -47,7 +47,7 @@ class GreedySearch(searchDef: SearchDefinition) extends SearchBase(searchDef)
 				// Switch on "make true" behaviour if we're struggling to get better results
 				if (nTriesScoreNoBetter>1 && !QuickRun)
 					tryToMakeTrue = true
-				if (nTriesScoreNoBetter>4)
+				if (nTriesScoreNoBetter>2)
 					TreeSet()
 				else
 				{

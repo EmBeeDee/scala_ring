@@ -5,6 +5,7 @@ import net.snowtiger.spliced.MethodAssessor
 
 /**
  * Method search - generic parameters allow a lot of control over pruning
+ * Only for treble-dominated methods though! See the false-check implementation.
  * @author mark
  */
 abstract class MethodSearch[V <: MethodSearchVariables, P <: MethodSearchParams](nbells: Int) extends MethodSearchBase(nbells)
@@ -206,8 +207,12 @@ class MethodSearchBase(val nbells: Int)
 		treblePath.sliding(2).map{ (xs)=> genPNsForTrebleTransition(xs.head, xs.tail.head) }.toList ++
 				List(goodPN.hlPN(treblePath.last))
 
+	// Modified to prevent adjacent places except 34 above treble and 12 below
 	protected def genPNsForTrebleTransition(pos1: Int, pos2: Int) =
-		allPN.filter{ (pn)=> pnAllowsTrebleTransition(pn, pos1, pos2) }
+	{
+		val extra = if (pos1<=2 && pos2<=2) PN("34") else PN("12")
+		(extra::bestPN).filter{ (pn)=> pnAllowsTrebleTransition(pn, pos1, pos2) }
+	}
 
 	protected def pnAllowsTrebleTransition(pn: PN, pos1: Int, pos2: Int) =
 	{
@@ -293,14 +298,16 @@ object MethodSearch
 {
 	val best1280 = "Deva, Eucalyptus, Midhopestones, Eleuthera, Folly Hall, Venusium, Rhodium, Hat and Feathers, Bimini, Zyyi, Todmorden, Ethanim, Queenborough, St Margaret's, Commonwealth, Jevington, Northwich, Evora, Bearwood, Barbuda, Dunster, Whittlesey, Whirlow, Yateley, Cranborne Chase, Llanbedr Gwynllwg, Bristol Parkway, Ceredigion, Afan, Red Tilapia, Firbeck, Taplow, East Molesey, Peterstone Wentloog, Yelling, Bristol, Ditchling, Dumbledore, Tuesday, Muppet, how, Bolsterstone, Stanedge Pole, Old Trafford, Windmill Hill, Zyyian, Turneffe, Zinc, Crookes, Zonda, Harleston, Sublime, Winford, Xarob, Brynbuga, Mark, Tin, Cantium, Love Bug, Quenby, Longley, Llhotse, Burnham Beeches, Packington, Abel Magwitch, Hampshire, Petworth, Caerffili, Voran, Brecon Castle, Moorgreen, Butis, Bibroci, Hobgoblin, Jorvik, Elaine, Shefford, Zircon, Chelmsford, Radon, Rhondda, Partridge Inn, Jellied Eel, Bond 007, Priddy Fair, Mahoganous, Southgate, Bus Pass, Pershore, Edgecombe, Speedball, Arbeia, Xeres, Waladli, Reverse Dordrecht, Dordrecht, CCL, Abbots Bromley, Goring, Hawthorn Leslie, Booth, Coseley, Giotto, Gillett, Bradfield, Ton, Lamport, Tepic, Eardisland Manor, Bravo!, Ambleside, Ugborough, Terni, Taofu, Taree, Vicarage, Grundisburgh, Haffeboche, Lucas, Town, treet, Bolonium, Bloodstone, Juror, Evans, Carlton Curlieu, Oulu, Usk, Double Dordrecht, Celebration, Brandau, Camulosessa, Ibb, Three Point Turn, Fowlmere, Nempnett Thrubwell, Operation Market Garden, Furness, Hathern, Quorndon, Keilmerse, Norfolk, Nine Elms, St Jude's, Foxton, Mrs Trellis of North Wales, Humberstone, Shambles, Gwynedd, Jacob, Holloway Road, Limehouse, Alobergium, Minox, Dalston, Meden Vale, Thulium, Zany, Osbaldwick, East of Arcadia, Iznit, Metz, Galveston, Yorkville, Shreveport, Aemodae, Alvionus, Tavus, Jaca, Ruel, Rusne, Qom, Erophobia, Queenhithe, Dereham, Addenburgh, Darwin, Drogheda, Dublin, Thorpe, atchville, Micklegate Bar, Dolomite, Andamooka, Begesse, Crystal Palace, Blue Gum, Moose, Norwich, Navesberie, Docklands, Loatland, Arkansas, Mytholm, Burghill, Dore, Unnilbium, Elsworth, Stoneville, Gryffindor, Erbium, Corinium Dobunnorum, Jarrow, Langport, Quimper, Virgo, Reverse Dublin, Ventoux, Friday, West Croydon, Ephebe, Octarine, Gloucestershire, Nantwich, Fairfield, Purbeck, Fillongley, Superlative, Duke of Norfolk, Jumper's Town, Aebudae, New Mills, Whitburn, Black Dragon, East Hoathly, Oakley, Yawthorpe, Spanner, Bishop Auckland, Ouse, Riley Green, Cornwall, Kenninghall, Puxley, Double Dublin, Niton, Zoisite, High Willhays, Badshot Lea, Umbridge, Gressenhall, Edmundsbury, Premier, Stanton, Oswestry, Harwich, Piglet, Princess Pocahontas, Golden Heart, Spitalfields Market, Xavier, St Nicholas' Warwick, Baldock, Lancashire, Manchester, Peak District, Ashford, Clevedon, Rothamsted, Bolton, Peterborough, Quodlibet, Portsmouth, Excalibur, Bower Grove, High Neb, Cobb County, Buntingford, Pinner Green, Naphill, Lord Deramore, Jovium, Shoesmith Hall, Swindon Town, Vacaville, Sagar, Razan, Yibna, Thetford, Sahy, Marib, Ipin, Ipu, Tao, Tobel, Soron, Stip, Sohar"
 	val best1280_2 = "Eves Watergate Eggplant Quarkonium Dido Bar T'at Severus Curve Sibsey Heyford Prince Consort Illinium Trang Tasil Sucha Bouchavesnes Montgomery Essex Yaverland Caicos Earlterndale Zif Kersey Flowery Field Forty Mirfield Moor Derwent College Millcote Actinium Bletchingley K2 Castra Exploratum Seibo Rypin Raahe Intercalary Annable's London Vyrnwy Painswick Wight Allotment Settelemo Scrumpy and Western East Raynham Kirkby-in-Ashfield Zephyranthes Ewan Lord of the Rings Odyssey Upware Zakynthos Finchingfield Bishops Frome Bells Madurai Spitalfields Festival Marsium Abbeydale Moonville Nice Yarra Antimony Frodsham Charleston South Dunedin Ambergate Narrowgate Xantium Bosmere Fantastic Four Candles Caldy Xenophon Alderney Rollestone Ugley Monkton Combe Grantsville Quietus Guthlaxton Desperate Housewives Orionids Foulness Grestun Pitmaston Kornwall Rabbit Cray Frindsbury Hurworth Evenlode Nearest Canal Corley Uckfield Lapis Lazuli Beryllium Macclesfield Decadium Erythrite Gaulby Caerfyrddin May Aberhonddu Yosemite Benson Moorside Yeaminster 109 Heptonstall Kingswood Llanfeugan Rustat Ictis Insula Woodgett Minerve Peel Hinkleborough Birstall Sunday Carbon Bremia Zermatt Kilmington Saturday Adlington Vinovia Rutupiae Farthest Canal Calcium Monday Sheaf Georgia Rivelin Innermessan Clarendon Winchmore Hill San Marino Orpington Fourcore Stranton Woodfield Hebburn Newburn Bushbury Elswick Staindrop Sawston Trelawney Ytterbium Kyneburgha Aluminium Hill Ridware Ingoldmells Tillingham Sandy Holbeach Wild Hare Fen Ditton Newton Nottage Zeals Marshland Calais Horsham Liden Blue John Lower Place Middle Place Veteranorum Lexden Dagenham Porthcawl Vieux Fort Tebeth Ardastra Raydale Coccium Moricambe Meze Yeading Tripontium Brick Lane Ytterbite HM & HG Kiveton Small Hall Fulwell Easthampstead Saya Seda Rori Sarna Qus Quyon Earn Stretford Manorbier Castle Erasipteron Bolsoveri Adron Berne Blackburn Kings Ripton Little Coggeshall Holm Cultram Bedmond Truro Woodhouse Raunds Capheaton Mullengudgery Morfa Mawddach Belisama Goodricke College Venn Ottery Kearsley Bulbourne Bohrium Machen Blaenafon Avon Gorge Upton Hellions Compton Gifford Wantage Alvington Barnstormer Kalna Orbe Chanf Hisya Griva Gams Kutu Kem Sutterton Half-Century Loxley Flerovium Illston Tungsten Zagreb Wapping Americium Stibium Wicksteed Transuranium Skelton Carlton Xaintrey Treales Romsey Abbey Xertigny Gruz Coritani Delgovicia Munsley Selwood Tiger Meaux Abbey Abney Park Datchworth Gippeswyck Allingham Barbican Faringdon Ormerod Road Quarr Korpo Gorga Golmo Karaj Fukui Tendring Sudbury Coronation Thursday Norwich City FC Broadgreen Edenham Rhinestone Kakapo Newton Hall Bower Mount Jairu Wales William Penny Brookes Niccolite Peasholme Green FILO Honiton Quintessential Tintagel Castle Abergavenny Castle Cheesden Lubcloud Morgannwg Ely Ruthenium Droue Hedgerley St Brannock's Gem Potassium Cheshire Mercury Old Bell Tuao Temta Sylt Tabas Catesby Reverse Raunds JJLG Iesah The Moon Duomilia Chicksand Hunters Bar Krishna Yuca Isurium Camborne Almar Guildford Kingston Brecknockshire Oddington Freehouse Abbott Jordan Quatt Lendal Tahoe Muse Aardwolf Carol Crayford Yalu Ilford Nuneaton Fishergate Bar Fryerning Westminster Allendale Pentonville Road Roundway Grimsthorpe Kakadu Ecclesall Battlefield Millfield Branksome Bruxelles Oadby Yapton Marsh Freasley Vaguely Tuffley Lenchwick Bedwardine Oswaldtwistle Flixton Marple Thropton Cotwardine Kirkham All Fools' Loki's Gate Birstwith North Mymms Zigadenus Onnum Roghadel Jarvis Brook Xceat Netherfield Chandlers Lount Cymru Snibston Fosse Whorlton Brickyard Cottage Isla Merrylees Cheshunt University ofheffield Accrington Zabini Bedford Shincliffe Market Deeping Whitwell Griffydam Aragog Tonbridge Ashington Quarry Hill Clenchwarton Its D. Peacock's Madrid Lisbon Stokesay Castle Walkden Palgrave High Ham Bright Old Cleeve Barnsbury Derwent Banwell Selhurst Samarium St Ives Wendy Kingsteignton Meerut Dale Bar Hill Stockholm Quirrel St Leonard's Tower Cumwhinton Earthium Jimwell Turnberry Nettleton Longcot Village Abbey Meads Hollowgate Shalford Fountains Abbey Lindinis Saharanpur Harston Merioneth Speightstown Northomerset Handsworth Tarvin deenlis Anniversary Amberley Chisleu Clothworkers Chafy Crescent Zillertal Aire Deira Sailly-Saillisel Beddington Elmodesham Woodall Hughenden Wraxall Amersham Skywalker Rook and Gaskill Grayshott Quapergate Hookey Richeldis de Faverches Alton Ludlow Castle Llandovery Castle Duketreet Zagorsk Oxford Circus Heighington Acton Town Aberafan Rothley Cazenove Grays Tingdene Galleywood Fulton August Alwalton Newtown Linford Hook Norton Manor Nomphlab Over Brierfield Aintree Seaview Michaelmas Radwell Henlow Gorhambury Risingun Victory Actinon Nicholas Matthew Dilithium Bitton Vatican City Hove Kingstanding Battersea Blisworth Peverel Grossular Cat's-Eye Iodine Frog Island Rochelle Evington Lewes Nickhill Queen Camel Kalium Elul Cyprus Wheathampstead Silsden Ben Lomond Huguenot Djelibeybi Air Muonium Moorfield Wyrardisbury Edgbaston Scary Canary Holme Lacy Atecotti Abravannus Frensham Pond Yitu Ratae Coritanorum Innamincka Northfleet Hinckley Cartimandua Vriconium Armagh Segelocum Durovigutum Sulloniacae Onna Cinnuis Pitman Longovicium Grassington Loidis Cambridge Blue Sulfur Ripon Harptree Buckingham Kaapstad Dubris Tomar Tori Astcote Vanbrugh College Esplanade Pemba Peixe Carnonacae Singapore Banewella Dyngalyng Sin Hill Tang Hall Botley Ystradyfodwg Yanley Ozone St Wulfram Xeranthemum Ashley Ovingdean Isca Dumnoviorum Sabrina Chorley Brancepeth Oakville Batesville Promethium Feering Beniston Meppershall Eckland Huntsham Barmouth Penmaenpool Montgomery Castle Smeeton Westerby Timelessness Catherine Natrium Grampian Tripleport Dairylea Triangles Craven The University of York Shepton Beauchamp Zoons Court Briga Alloa Porton Fulney Godmanchester Almondsbury Dymchurch Longstanton Stepney Daedalus Eyeworth Mendip Dewdrop Midhurst Whitetar Nosleepno Stateline Scotswood Haydon Wick Wau Liski Valiant Monkey Town Murca Drayton Skive Quy Tiger's-eye Zuider Zee Falmouth Hart Vendredi Treize Edlesborough Newnham-on-Severn Tallinn Dullingham Brislington Technetium Chatham Mustique Leo Foulridge Surrey Tiptree Zeitz Vyru Zarqa Jiul Wour Velp Wotho Vyatka Upolu Truk Sfax Trn Ishan Suhl Sabha Surat Serov Ravar Prai Okkak Poso Iasi Nara Nules Narva Okha Nauta Vich Urga Sturt's Desert Pea Grahamston Belvedere Loose End Pisa Xenolite Boreham Xenon Luffield Amber Onyx Strensall Oatlands Park Ruddington Mack Hailsham Bailey Achurch Kingsley Dunmore Ardotalia Gobannium Gwent Philip Xi Aquae Calidae Boresti Larkins Wednesday Yubi Mier Pevek Eide Theux Jalq Yunsi Minbu Pilos Elko Thur Janze Northumberland Whitley Letocetum Gubernaculis Lemare Sorviodunum Regni Barnes Wallis Cancer Galava Tactical Straker's Passage Umbria Round Bush Misbourne Davies Moho Lehi Mogu Hansi Luni Kovno Lugoj Ledo Kazvin January Xadier Sapcote Zhemchug Crendon Juba Hariq Joux Goor Gozo Harib Galag Farsi Cali Fafa Fyn Bam Buea Afula Mapia Iola Miska Jau Looc Hunza Hyogo Lomza Hubli Cotehill Hopetreet Windium Easterly Tattersalls Viru Lajes Ocos Birq Sami Gwa Vilna Ladiz Obo Bic Salta Guna Broxbourne Sapphire Winnie the Pooh June Taunton Westray Islay Andorra La Vella Didymium Eatonville East Pennard Menzies Wallsend Quags Corner Othorpe Crich Pearl Yaffle Johnston Morning Dew Zopf Radyr Iceland Thurncourt Mororlessness Jelly Legs Kakorrhaphiophobia Teign Valley Raglan Castle Tigger Machynlleth Stannum Kirk Yetholm Harlech Hooch Turgid Strata Florida Uri Bovey Tracey Charter Llanthony Abbey Beaune Lathkill Turramurra Wham Bar Grandpont Morganite Elcombe Hall Stretton Frithelstock Dunston Allenheads Ponteland Cotherstone Vanderlin Rotherham Platinum Mogador Glamorgan Anne's New Kettle Millcroft Bluntisham Kunzite Windsor Castle Iolite Brereton Ijork Melbourn Jade Braunton Antipodes Lindrick Dale Abington Batcombe Positronium Double Diamond Openshaw Curium Middlejay Freedom Tryes Sanvey Gate Buckminster Orton Kilby Scandium Kiribati Sivan Thorpe Arnold Jellium Rowell Old Beetley Brent Ulmus Tyringham St Andrews Went Nebard Crayfish Lavatrae Buckden Bahamas Vindolanda Emersons Green Six Nations Heslington East Dashing Erudition Advent Lazyboy Camp Palatine Westmorland Linfield Alisonian Humber Cryers Hill Newbottle Mallerstang Aardvark Kingslandt Michael Eliminator Millhouses Hanslope Weston Bognor Huntingdonshire Wicken Hasketon Fulbourn Bucks Teddington Hatfield Peverel Verlucio Dedworth"
+
 	def main(args: Array[String])
 	{
+		def printGood(m: NamedMethod) = if (m.potential4Runs>=6) println(m+",P4="+m.potential4Runs+",D="+m.difficulty)
+
+
 		// Search for Plain Caters methods, no scoring
 		//val search = new StandardMethodSearch(9)
 		//val params = new NoScoreSearch()
 		//search.plainSearch(9, params)
-
-		def printGood(m: NamedMethod) = if (m.potential4Runs>=6) println(m+",P4="+m.potential4Runs+",D="+m.difficulty)
 
 		//MethodLibrary.surpriseLibraries.getLibrary(8).methods.filter(_.lhGroup=="b").filter(_.isRightPlace).filter(_.positiveFCH.size<=1).foreach(printGood)
 		//MethodLibrary.surpriseLibraries.getLibrary(8).methods.filter(_.difficulty>70).filter(_.positiveFCH.size<=1).filter(_.potential4Runs>=16).foreach((m)=> println(MethodSearchStats(m).stats))
@@ -323,16 +330,21 @@ object MethodSearch
 		*/
 
 		// Search for TD Major methods, scored by potential 4-runs
+		/*
 		val search = new StandardMethodSearch(8){
-			override def acceptPN(pn: PN, treblePos1: Int, treblePos2: Int) =
-				acceptRightPlaceAbovePN(pn, treblePos1) && acceptRightPlaceBelowPN(pn, treblePos1)
+			override def acceptPN(pn: PN, treblePos1: Int, treblePos2: Int) = true
+				//acceptRightPlaceAbovePN(pn, treblePos1) && acceptRightPlaceBelowPN(pn, treblePos1)
 		}
 		//val params = new Potential4RunSearch(0.5, 12)
-		val params = new Potential4RunSearch(0.3, 8){
+		val params = new CoursingGroupSearch(0.5, 16){
+
+			override def acceptLHPN(lhPN: PN, pns: List[PN]): Boolean = pns.head.hasConsecutivePlacesWith(lhPN)
+
 			override def acceptMethod(method: NamedMethod) =
 				super.acceptMethod(method) && method.positiveFCH.size<=1 // && method.isRightPlace && method.lhGroup=="b"
 		}
 		search.tdSearch(params)
+		*/
 
 		// Search for TD methods containing the plain course of PB at the same stage
 		/*
@@ -424,13 +436,38 @@ object MethodSearch
 		search.tdSearch(params)
 		*/
 
-		// Search for TD Maximus methods, scored by difficulty and course-4
-		//val search = new PathTrackingSearch(12)
+		// Search for TD Royal methods, scored by difficulty and course-4
+		/*
+		val search = new PathTrackingSearch(10)
 		//val params = new Course4DifficultySearch(6.4, 208, 12, 220)
 		//val params = new Course4DifficultySearch(6.6, 208, 10, 220)
 		//val params = new Course4DifficultySearch(8.0, 224, 4, 220)
-		//val params = new Course4DifficultySearch(8.0, 220, 6, 220)
-		//search.tdSearch(params)
+		val params = new Course4DifficultySearch(0.0, 80, 0, 120)
+		val pns = PN.parse("30-50.14-50-10-14").toList.map(List(_)) ++ search.getPNsForPath(search.genTDPath()).slice(10, 20)
+		search.doSearch(pns, params)
+		*/
+
+		// Search for TD Royal methods, scored by difficulty and runs
+		/*
+		val search = new PathTrackingSearch(10)
+		//val params = new Course4DifficultySearch(6.4, 208, 12, 220)
+		//val params = new Course4DifficultySearch(6.6, 208, 10, 220)
+		//val params = new Course4DifficultySearch(8.0, 224, 4, 220)
+		val params = new RunDifficultySearch(4, 1.0, 20, 0, 120)
+		search.tdSearch(params)
+		//val pns = PN.parse("30-50.14-50-10-14").toList.map(List(_)) ++ search.getPNsForPath(search.genTDPath()).slice(10, 20)
+		//search.doSearch(pns, params)
+		*/
+
+		// Search for TD Maximus methods, scored by difficulty and course-4
+		/*
+		val search = new PathTrackingSearch(12)
+		//val params = new Course4DifficultySearch(6.4, 208, 12, 220)
+		//val params = new Course4DifficultySearch(6.6, 208, 10, 220)
+		//val params = new Course4DifficultySearch(8.0, 224, 4, 220)
+		val params = new Course4DifficultySearch(8.0, 220, 6, 220)
+		search.tdSearch(params)
+		 */
 
 		// Search for TD Maximus methods with 90ET off the front ala Red Dressing Gown, scored by difficulty and course-4
 		//val search = new PathTrackingSearch(12)

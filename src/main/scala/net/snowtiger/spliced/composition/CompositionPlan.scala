@@ -2,7 +2,7 @@ package net.snowtiger.spliced.composition
 
 import net.snowtiger.ringing.{Music, NamedMethod, Perm, Row}
 import net.snowtiger.spliced.search.SearchDefinition
-import net.snowtiger.spliced.tables.{Lead, Node, _}
+import net.snowtiger.spliced.tables._
 
 import scala.collection.immutable.BitSet
 import scala.collection.mutable.ListBuffer
@@ -180,7 +180,7 @@ class CompositionPlan(val compStr: String, val calls: List[Call], val singleMeth
 		for (compNode <- calling)
 		{
 			val nodeMethods = tables.splices(compNode.nodeType).filter{_.isInSingleMethodComp(singleMethod)}
-			assert(nodeMethods.size==1, "Expecting just one single-method node: "+nodeMethods.size)
+			assert(nodeMethods.size==1, "Expecting just one single-method node, had "+nodeMethods.size)
 			val node = tables.nodeTable.intern(Node(compNode.startLH, compNode.nodeType, nodeMethods.head))
 			nodes+= node
 			if (!node.isInTable)
@@ -190,8 +190,12 @@ class CompositionPlan(val compStr: String, val calls: List[Call], val singleMeth
 					if (mustBeTrue)
 						throw new Exception("Failed to load comp plan; node is false: "+node)
 					else
+					{
 					// Must force the lead into the table even though it is false
 						tables.doAddNode(node, leads)
+						if (!node.isInTable)
+							throw new Exception("Failed to load comp plan; node is excluded: "+node)
+					}
 			}
 		}
 		Composition(nodes.toList, tables)

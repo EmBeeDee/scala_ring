@@ -18,6 +18,8 @@ case class Splice(methods: List[NamedMethod], partEnds: PartEndPermutes) extends
 	val methodString = methods.mkString
 	val com = methods.foldLeft(Tuple2(firstMethod, 0)){ (t, m) => if (t._1==m) (m, t._2) else (m, t._2+1) }._2
 	val comPerLead = com.toDouble/methods.size
+	lazy val longestNoCom = if (methods.size<2) 1 else
+		methods.sliding(2).map(p=> if (p(0)==p(1)) 1 else 0).foldLeft(List(0))((p,i)=> if (i==0) i::p else (i+p.head)::p.tail).max+1
 	def nLeads = methods.length
 	val length = methods.map{_.leadLength}.sum
 	val methodsUsed = methods.toSet

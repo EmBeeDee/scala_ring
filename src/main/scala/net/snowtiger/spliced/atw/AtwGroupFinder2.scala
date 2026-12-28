@@ -1,7 +1,5 @@
 package net.snowtiger.spliced.atw
 
-import java.io.{FileWriter, PrintWriter}
-
 import net.snowtiger.ringing.Row
 import net.snowtiger.spliced.composition.Stage
 import net.snowtiger.spliced.search.coursingorder.CoursingOrder
@@ -14,17 +12,18 @@ import scala.collection.mutable
 
 object AtwGroupFinder2 extends AtwHelper
 {
-	val nbells = 12
-	val nSets = 1
+	val nbells = 8
+	val nSets = 4
 	//val extraSet: Option[Set[CoursingOrder]] = Some(Set("53246", "65324", "24653", "53624", "24536", "62453").map{CoursingOrder(_)})
 	val extraSet: Option[Set[CoursingOrder]] = None //Some("25463 35264 56234 63542 53246 54632 26354 54263 63254".split(" ").toSet.map{(c:String)=>CoursingOrder(c)})
 
 	//val out = new PrintWriter(new FileWriter("atwGroupsExtra2.txt"))
-	val out = new PrintWriter(new FileWriter("atwGroupsMaximus2.txt"))
+	//val out = new PrintWriter(new FileWriter("atwGroupsMaximus2.txt"))
+	val out = System.out
 
-	val GenMixedSignCourses = true
+	val GenMixedSignCourses = false
 	val MaxNegativePerCourse = 10
-	val MaxGroupSize = 1
+	val MaxGroupSize = 3
 	val BestSetsOnly = false
 	val GenAllTouches = true
 	val RequireQSets = false
@@ -54,14 +53,18 @@ object AtwGroupFinder2 extends AtwHelper
 	{
 		val line = obj.toString
 		println(line)
-		out.println(line)
+		if (out!=System.out)
+			out.println(line)
 	}
 
 	def emit()
 	{
 		println()
-		out.println()
-		out.flush()
+		if (out!=System.out)
+		{
+			out.println()
+			out.flush()
+		}
 	}
 
 	def combineCOSets(coLists: Array[List[CoursingOrder]], nSets: Int, extra: Option[Set[CoursingOrder]]) =
@@ -108,8 +111,8 @@ object AtwGroupFinder2 extends AtwHelper
 					val other = coLists(i)
 					for (hookCO <- hookCOs)
 					{
-						val perm = other.head.coPerm(hookCO)
-						val permuted = other.map{(c)=> lookupCO(c.permCO(perm))}
+						val perm = other.head.bellsPerm(hookCO)  // TODO check this is right and not placesPerm!
+						val permuted = other.map{(c)=> lookupCO(c.permBy(perm))}
 						val combinedSet = permuted.toSet++coSet
 						if (combinedSet.size==permuted.size+coSet.size)
 							tryCombinations(combinedSet, (i,permuted)::foundSoFar, i.max(highestSetUsed))
@@ -148,10 +151,10 @@ object AtwGroupFinder2 extends AtwHelper
 				val requiredAtwScore = (nbells-1) * 1 * (rotation+1)
 				for (ch <- chsLeft)
 				{
-					val startLH = ch.apply(plainCourseLeads(rotation))
+					val startLH = ch.apply(plainCourseLeads(rotation-1))
 					val newAtw = atw+startLH
 					if (newAtw.score==requiredAtwScore)
-						find(newAtw, rotation+1, startLH::rotStarts, chsLeft-ch)
+						find(newAtw, rotation + 1, startLH :: rotStarts, chsLeft - ch)
 				}
 			}
 		}
@@ -164,8 +167,8 @@ object AtwGroupFinder2 extends AtwHelper
 			def rotateCOs(coToBecomePC: CoursingOrder) =
 			{
 				// Rotate all COS by the perm that takes the given CO to the plain course
-				val perm = coToBecomePC.coPerm(CoursingOrder.Start)
-				coSet.map{(co)=> lookupCO(co.permCO(perm))}
+				val perm = coToBecomePC.bellsPerm(CoursingOrder.Start)  // TODO check this is right and not placesPerm!
+				coSet.map{(co)=> lookupCO(co.permBy(perm))}
 			}
 
 			val groupedCos = relatedCOSets(coSet)
@@ -180,7 +183,8 @@ object AtwGroupFinder2 extends AtwHelper
 					val extras = groupedCos.map(groupExtra)
 					val outputCos = groupedCos.map{_.map{ (co) => co+(new Row(co.raw).signChar) }.mkString("(",",",")") }
 					val number = revFound.size
-					emit( number+".   "+groupedCos.size+"  "+rotStarts.mkString(",")+"  "+rels.mkString(" ")+"  "+outputCos.mkString(" ")+"  "+extras.mkString(" ") )
+					val (score, bestStartingCO) = GoodCOChecker.checkAllRots(coSet.toList)
+					emit( number+": "+score+"("+bestStartingCO+") "+groupedCos.size+"  "+rotStarts.mkString(",")+"  "+rels.mkString(" ")+"  "+outputCos.mkString(" ")+"  "+extras.mkString(" ") )
 					revFound = coList::revFound
 					coSetsFound+= coSetRotations
 				}

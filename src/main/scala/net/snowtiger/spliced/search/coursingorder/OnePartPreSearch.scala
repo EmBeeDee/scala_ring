@@ -21,29 +21,51 @@ object OnePartPreSearch extends CoursingOrderSearch
 			ToRemove).map{ coFromCH(_) }
 	val OkCO = Set[String]().map{ CoursingOrder(_) }
 	*/
-	///*
-	val GoodCO = Set("23456", "23564", "24536", "24653", "25346", "26435", "34256", "35426", "35426", "42356", "46532",
-		"52436", "53246", "53462", "54326", "54632", "56234", "56342", "56423", "62345", "62453", "63425", "63542", "64235", "64352", "65324", "65432").map(CoursingOrder(_))
+	/*
+	val GoodCO = Set("23456", "23564", "24365", "24536", "24653", "25346", "26435",
+		"32465", "34256", "35426", "35642", "42356", "43265", "46532",
+		"52436", "53246", "53462", "54326", "54632", "56234", "56342", "56423",
+		"62345", "62453", "63425", "63542", "64235", "64352", "65243", "65324", "65432").map(CoursingOrder(_))
 	val OkCO = CoursingOrder.positive
-	//*/
+	val GoodNeg = Set("23465", "24356", "32456", "34265", "42365", "43256",
+		"52346", "53426", "54236", "54623", "56243", "56324", "56432",
+		"62435", "63245", "64325", "65234", "65342", "65423").map(CoursingOrder(_))
+	*/
+	val GoodCO = Set("23456", "23564", "24365", "24536", "24653", "25346", "25634", "26435",
+							 			"32465", "32546", "34256", "35426", "35642",
+										"42356", "43265", "45236", "46532",
+										"52436", "53246", "53462", "54263", "54326", "54632", "56234", "56342", "56423",
+										"62345", "62534", "63254", "63425", "63542", "64235", "64352", "64523", "65243", "65324", "65432")
+			.map(CoursingOrder(_))
+	val OkCO = CoursingOrder.positive.filter(!GoodCO(_))
 
+	val AllCalls = List(Before(), Home(), Wrong())
 	//val AllCalls = List(Before(), Middle(), Wrong(), Home())
-	val AllCalls = List(Middle(), Wrong(), Home())
+	//val AllCalls = List(Middle(), Wrong(), Home())
+	//val AllCalls = List(Middle(), Wrong())
 
 	val Start = CoursingOrder.Start
 	//val Start = CO("ooe4e")
+	var maxLenReached = 0
+
+	val maxLen = 100
+	val minGood = GoodCO.size
+	val minGoodPerCO: Option[Float] = None //Some(0.7)
+	val maxOK = 3
 
 	def main(args: Array[String])
 	{
 		println("Good CO size = "+GoodCO.size)
 		println("OK CO size = "+OkCO.size)
+		/*
+		searchOneVisit(CoursingOrder("53462"),
+			Set("32546","25346","23456","24536","24365","24653","46253","46532","45362","53462").map(CoursingOrder(_)),
+			List(Wrong(),Home(),Middle(),Wrong(),Middle(),Middle(),Home(),Home(),Wrong(),Wrong()), 8);
+		*/
 		searchOneVisit(Start, Set(Start), Nil, 1)
 		//searchMultiVisit(Start, Map(), Map(), Set(Start), Home(), Nil)
+		println("Max COs reached: "+maxLenReached)
 	}
-
-	val maxLen = 18
-	val minGood = 15
-	val maxOK = 1
 
 	def printComp(calls: List[CallType]): String  =
 	{
@@ -53,16 +75,25 @@ object OnePartPreSearch extends CoursingOrderSearch
 
 	def searchOneVisit(current: CoursingOrder, found: Set[CoursingOrder], revCalls: List[CallType], score: Int)
 	{
-		def output(calls: List[CallType]) { println(""+score+"/"+found.size+" "+calls.mkString(" ")+" "+printComp(calls)) }
+		def output(scorePerCO: Float, calls: List[CallType]) {
+			println(""+score+" / "+found.size+" / "+scorePerCO+" / "+calls.mkString(" ")+" / "+printComp(calls))
+		}
 
 		if (found.size<maxLen)
 			for (call <- AllCalls)
 			{
 				val newCO = call.permute(current)
+				val scorePerCO = score.toFloat/revCalls.size
 				if (newCO==Start)
 				{
-					if (score>=minGood)
-						output((call::revCalls).reverse)
+					val len = revCalls.size+1
+					if (maxLenReached<len) maxLenReached = len
+					if (minGoodPerCO.isDefined) {
+						if (scorePerCO>minGoodPerCO.get)
+							output(scorePerCO, (call::revCalls).reverse)
+					}
+					else if (score>=minGood)
+						output(scorePerCO, (call::revCalls).reverse)
 				}
 				else if (!found.contains(newCO) && score>=found.size-maxOK)
 				{
@@ -83,7 +114,7 @@ object OnePartPreSearch extends CoursingOrderSearch
 			println(""+goodVisited.size+"/"+calls.size+" "+calls.mkString(" ")+" "+goodVisited.toList.map(_.raw).sorted.mkString(" "))
 		}
 
-		def search(callPos: OnePartPreSearch.CallType with Product with Serializable, in: Set[CoursingOrder], out: Set[CoursingOrder], callStr: String, newCO: CoursingOrder): Unit =
+		def search(callPos: OnePartPreSearch.CallType, in: Set[CoursingOrder], out: Set[CoursingOrder], callStr: String, newCO: CoursingOrder): Unit =
 		{
 			if (newCO == Start)
 			{

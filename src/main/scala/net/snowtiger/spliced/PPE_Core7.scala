@@ -1,11 +1,9 @@
 package net.snowtiger.spliced
 
-import net.snowtiger.ringing.Row
 import net.snowtiger.spliced.composition.{Composition, CompositionPlan, Major}
 import net.snowtiger.spliced.generator.SplicedGenerator
 import net.snowtiger.spliced.score._
 import net.snowtiger.spliced.search.SearchDefinitionBase
-import net.snowtiger.spliced.tables.{Lead, Node}
 
 /**
  * @author mark
@@ -17,6 +15,13 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 		"Middletons" -> "MMWWHHH "*5,		// ATW=392, music=127/34/26/3 - seed from Yorkshire
 		"GACJ NCR" -> "BBMH WHH WWBH W"*5,
 		"Morrison" -> "WM BBH BWH WM BBH BW "*3,	// False with all seeds
+
+		"AGJ-PWJS" -> "H' FIW' IH' B M'V M'VHH' FI",
+		"GACJ Y1" -> "W BHHH WBIHH MWHHH WWMMH BMMMFHHH WBHHH",
+		"Alton" -> "H' FIW' IB M'WW'WHH'H IHH M'WH' M'",
+		"Alton 1pt" -> "H' FIW' IB M'WW'WHH'H IHH M'WH' M' H' FIW' IB M'WW'WHH'H IHH M'WH' M' H' FIW' IB M'WW'WHH'H IHH M'WH' M'",
+		"DFM 6pt" -> "WHH B'V'V' M'M'F' BH WHH B'V'V' M'M'F' B",
+		"JWH" -> "W' MW'IB M'VV M'FW'IH'",
 
 		"Seed 191" ->  "B M HW B BW B MW B B B HB MB M HHW B MB HB HB B HHWW B M HW B H",		// T 5024 7-Spliced (Score=7014480, COM=119, LR=3, ATW=343, music=179/38/36/11/2, LWM=88)  EEE-BSS-CE- CO-SSY YS-BBL ELO-BO-L SS-SC L-ELEEL-SES-EO BBO-EEOOB-BLL- BEO-YEOBOB-EO-YY CYY-OBOL- OC- LS-OOLEO OL-SEOEL L-LE-YS- EYYLS-EYYYO- BCCEC-BS-BBE- CYCCSYS- SCCC-E OBBBL-YSC SY-CS YYC-OLEO OC- BBBLOB-SSS CC-SC- B(23/51) C(21/24) E(25/29) L(19/16) O(25/14) S(25/33) Y(19/12)  (LTLM=17, LA=40, homes=23) ATW
 	 	"Seed 190.2" -> "B M HW B BW B MW B B B HB MB M HHW B MB HB HB B HHMB B M HW B H",
@@ -61,7 +66,7 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 
 		"agr1" -> "MH WW BMWH BMM BBBW BHH MHH MW' MWHH WH' MWW BWW BHH WMH WHHH",
 		"agr2" -> "MH WW BMWH BMM BBBW BHH MHH MW MWHH WH MWW BWW BHH WMH WHHH",
-		"agr3" -> "MH WWBM WH BM WWW MBBB WBHH MHH MW MWHH WB W WH WWWB WWBHH WMH WHHH"
+		"agr3" -> "MH WW BMWH BM WWW MBBB WBHH MHH MW MWHH WB WWH WWWB WWBHH WMH WHHH"
 	)
 
 	val callings44 = List(
@@ -178,7 +183,7 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 		"M B M M W H B W B M M H M W B B W W H H W M M W B M B B W H B M W M M B H W W B"		// 196
 	)
 
-	val mbd3part1 = "WMW BBH MMH  WM BBH MMH"*3
+	val mbd3part1 = "WMW BBH MMH  WM BBH MMH"
 	val dfm = "BMH MMH MWHH BHH WBBH MMH "*3	// T 5088 7-Spliced (Score=7014524, COM=139, LR=2, ATW=343, music=190/57/41/17/0, LWM=92)  CY-LCS-YE- O-EES-YE- O-C-SCY- CYSCE- CLCYO-BEE- B- CL-SSO-SL-ECSEC- BLEY-B-YE- SS-OB O-EY- O-OC-YO- L-EELOB-B YSCLY- YSLSS- YC-YS- B- CL-SCO-SE-OO- BEEC-SL E-YO- OBOS-SES-EC- L-B-SO- O-C-B YSECS- SEE- LCYYE-BBL- OBOLO- BC-OEO-EC-OO- SCY-OBBO L-ES- B(18/6) C(24/10) E(27/27) L(16/9) O(27/92) S(27/32) Y(20/14)  (LTLM=28, LA=28, homes=29) ATW
 	val dfm3part1 = "BMH MMH MWHH BHH WBBH MMH "
 	val dfm3part2 = "BW BH MWHH BBWH BW BH MWHH BBW " // Don: T 5184 7-Spliced (Score=7009827, COM=138, LR=2, ATW=237, music=161/48/27/21/0, LWM=102)  YC-OOC-B LEL-BO B- L-Y-O- LSSYS- SC-YE-BE-E- YC-OOC-B LEL-BO B- L-Y-O- LSSYS- SC-YE-BE-E- B(24/12) C(18/10) E(24/41) L(24/12) O(24/26) S(24/43) Y(24/17)  (LTLM=16, LA=23, homes=12)
@@ -188,26 +193,38 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 	// T 5056 7-Spliced (Score=7014268, COM=133, LR=3, ATW=343, music=211/67/41/13/2, LWM=90)  OE-OE- LEC- BOBBL-E OL-SC YC-CE-LS-O'EOBBEO'SYCE- B- ES-B LLO-BSS-BC CO-B-E OBB-SY- SCCCYYY- SE-L YS-BC-SO-BBOOB-E'LYCS Y'CYCO- OC- YE-OOLES-CS E-BBLEO-OY-E YY-YS- OS- CL-OLE-BS-OE OO-BBL EOB-O'CYEY Y'LE- CEL- LY-SES-SC L-ELOL-CEYCC-E B(22/26) C(23/16) E(27/62) L(19/10) O(27/56) S(20/22) Y(20/19)  (LTLM=17, LA=30, homes=26) ATW
 	// T 5088 7-Spliced (Score=7014263, COM=133, LR=3, ATW=343, music=212/64/42/14/0, LWM=91)  SY-YY- LCL- BOBLO-SEY-BC-SO-EC-O'EL LOEO'SYYO- EYYSC- OBBBO-E SY-SEOLL L-Y-OS-E YY-OB B- OC- OBOE-L CC-SE-CO-BEE EOB-E'LOBBLO'SCCE- LSL- CE-B CY-CLS-C-OS-E OBB-OE- ECCSY- CSCS-B BEO-EY-BO BEE-BBOOB-E'CSLY Y'EO- B- EY-L CS-BLL L-BS YL-B-E B(27/30) C(20/14) E(27/55) L(20/4) O(27/66) S(19/23) Y(19/20)  (LTLM=13, LA=41, homes=28) ATW
 
-
 	//val calling = callings44(0)
 	//val calling = betaSplit
 
-	val calling = callings("agr3")
-	//val calling = callings("new3")
+	//val calling = callings("Seed 198.2")
+	//val calling = callings("DFM 6pt")
+	//override val seed = Some("T 5088 7-Spliced (Score=7009065, COM=135, LR=3, ATW=295, music=173/69/25/15/1, LWM=101)  EC-SSY-LOOLO- BE'O'YLO'CS'B'SC'O-YEOBE- EC-SSY-LOOLO- BE'O'YLO'CS'B'SC'O-YEOBE B(27/30) C(21/8) E(21/71) L(21/12) O(21/24) S(24/16) Y(24/12)  (LTLM=21, LA=24, homes=9)")
+	//val calling = callings("Alton")
+	//override val seed = Some("T 5088 7-Spliced (Score=7007071, COM=114, LR=3, ATW=277, music=236/90/32/21/17, LWM=91)  B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B(30/113) C(21/16) E(30/22) L(18/11) O(30/56) S(15/12) Y(15/6)  (LTLM=25, LA=25, homes=9)")
+	//val calling = callings("agr2")
+	val calling = dfm3part3
+	//override val seed = Some("T 5088 7-Spliced (Score=7007071, COM=114, LR=3, ATW=277, music=236/90/32/21/17, LWM=91)  B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B(30/113) C(21/16) E(30/22) L(18/11) O(30/56) S(15/12) Y(15/6)  (LTLM=25, LA=25, homes=9)")
+	//override val seed = Some("T 5088 7-Spliced (Score=7007081, COM=115, LR=3, ATW=280, music=237/90/32/21/17, LWM=90)  B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-SEY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B(30/113) C(20/16) E(30/22) L(18/11) O(30/56) S(16/13) Y(15/6)  (LTLM=25, LA=35, homes=27)")
+	//override val seed = Some("T 5088 7-Spliced (Score=7007071, COM=114, LR=3, ATW=276, music=238/90/32/21/19, LWM=90)  B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYL' B- EE-ECY- OS- BB'C-E' CCC'OOO B' BOO-EEY-LOB'B EL-B-OOB'BELEE-YLSCS'OC-YSS- LYO' B- EE-ECY- OS- BB'C-E' CCC'OOO B(30/113) C(21/16) E(30/22) L(17/11) O(31/58) S(15/12) Y(15/6)  (LTLM=25, LA=35, homes=27)")
+
+	//val calling = callings("JWH")
 
 	//val calling = callings("Seed 191")
 	//val calling = callings("Bristol 5152 no.3")
 	//val calling = "B M HMW M HB B MMB B B B B HB HB B HHW B B BW B M HB M HW BW HW HH"
 
 	val methods = List(london, superlative, cambridge, yorkshire, cornwall, bristol, lessness)
+	//val methods = List(superlative, cambridge, cornwall, lessness, yorkshire)
+	//val methods = List(superlative, cambridge, lessness, bristol, yorkshire)
 
 	//override val seed = Some("PPE/core6_dfm.txt")
-	//override val seed: Option[String] = Some("T 5024 7-Spliced (Score=7015150, COM=124, LR=3, ATW=343, music=241/68/46/14/3, LWM=80)  O-EEEOO- OBOBOC-SSY YYSC-YSE-SS O-OOBB-O- CY-OB BB-YCESS-OLOL OO-LEOEE-BBE EEO-SESC-B BEO-SC- LEEOEO- O-CO- B- O-OBBL-YYC YSY-S-E- LCO- BEOEO-E- YLCSLC-BY SL-E YSSY-L SS-CEOE-B-B LEE-LYSYL- CCSES- BLOEE-B E-EY- CSYC-O- B- LOOBE- B(22/38) C(16/10) E(31/44) L(15/5) O(32/92) S(23/40) Y(18/12)  (LTLM=42, LA=47, homes=27) ATW")
+	//override val seed: Option[String] = Some("T 5024 5-Spliced (Score=5013484, COM=112, LR=4, ATW=245, music=233/57/43/21/1, LWM=70)  O-CCYY- YCSY-SYC YCSC-SSO-SS E-ES CE-CYS- CS-YY CYS-OS-CSSY YC-OOOOC-OE EOOC-EYYY-SSS YS-YS- ECO- E-OOEO- OS- E-OOE-CYS YCS-EEOO-O- YCYCYCY- YO-E- E-EEOO-SYC CSSS-OEO-EE-SEO-CYY YS-EEE- SCESC- CE-SYS CYS-EY- CCCC-E- EEY- EOOEE- C(31/31) E(33/54) O(28/50) S(33/58) Y(32/40)  (LTLM=21, LA=33, homes=26) ATW")
 
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 
 	def generate() = tunnel(this)
+	//def generate(): Unit = onenudge(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()
 	//def generate() = compareCallings()
@@ -218,7 +235,7 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0
 
-
+	/*
 	val duffers = Set(Row("15324678"), Row("13567284"))
 	override def acceptNode(node: Node, leads: List[Lead]) =
 	{
@@ -227,27 +244,38 @@ object PPE_Core7 extends SplicedGenerator with SearchDefinitionBase with Standar
 		else
 			true
 	}
+	 */
 
 	def scoreFn(comp: Composition) = atwScore(comp)
 
 	def atwScore(comp: Composition) =
 		comp.methodsUsed.size*1000000 +
-				comp.atwScore*35 -
-				comp.falseScore*100 +
+				comp.atwScore*45 -
+				comp.falseScore*200 +
 				ScoreFactory.balanceScore(comp)*1 +
 				(ScoreFactory.strictLenScore(comp)*3)/2 -
-				comp.longestNoComRun*5 + (if (comp.longestNoComRun<=3) 20 else 0) +
-				4*comp.music(0)+4*comp.music(1)
+				comp.longestNoComRun*15 + (if (comp.longestNoComRun<=3) 20 else 0)
+				//2*(4*comp.music(0)+4*comp.music(1))
 				//2000/(comp.falseScore+1) - 10*comp.falseScore
 
 	def balanceScore(comp: Composition) =
 		comp.methodsUsed.size*1000000 +
-				comp.atwScore*2 +
+				comp.atwScore*2 -
+				comp.falseScore*200 +
 				ScoreFactory.balanceScore(comp)*40 +
-				(ScoreFactory.strictLenScore(comp)*3)/2 -
+				(ScoreFactory.strictLenScore(comp)*4)/2 -
 				comp.longestNoComRun*3 +
 				(if (comp.isAtw) 100 else 0) +
-				comp.music(0)+comp.music(1)
+				2*(comp.music(0)+comp.music(1))
+
+	def musicScore(comp: Composition) =
+		comp.methodsUsed.size*1000000 -
+				comp.falseScore*200 +
+				ScoreFactory.balanceScore(comp)*20 +
+				comp.com +
+				ScoreFactory.strictLenScore(comp) -
+				comp.longestNoComRun*15 +
+				10*(comp.music(0)+comp.music(1))
 
 	def noComScore(comp: Composition) =
 		comp.methodsUsed.size*1000000 +

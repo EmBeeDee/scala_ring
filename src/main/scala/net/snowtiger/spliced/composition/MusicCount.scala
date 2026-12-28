@@ -46,6 +46,8 @@ class MusicCount(val defs: Array[Music]) extends Ordered[MusicCount] with Subtra
 
 	def apply(i: Int) = counts(i)
 
+	def sum: Int = counts.sum
+
 	def compare(that: MusicCount) =
 	{
 		var c = 0

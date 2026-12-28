@@ -91,7 +91,7 @@ class AtwHelper
 		cos.toList match
 		{
 			case List(a) => "lone"
-			case List(a,b) => b.permCO(a.coPerm(b))
+			case List(a,b) => b.permBy(a.bellsPerm(b))  // TODO check this is right and not placesPerm!
 			case _ => "-"
 		}
 	}

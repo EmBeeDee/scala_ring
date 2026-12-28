@@ -24,6 +24,7 @@ trait SearchDefinition
 
 	def getCompPlan: CompositionPlan
 
+	/** These are not permuted by the part end for multiparts! */
 	def getExcludedLeads: Iterable[Lead]
 
 	def acceptSplice(splice: Splice) = true
