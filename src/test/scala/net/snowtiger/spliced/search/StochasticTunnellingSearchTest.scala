@@ -1,8 +1,11 @@
 package net.snowtiger.spliced.search
 
+import net.snowtiger.spliced.composition.Composition
 import net.snowtiger.spliced.search.SearchBaseTest.ThreeHomes
 import org.junit.Assert._
 import org.junit.Test
+
+import scala.util.Random
 
 class StochasticTunnellingSearchTest
 {
@@ -48,5 +51,38 @@ class StochasticTunnellingSearchTest
 		assertTrue(found.head.score > seed.score)
 		assertEquals(ThreeHomes.methods.toSet, found.head.methodsUsed)
 		assertEquals(found.head.score, found.map(_.score).max)
+	}
+
+	@Test def reheatsFromBestWhenFrozen(): Unit =
+	{
+		Random.setSeed(1)
+		var scoreBeforeMove = 0
+		var frozenScores = List[Int]()
+		var restarts = List[(Int, Int)]()
+		var justReheated = false
+		val freezing = new StochasticTunnellingSearch(ThreeHomes, 20000, 1.0/2000)
+		{
+			override val movesBeforeReheat = 500
+			override def adjustBeta(beta: Double, averageTunnelE: Double) = 1e12
+			override def reheatedBeta =
+			{
+				frozenScores::= scoreBeforeMove
+				justReheated = true
+				super.reheatedBeta
+			}
+			override def randomMoveAllowFalse(comp: Composition, triesLeft: Int) =
+			{
+				if (justReheated)
+					restarts::= (comp.score, bestComps.head.score)
+				justReheated = false
+				scoreBeforeMove = comp.score
+				super.randomMoveAllowFalse(comp, triesLeft)
+			}
+		}
+		val best = freezing.varyFromSeed().head
+		assertTrue("Never froze below the best", frozenScores.exists(_ < best.score))
+		assertFalse(restarts.isEmpty)
+		for ((restartScore, bestScore) <- restarts)
+			assertEquals(bestScore, restartScore)
 	}
 }
