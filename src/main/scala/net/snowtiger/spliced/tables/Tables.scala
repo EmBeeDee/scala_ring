@@ -4,7 +4,6 @@ import net.snowtiger.ringing.{Method, NamedMethod, Row}
 import net.snowtiger.spliced.composition._
 import net.snowtiger.spliced.search.SearchDefinition
 
-import java.util
 import scala.collection.immutable.TreeSet
 import scala.collection.mutable.ListBuffer
 import scala.collection.{BitSet, SortedMap, mutable}
@@ -431,7 +430,7 @@ class Tables(searchDef: SearchDefinition)
 			//out.print(compNode+": ")
 			val lh = compNode.startLH
 			var alts = nodeAlternatives(lh)
-			var trueAlts = util.Arrays.stream(alts).parallel().filter{!isInevitablyFalse(_)}.toArray(new Array[Node](_))
+			var trueAlts = alts.filter{!isInevitablyFalse(_)}
 			val nRemoved = alts.size-trueAlts.size
 			totalNodesPruned+= nRemoved
 			if (nRemoved>0)
