@@ -46,9 +46,9 @@ case class Splice(methods: List[NamedMethod], partEnds: PartEndPermutes) extends
 		var lh = from
 		def nextLead(m: NamedMethod) =
 		{
-			val curr = lh;
-			lh = curr.apply(m.plainPerm);
-			leadTable.getInterned(Lead(curr, m))
+			val lead = leadTable.getInterned(Lead(lh, m))
+			lh = lead.nextLH
+			lead
 		}
 		methods.map {nextLead(_)}
 	}

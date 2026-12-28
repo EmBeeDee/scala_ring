@@ -4,6 +4,7 @@ import net.snowtiger.ringing.{Method, NamedMethod, Row}
 import net.snowtiger.spliced.composition._
 import net.snowtiger.spliced.search.SearchDefinition
 
+import java.util
 import scala.collection.immutable.TreeSet
 import scala.collection.mutable.ListBuffer
 import scala.collection.{BitSet, SortedMap, mutable}
@@ -37,7 +38,8 @@ class Tables(searchDef: SearchDefinition)
 
 	// Temporary tables used whilst building lead falseness and nodes
 	val splices = mutable.Map[NodeType, TreeSet[Splice]]()
-	val leadRows = mutable.Map[Lead, Set[Row]]()
+	val leadsAdded = mutable.Set[Lead]()
+	val leadsByRow = mutable.Map[Row, List[Lead]]()
 	val crossFalseness = mutable.Map[Set[NamedMethod], Int]()
 	val methodLeadCounts = mutable.Map[NamedMethod, Int]()
 	val nodeLeads = mutable.Map[Int, List[Int]]()
@@ -75,6 +77,8 @@ class Tables(searchDef: SearchDefinition)
 	{
 		def nextLeadHeadByCall(lh: Row, m: Method, call: Call) = lh.apply(m.callPerm(call.pn))
 
+		val calledLHs = mutable.Map[(Lead, Call), Row]()
+
 		var nodeSplices:TreeSet[Splice] = null
 
 		/** Recursive call builds all splices between start and end calling positions of the node type,
@@ -98,14 +102,14 @@ class Tables(searchDef: SearchDefinition)
 					if (searchDef.acceptLead(tryLead))
 					{
 						val lead = leadTable.getInterned(tryLead)
-						val nextLH = currentLH.apply(m.plainPerm)
+						val nextLH = lead.nextLH
 						// Allowed to finish on a plain lead if nodeType is plained
 						if (nextLH==nodeType.end.plainCourseLH && nodeType.endCall.isPlain)
 							addSplice(Splice((m::splice).reverse, compPlan))
 						else
 						{
 							if (!nodeType.endCall.isPlain &&
-									nodeType.end.maskedLH==nodeType.end.maskAllButTenor(nextLeadHeadByCall(currentLH, m, nodeType.endCall)))
+									nodeType.end.maskedLH==nodeType.end.maskAllButTenor(calledLHs.getOrElseUpdate((lead, nodeType.endCall), nextLeadHeadByCall(currentLH, m, nodeType.endCall))))
 								addSplice(Splice((m::splice).reverse, compPlan))
 							// Worth continuing to look at other splices since there may be another way to bring up the call
 							buildSplices(nodeType, nextLH, leadheads+currentLH, m::splice)
@@ -153,7 +157,7 @@ class Tables(searchDef: SearchDefinition)
 			progress.emit
 		}
 		out.println()
-		out.println(leadRows.size+" leads")
+		out.println(leadsAdded.size+" leads")
 
 		out.println("Method cross falseness:")
 		crossFalseness.foreach( (p)=>
@@ -165,7 +169,8 @@ class Tables(searchDef: SearchDefinition)
 		})
 
 		// Clear temporary
-		leadRows.clear()
+		leadsAdded.clear()
+		leadsByRow.clear()
 		crossFalseness.clear()
 		methodLeadCounts.clear()
 	}
@@ -175,7 +180,7 @@ class Tables(searchDef: SearchDefinition)
 	 *  assumed to be present in each part. */
 	def addLead(lead: Lead, multiPart: Boolean)
 	{
-		if (!leadRows.contains(lead))
+		if (!leadsAdded.contains(lead))
 		{
 			// Generate rows for lead for all parts, and calculate music
 			lead.music = new MusicCount(compPlan.musicDefs)
@@ -207,19 +212,18 @@ class Tables(searchDef: SearchDefinition)
 			{
 				// The falseLeads table always includes the lead itself
 				lead.falseLeads+= lead.n
-				// Compare against all previously-generated leads to build falseness sets
-				for (other <- leadRows.keySet)
+				// All previously-generated leads which share a row with this one are false against it
+				for (other <- rows.flatMap{ leadsByRow.getOrElse(_, Nil) })
 				{
-					if (!trueSets(rows, leadRows(other)))
-					{
-						lead.falseLeads+= other.n
-						other.falseLeads+= lead.n
-						val crossSet = Set(lead.method, other.method)
-						crossFalseness+= crossSet -> (1+crossFalseness.getOrElse(crossSet, 0))
-					}
+					lead.falseLeads+= other.n
+					other.falseLeads+= lead.n
+					val crossSet = Set(lead.method, other.method)
+					crossFalseness+= crossSet -> (1+crossFalseness.getOrElse(crossSet, 0))
 				}
-				// Finally add the lead's rows to leadRows, for falseness checks with subsequent leads
-				leadRows+= lead->rows
+				// Finally index the lead by its rows, for falseness checks with subsequent leads
+				for (row <- rows)
+					leadsByRow+= row -> (lead::leadsByRow.getOrElse(row, Nil))
+				leadsAdded+= lead
 				methodLeadCounts+= lead.method -> (1+methodLeadCounts.getOrElse(lead.method, 0))
 			}
 		}
@@ -238,7 +242,7 @@ class Tables(searchDef: SearchDefinition)
 			var progress = new TableBuildProgress(1000, out)
 			for (compNode <- compPlan.calling; splices <- splices(compNode.nodeType))
 			{
-				val node = nodeTable.intern( NodeImpl(compNode.startLH, compNode.nodeType, splices) )
+				val node = nodeTable.getExisting( NodeImpl(compNode.startLH, compNode.nodeType, splices) )
 				if (!node.isInTable)
 					addToTable(node)
 				progress.emit
@@ -302,20 +306,28 @@ class Tables(searchDef: SearchDefinition)
 		val seedNode = inSeed(node)
 		if (seedNode || leads.tail.forall{ (l:Lead)=> !compPlan.nodeStartLeads(l.startLH) } )
 		{
-			// Check node is not internally false. In doing this we build the falseleads bitset as a side effect:
-			// this is the union of the false leads of all the leads in this node (which include the leads themselves)
-			// Accumulating and storing it just once per node is much more efficient than doing it in the inner loop.
-			// Note that the internally-false check works in the loop only because the node falseleads don't yet include
-			// the lead itself!
-			node.falseLeads = BitSet()
-			def isInternallyFalse(lead: Lead) = {val isFalse = lead.internallyFalse || lead.containsRounds || node.falseLeads.contains(lead.n); node.falseLeads++=lead.falseLeads; isFalse}
-			// We have to use forall instead of exists because we need to process every lead!!
-			val isInternallyTrue = leads.forall(!isInternallyFalse(_))
+			val isInternallyTrue = areTrueTogether(leads)
 			node.internallyFalse = if (isInternallyTrue) 0 else 1
-			if (seedNode || (isInternallyTrue && (node.falseLeads & compPlan.excludedLeadNumbers).isEmpty))
-				doAddNode(node, leads)
+			if (seedNode || isInternallyTrue)
+			{
+				// The union of the false leads of all the leads in this node (which include the leads themselves).
+				// Accumulating and storing it just once per node is much more efficient than doing it in the inner loop.
+				// Most nodes are internally false, so it is only built for those which are not.
+				val falseLeads = mutable.BitSet()
+				leads.foreach{ falseLeads|= _.falseLeads }
+				node.falseLeads = falseLeads.toImmutable
+				if (seedNode || (node.falseLeads & compPlan.excludedLeadNumbers).isEmpty)
+					doAddNode(node, leads)
+			}
 		}
 		leads
+	}
+
+	private def areTrueTogether(leads: List[Lead]): Boolean = leads match
+	{
+		case Nil => true
+		case lead::others => !lead.internallyFalse && !lead.containsRounds &&
+				others.forall{ (other)=> !lead.falseLeads.contains(other.n) } && areTrueTogether(others)
 	}
 
 	def doAddNode(node: Node, leads: List[Lead]): Unit =
@@ -326,6 +338,7 @@ class Tables(searchDef: SearchDefinition)
 		// Allow search definition to reject nodes - e.g. too long with too little music
 		if (searchDef.acceptNode(node, leads))
 		{
+			nodeTable.intern(node)
 			// Add to nodeAlternatives table
 			val startLH = node.startLH
 			val altSet = nodeAlternativesWorking.getOrElse(startLH, Set())
@@ -406,22 +419,19 @@ class Tables(searchDef: SearchDefinition)
 		def makeLeadTree(lh: Row) = new LeadTree(nodeAlternatives(lh).map{(node)=> nodeLeads(node.n)}.toList)
 		val leadTrees = Map[Row,LeadTree]() ++ compPlan.calling.map{(n)=> (n.startLH, makeLeadTree(n.startLH))}
 
-		def isInevitablyFalse(node: Node, progress: TableBuildProgress) =
+		def isInevitablyFalse(node: Node) =
 		{
 			def canBeTrue(lh: Row) = lh==node.startLH || leadTrees(lh).canBeTrue(node)
-			def foundBad = compPlan.calling.exists{(n)=> ! canBeTrue(n.startLH)}
-			progress.emit
-			/*!inSeed(node) &&*/ foundBad
+			compPlan.calling.exists{(n)=> ! canBeTrue(n.startLH)}
 		}
 
 		var totalNodesPruned = 0
 		for (compNode <- compPlan.calling)
 		{
-			var progress = new TableBuildProgress(1000, out)
 			//out.print(compNode+": ")
 			val lh = compNode.startLH
 			var alts = nodeAlternatives(lh)
-			var trueAlts = alts.filter{!isInevitablyFalse(_, progress)}
+			var trueAlts = util.Arrays.stream(alts).parallel().filter{!isInevitablyFalse(_)}.toArray(new Array[Node](_))
 			val nRemoved = alts.size-trueAlts.size
 			totalNodesPruned+= nRemoved
 			if (nRemoved>0)
@@ -479,12 +489,12 @@ class Tables(searchDef: SearchDefinition)
 	class LeadTree(remainingTree: List[List[Int]])
 	{
 		val count = remainingTree.size
-		val leaves: Map[Int, LeadTree] = makeLeaves()
+		private val leaves: Array[(Int, LeadTree)] = makeLeaves()
 
 		private def makeLeaves() =
 		{
 			val headTree = remainingTree.filter{!_.isEmpty}.groupBy(_.head)
-			headTree.mapValues((xs)=> new LeadTree(xs.map{_.tail})).toMap
+			headTree.map{ case (lead, xs)=> (lead, new LeadTree(xs.map{_.tail})) }.toArray
 		}
 
 		def canBeTrue(node: Node): Boolean =
@@ -567,11 +577,6 @@ class Tables(searchDef: SearchDefinition)
 
 	}
 
-	/** More efficient if smaller set first */
-	private def trueSets[T](one: Set[T], two: Set[T]): Boolean = one.forall{!two(_)}
-
-	private def trueSets(one: Set[Int], two: mutable.BitSet): Boolean = one.forall{!two(_)}
-
 	def time(name: String, fnToTime: => Unit)
 	{
 		val t = System.currentTimeMillis()
@@ -590,6 +595,9 @@ case class Lead(startLH: Row, method: NamedMethod) extends Numberable
 	var music: MusicCount = _
 	/** Can be more than one for multiparts - refers to individual leads, not all leads for the part */
 	var nleadsWithoutMusic = 0
+
+	/** Leadhead reached by a plain lead */
+	lazy val nextLH = startLH.apply(method.plainPerm)
 
 	def getRows =
 	{

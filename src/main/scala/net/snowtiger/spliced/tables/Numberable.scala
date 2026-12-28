@@ -35,6 +35,9 @@ class Numberer[T <: Numberable]
 		}
 	}
 
+	/** Returns the interned item equal to this one if there is one, else the item itself, without interning it */
+	def getExisting(item: T): T = allocated.getOrElse(item, item)
+
 	def getAll = allocated.keySet
 
 	def clear()
