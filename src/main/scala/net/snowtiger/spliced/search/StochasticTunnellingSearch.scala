@@ -16,6 +16,9 @@ import scala.util.Random
  * There is no cooling schedule. The inverse temperature beta is adjusted to hold the average transformed energy at
  * a threshold, which balances local search near the best composition against tunnelling away from it. The paper says to
  * reduce beta when the average is above the threshold, but that drives the average further away; here beta is increased.
+ * <p>
+ * Cooling cannot bring the average down if the search is stuck in a local optimum worse than the best composition, and
+ * would freeze it there. So if the energy stays the same for too many moves, the search reheats and returns to the best.
  *
  * @author mark
  * @param gamma Sets the scale of the flattening: energies more than a few multiples of 1/gamma above the best look alike.
@@ -28,6 +31,9 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 	val tunnellingThreshold = 0.03
 	val movesPerBetaChange = 100
 	val betaFactor = 1.1
+	val movesBeforeReheat = 5000
+	/** In units of score, for compositions close to the best */
+	val reheatTemperature = 40.0
 	val movesPerProgressReport = 1000000
 
 	def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
@@ -47,13 +53,17 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 		var bestE = e
 		var beta = 1.0
 		var tunnelTotal = 0.0
+		var movesAtSameEnergy = 0
 		for (k <- 1 to kMax)
 		{
+			movesAtSameEnergy+= 1
 			for (newState <- randomMoveAllowFalse(state, 0))
 			{
 				val newE = energy(newState)
 				if (acceptMove(tunnelEnergy(e, bestE), tunnelEnergy(newE, bestE), beta))
 				{
+					if (newE != e)
+						movesAtSameEnergy = 0
 					state = newState
 					e = newE
 					if (newE < bestE)
@@ -74,6 +84,13 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 				beta = adjustBeta(beta, tunnelTotal/movesPerBetaChange)
 				tunnelTotal = 0.0
 			}
+			if (movesAtSameEnergy>=movesBeforeReheat)
+			{
+				state = best
+				e = bestE
+				beta = reheatedBeta
+				movesAtSameEnergy = 0
+			}
 			if (k%movesPerProgressReport==0)
 				out.println("Best after "+k+" moves: "+best)
 		}
@@ -91,5 +108,8 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 	/** Cools when the search is mostly tunnelling, and heats when it is stuck close to the best composition */
 	def adjustBeta(beta: Double, averageTunnelE: Double) =
 		if (averageTunnelE>tunnellingThreshold) beta*betaFactor else beta/betaFactor
+
+	/** The transformed energy has slope gamma at the best composition, so beta*gamma is the inverse temperature there */
+	def reheatedBeta = 1/(gamma*reheatTemperature)
 
 }
