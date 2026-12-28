@@ -225,7 +225,7 @@ abstract class SearchBase(val searchDef: SearchDefinition)
 	{
 		var newVariations = variations;
 		for (comp <- newComps)
-			newVariations = keepComp(newComps.head, newVariations, max)
+			newVariations = keepComp(comp, newVariations, max)
 		newVariations
 	}
 
