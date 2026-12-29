@@ -33,7 +33,7 @@ case class EmptyNode(cloneNode: Node) extends Node
 
 	def setRank(falseness: Double) {rank = falseness}
 
-	override def mut = MethodUseTracker()
+	override def leadheadsForAllParts = Nil
 	override def atw = MultiAtw()
 
 	/** Note - doesn't intern Leads, so they probably won't be populated with music, false tables etc */

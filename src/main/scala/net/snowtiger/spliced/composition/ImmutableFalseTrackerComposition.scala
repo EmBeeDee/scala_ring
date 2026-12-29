@@ -3,23 +3,31 @@ package net.snowtiger.spliced.composition
 import net.snowtiger.ringing.NamedMethod
 import net.snowtiger.spliced.tables.{Node, Tables}
 
+import scala.annotation.tailrec
+
 /**
+ * Adjusts its totals when a node is replaced, instead of adding them up again from all the nodes.
+ *
  * @author mark
  */
 
-case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1: List[Node], methodUseTracker: MethodUseTracker, tables1: Tables)
+case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1: List[Node], workCount: WorkCount, music1: MusicCount, length1: Int, tables1: Tables)
 		extends ImmutableCompositionBase(nodes1, tables1)
 {
 	override def makeNew(nodes: List[Node], tables: Tables) =
 		Composition(nodes, tables)
 
-	override lazy val methodsUsed: Set[NamedMethod] = methodUseTracker.methodUse.keySet
+	override lazy val length = length1
 
-	override def methodCounts(methods: List[NamedMethod]) = methods.map(m => methodUseTracker.methodUse.getOrElse(m, 0))
+	override lazy val music = music1
 
-	override def atwScore = methodUseTracker.atwScore
+	override lazy val methodsUsed: Set[NamedMethod] = workCount.methodsUsed
 
-	override def isAtw = methodUseTracker.isAtw
+	override def methodCounts(methods: List[NamedMethod]) = methods.map(workCount.nLeads(_))
+
+	override def atwScore = workCount.atwScore
+
+	override def isAtw = workCount.isAtw
 
 	override def balanceString = super.balanceString
 
@@ -28,16 +36,23 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 		val (pre, post) = nodes.splitAt(i)
 		val oldNode = post.head
 		val postTail = post.tail
-		val newNodes = pre++(newNode::postTail)
-		val oldFalse = doubleFalseScore(oldNode, pre)+doubleFalseScore(oldNode, postTail)
-		val newFalse = doubleFalseScore(newNode, pre)+doubleFalseScore(newNode, postTail)
-		val newScore = falseScore+newFalse-oldFalse
-		val newMethodTracker = methodUseTracker + newNode.mut - oldNode.mut
-		ImmutableFalseTrackerComposition(newScore, newNodes, newMethodTracker, tables)
+		val newFalse = falseScoreChange(oldNode, newNode, pre, 0) + falseScoreChange(oldNode, newNode, postTail, 0)
+		ImmutableFalseTrackerComposition(
+			falseScore + newFalse,
+			pre++(newNode::postTail),
+			workCount.replace(tables.workIn(oldNode), tables.workIn(newNode)),
+			music + newNode.music - oldNode.music,
+			length + (newNode.length-oldNode.length)*tables.compPlan.nparts,
+			tables)
 	}
 
-	private def doubleFalseScore(node: Node, nodes: List[Node]): Int =
-		nodes.map{ (other)=> Composition.falseScore(node, other)+Composition.falseScore(other, node)}.sum
+	@tailrec
+	private def falseScoreChange(oldNode: Node, newNode: Node, others: List[Node], change: Int): Int =
+		if (others.isEmpty)
+			change
+		else
+			falseScoreChange(oldNode, newNode, others.tail, change + doubleFalseScore(newNode, others.head) - doubleFalseScore(oldNode, others.head))
 
+	private def doubleFalseScore(node: Node, other: Node): Int =
+		Composition.falseScore(node, other) + Composition.falseScore(other, node)
 }
-

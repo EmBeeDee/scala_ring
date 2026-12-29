@@ -35,21 +35,12 @@ case class NodeImpl(startLH: Row, nodeType: NodeType, splice: Splice) extends No
 
 	def setRank(falseness: Double) { rank = falseness * music(0) * splice.com}
 
-	// Use EITHER the MethodUseTracker, or atw+methodsUsed
-	lazy val mut =
-	{
-		var mut = MethodUseTracker()
-		val lhs = splice.genLeadheadsAndMethodsForAllParts(startLH)
-		for ((lh,m) <- lhs)
-			mut+= MethodUseTracker(m, lh)
-		mut
-	}
+	def leadheadsForAllParts = splice.genLeadheadsAndMethodsForAllParts(startLH)
 
 	lazy val atw =
 	{
 		var atw = MultiAtw()
-		val lhs = splice.genLeadheadsAndMethodsForAllParts(startLH)
-		for ((lh,m) <- lhs)
+		for ((lh,m) <- leadheadsForAllParts)
 			atw+= BitAtw(m, lh)
 		atw
 	}

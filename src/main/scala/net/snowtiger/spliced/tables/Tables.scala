@@ -35,6 +35,19 @@ class Tables(searchDef: SearchDefinition)
 	val nodeTable = new NodeTable()
 	val leadTable = new LeadTable()
 
+	/** Includes the calling method, used by the seeds, and any methods only found in excluded leads */
+	private lazy val workIndex = new WorkIndex((methods ++ (method1::compPlan.excludedLeads.map(_.method).toList)).distinct)
+
+	/** Can't be used until the tables have been built */
+	lazy val excludedWork: WorkCount = workIndex.emptyCount + workIndex.work(compPlan.excludedLeads.toList.map{ (lead)=> (lead.startLH, lead.method) })
+
+	def workIn(node: Node): Work =
+	{
+		if (node.work==null)
+			node.work = workIndex.work(node.leadheadsForAllParts)
+		node.work
+	}
+
 	// Temporary tables used whilst building lead falseness and nodes
 	val splices = mutable.Map[NodeType, TreeSet[Splice]]()
 	val leadsAdded = mutable.Set[Lead]()
@@ -347,7 +360,7 @@ class Tables(searchDef: SearchDefinition)
 			// Add the list of leadnums to the nodeLeads table (temporary, used in node pruning phase)
 			val leadNums = leads.map{_.n}
 			nodeLeads += node.n -> leadNums
-			// Calc permanent node properties - just the leads bitset now, ATW and MethodUseTracker built lazily.
+			// Calc permanent node properties - just the leads bitset now, ATW and work built lazily.
 			node.leads = BitSet() ++ leadNums
 			node.isInTable = true
 		}

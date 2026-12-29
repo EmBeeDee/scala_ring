@@ -22,6 +22,10 @@ trait Node extends Numberable
 	var falseLeads: BitSet = _
 	var internallyFalse = 0
 	var leads: BitSet = _
+	/** The members of leads. There are only a few, so going through them is much quicker than intersecting the BitSets. */
+	lazy val leadNumbers: Array[Int] = leads.toArray
+	/** Worked out by the Tables when first needed */
+	var work: Work = _
 	var rank: Double = 0.0
 
 	var isInTable = false
@@ -33,8 +37,8 @@ trait Node extends Numberable
 	def size = methods.size
 	def methodString: String
 
-	// Use EITHER the MethodUseTracker, or atw+methodsUsed
-	def mut: MethodUseTracker
+	/** The leads in every part of the composition */
+	def leadheadsForAllParts: List[(Row, NamedMethod)]
 	def atw: MultiAtw
 	def methodsUsed: Set[NamedMethod]
 
@@ -50,6 +54,21 @@ trait Node extends Numberable
 
 	/** Short form string is a list of method abbreviations with the call at the end. A space is used to show the Home position */
 	def shortForm: String
+
+	/** The number of leads in the other node which are false against this node. Called many times for every move of a search. */
+	def countFalseLeadsIn(other: Node): Int =
+	{
+		val otherLeads = other.leadNumbers
+		var nFalse = 0
+		var i = 0
+		while (i<otherLeads.length)
+		{
+			if (falseLeads.contains(otherLeads(i)))
+				nFalse+= 1
+			i+= 1
+		}
+		nFalse
+	}
 
 	def notFalseAgainst(falseLeadBits: BitSet): Boolean = (leads&falseLeadBits).isEmpty
 	def trueWith(leadBits: BitSet): Boolean = (falseLeads&leadBits).isEmpty
