@@ -127,8 +127,11 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 
 	// Tenors-together part visits 54 coursing orders, leaving out the six with least music (see OnePartLongSearch)
 	val long3 = "W B B H B W B B H B B B B H B W B B B B H W B B B H W W B B W H W B B B B H W H B W H B H W W B H H W W H B"
+
 	// Split sections in the same courses as long1f, apart from 25463 which long3 leaves out
+	// T 10016 8-Spliced (Score=3324, COM=266, LR=4, ATW=392, music=792/163/59/17, LWM=170)  SC-A-SC-D- CL-MV-CAVL- CBV-DCB-DD-DVB BV-BCD-LD-M-B SAM-DMD D-SS- BC-D B- MDVD-DV BDB-LCBBBM-BS-DB L-CCB-DC-CCDVM-LC V-LLDA V-BBL- CDDB-BM-DA SS-VVDVVB-MVCS-CCVS-V- ALC-SAMD V-BVDVB-SAA-LLC- VMVCL-CBMBM-VD SDL-VAAL-SLCC-C- BLCBC-CLC-VMD CM-CA-CCMB-SVC- VLC-L- ADADC-SLCBCS-D-MDVL- BVAVAD-AV LDB-LL VC-BVBAV-DL DBV-MMM MV-DLA- CL-BDAM- VVL-LMB B- MVVMC-SC-C S-M CMMS-BA VA-A-BB-B-A-D- DBVDM- DDBB-MLC- MA-ASLS AM-DAVBM-BB DAD-S M-VDV-L-MVL-L- CVA-SS A(30/89) B(47/148) C(47/89) D(47/170) L(35/90) M(35/68) S(25/66) V(47/72)  (LTLM=15, LA=57, homes=42, balance=53%) ATW
 	val long3e = "W B B H B IHWVVFMV W B B H IHWVVFMV B B B B H B W B B B B H W B B B H W W B B W H W B B B B H W H B W IHWVVFMV H B H IHWVVFMV W W B H H IHWVVFMV W W H B"
+
 	// Sixth split section in 65324, the most musical place for it
 	val long3f = "W B B H B IHWVVFMV W B B H IHWVVFMV B B B B H B W B B B B H IHWVVFMV W B B B H W W B B W H W B B B B H W H B W IHWVVFMV H B H IHWVVFMV W W B H H IHWVVFMV W W H B"
 

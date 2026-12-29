@@ -11,7 +11,7 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 		extends ImmutableCompositionBase(nodes1, tables1)
 {
 	override def makeNew(nodes: List[Node], tables: Tables) =
-		ImmutableFalseTrackerComposition(Composition.falseScore(nodes), nodes, MethodUseTracker(nodes), tables)
+		Composition(nodes, tables)
 
 	override lazy val methodsUsed: Set[NamedMethod] = methodUseTracker.methodUse.keySet
 

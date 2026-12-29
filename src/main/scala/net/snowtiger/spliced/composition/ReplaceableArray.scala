@@ -29,6 +29,8 @@ trait Subtractable[T <: Subtractable[T]] extends Addable[T]
  * of the previous element, and adding the value of the new element. This is the fastest way to
  * track the total value, but depends on the element supporting subtraction as well as addition.
  *
+ * WARNING: Claude
+ *
  * @author mark
  */
 class FastReplacingArray[T <: Subtractable[T] : ClassTag](base: Array[T]) extends ReplaceableArray[T]
