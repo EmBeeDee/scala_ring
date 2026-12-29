@@ -17,8 +17,25 @@ import scala.util.Random
  * a threshold, which balances local search near the best composition against tunnelling away from it. The paper says to
  * reduce beta when the average is above the threshold, but that drives the average further away; here beta is increased.
  * <p>
+ * The temperature is limited, because an overheated search wanders off to compositions so much worse than the best that
+ * their transformed energies are all equal in double precision. Every move is then accepted, and it never gets back.
+ * <p>
  * Cooling cannot bring the average down if the search is stuck in a local optimum worse than the best composition, and
  * would freeze it there. So if the energy stays the same for too many moves, the search reheats and returns to the best.
+ * <p>
+ * <b>Not recommended for spliced compositions: prefer one long run of simulated annealing.</b> The attempts so far:
+ * <ul>
+ * <li>With the paper's rule for beta, the search overheats and gets lost among very false compositions.</li>
+ * <li>With the rule reversed, it froze in local optima, which the reheating cures.</li>
+ * <li>It could still overheat and get lost, as JaddLongLength showed, which the temperature limit cures. But that keeps
+ * it so close to the best that the flattening has almost no effect: it is simulated annealing in all but name, and
+ * short tests on JaddLongLength found it no better.</li>
+ * <li>Stronger flattening gets lost even with the limit. Flattening only the falseness penalty, in a simulated
+ * annealing search, was also clearly worse than leaving the score alone.</li>
+ * </ul>
+ * Tunnelling suits landscapes where good solutions are separated by high, narrow barriers. Here falseness seems to be
+ * less a barrier than the slope which guides the search: the vast majority of compositions are very false, and once
+ * the penalty is flattened there is little to lead the search back to the few which are nearly true.
  *
  * @author mark
  * @param gamma Sets the scale of the flattening: energies more than a few multiples of 1/gamma above the best look alike.
@@ -33,7 +50,7 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 	val betaFactor = 1.1
 	val movesBeforeReheat = 5000
 	/** In units of score, for compositions close to the best */
-	val reheatTemperature = 40.0
+	val maxTemperature = 40.0
 	val movesPerProgressReport = 1000000
 
 	def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
@@ -51,7 +68,7 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 		var e = energy(state)
 		var best = comp
 		var bestE = e
-		var beta = 1.0
+		var beta = minBeta
 		var tunnelTotal = 0.0
 		var movesAtSameEnergy = 0
 		for (k <- 1 to kMax)
@@ -88,7 +105,7 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 			{
 				state = best
 				e = bestE
-				beta = reheatedBeta
+				beta = minBeta
 				movesAtSameEnergy = 0
 			}
 			if (k%movesPerProgressReport==0)
@@ -107,9 +124,9 @@ class StochasticTunnellingSearch(searchDef: SearchDefinition, maxMoves: Int, gam
 
 	/** Cools when the search is mostly tunnelling, and heats when it is stuck close to the best composition */
 	def adjustBeta(beta: Double, averageTunnelE: Double) =
-		if (averageTunnelE>tunnellingThreshold) beta*betaFactor else beta/betaFactor
+		if (averageTunnelE>tunnellingThreshold) beta*betaFactor else math.max(beta/betaFactor, minBeta)
 
 	/** The transformed energy has slope gamma at the best composition, so beta*gamma is the inverse temperature there */
-	def reheatedBeta = 1/(gamma*reheatTemperature)
+	def minBeta = 1/(gamma*maxTemperature)
 
 }
