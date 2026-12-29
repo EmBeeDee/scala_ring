@@ -29,8 +29,6 @@ trait Subtractable[T <: Subtractable[T]] extends Addable[T]
  * of the previous element, and adding the value of the new element. This is the fastest way to
  * track the total value, but depends on the element supporting subtraction as well as addition.
  *
- * WARNING: Claude
- *
  * @author mark
  */
 class FastReplacingArray[T <: Subtractable[T] : ClassTag](base: Array[T]) extends ReplaceableArray[T]
@@ -108,10 +106,10 @@ class BinarySummedArray[T <: Addable[T] : ClassTag](base: Array[T]) extends Repl
 			val j = i/2
 			if (levelSize>1)
 			{
-				if (i==levelSize-1)
-					replace(level+1, j, el)
-				else
+				if (j*2+1<levelSize)
 					replace(level+1, j, pyramid(level)(j*2)+pyramid(level)(j*2+1))
+				else
+					replace(level+1, j, el)
 			}
 		}
 
