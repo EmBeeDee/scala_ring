@@ -3,8 +3,6 @@ package net.snowtiger.spliced.composition
 import net.snowtiger.ringing.NamedMethod
 import net.snowtiger.spliced.tables.{Node, Tables}
 
-import scala.annotation.tailrec
-
 /**
  * Adjusts its totals when a node is replaced, instead of adding them up again from all the nodes.
  *
@@ -31,28 +29,25 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 
 	override def balanceString = super.balanceString
 
+	private lazy val nodeArray = nodes.toArray
+	/** Only needed once a search tries to change this composition, which it never does for most of those it makes */
+	private lazy val falseTotals = new FalseTotals(nodeArray)
+
+	override def getNodeAt(i: Int) = nodeArray(i)
+
 	override def replaceNode(i: Int, newNode: Node) =
 	{
-		val (pre, post) = nodes.splitAt(i)
-		val oldNode = post.head
-		val postTail = post.tail
-		val newFalse = falseScoreChange(oldNode, newNode, pre, 0) + falseScoreChange(oldNode, newNode, postTail, 0)
+		val oldNode = nodeArray(i)
 		ImmutableFalseTrackerComposition(
-			falseScore + newFalse,
-			pre++(newNode::postTail),
+			falseScore + falseAgainstOthers(newNode, i) - falseAgainstOthers(oldNode, i),
+			nodes.updated(i, newNode),
 			workCount.replace(tables.workIn(oldNode), tables.workIn(newNode)),
 			music + newNode.music - oldNode.music,
 			length + (newNode.length-oldNode.length)*tables.compPlan.nparts,
 			tables)
 	}
 
-	@tailrec
-	private def falseScoreChange(oldNode: Node, newNode: Node, others: List[Node], change: Int): Int =
-		if (others.isEmpty)
-			change
-		else
-			falseScoreChange(oldNode, newNode, others.tail, change + doubleFalseScore(newNode, others.head) - doubleFalseScore(oldNode, others.head))
-
-	private def doubleFalseScore(node: Node, other: Node): Int =
-		Composition.falseScore(node, other) + Composition.falseScore(other, node)
+	/** The part of the falseScore which would be due to the given node, if it were at position i */
+	private def falseAgainstOthers(node: Node, i: Int): Int =
+		falseTotals.falseAgainstOthers(node, i) + node.internallyFalse*(nodeArray.length-1)
 }
