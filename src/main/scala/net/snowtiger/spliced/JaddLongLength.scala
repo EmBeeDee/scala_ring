@@ -137,7 +137,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 
 
 	//override val seed: Option[String] = Some("T 10016 8-Spliced (Score=1488, COM=256, LR=4, ATW=390, music=789/170/59/14, LWM=163)  SC-B AVLC-LS-BLDA- BDAVA-S-CDMCM- MA-CDB-B-DVDD VDD-DDA M-LD-L-VV V-BC BCB-SDC- BC-V MVM- MDAV-DCC S-LCBBBL-VAS-DDMM M-CMB-VL-LVM-LS-LLMLL-BDBA- V-AMCC-CVC V-DLL-MVCS-CCVS-V- VAAC-B SVM-MVB-SL-SVC- VBL-L SDA-VA V-SS SS-ADAA-SD- DCB-CBC-SM-LDL-MCMD CM-BSA- VLC-M- AVBAA-LL-D-LLDS- BCV-AA S-AS VL-BDD VAD-BMBB VDB-MBBM MD-DLA- V-BC B- VCV-LV- MDAV-AA S-LVA S-DCCVL-CVCD M-MCB-C-B-B SAM-D- VBBC- DDC-MDVB B- MA-ASLS AM-DAALM-BAC-MBM M-SSSV-BB-L SC-C- CL-SS A(37/97) B(43/170) C(43/68) D(41/114) L(35/77) M(37/87) S(34/66) V(43/110)  (LTLM=21, LA=40, homes=47, balance=79%)")
-	val calling = long3e
+	val calling = long1f
 
 	//val methods = List(london, superlative, hainault, cornwall, ytterbium, mareham, lancashire, bolonium, glasgow, bristol)
 	//val methods = List(london, superlative, yorkshire, cornwall, ytterbium, mareham, lancashire, bolonium, glasgow, bristol)
