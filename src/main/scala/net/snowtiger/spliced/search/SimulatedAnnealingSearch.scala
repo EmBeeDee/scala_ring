@@ -11,16 +11,30 @@ import scala.util.Random
 
 class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(searchDef)
 {
+	/** Called after every move with the number of moves so far, the temperature, the current composition and the best one */
+	type Progress = (Int, Double, Composition, Composition) => Unit
+
+	val quiet: Progress = (_, _, _, _) => ()
+
+	val annealingMoves = 10000000
+	val progressReports = 100
+
 	def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
 	{
 		val seedComp = sortedSeeds.head
 		out.println("Seeding from: "+seedComp)
 		highestMusicComp = seedComp
 		highestMusic = seedComp.music
-		search(seedComp, 10000000)
+		search(seedComp, annealingMoves, logEvery(annealingMoves/progressReports))
 	}
 
-	def search(comp: Composition, kMax: Int) =
+	/** The best score hardly moves while the search is hot, so the current score is shown too */
+	def logEvery(moves: Int): Progress = (k, t, current, best) =>
+		if (k%moves==0)
+			out.println(f"$k%,d moves, temperature $t%.1f, now ${current.score} F(${current.falseScore}), best $best")
+
+	/** Silent unless given a progress function, so that searches which call this repeatedly can do their own logging */
+	def search(comp: Composition, kMax: Int, progress: Progress = quiet) =
 	{
 		//def temperature(k: Int) = 4*(kMax - k).toDouble/kMax
 		def temperature(k: Int) = 40*(kMax - k).toDouble/kMax
@@ -44,8 +58,6 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 				{
 					state = newState
 					e = newE
-					if (false && k%200==0)
-						out.println("New state at k="+k+": "+state)
 					if (newE < bestE)
 					{
 						//out.println("New best: "+state)
@@ -60,6 +72,7 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 				}
 			}
 			k+= 1
+			progress(k, t, state, best)
 		}
 		best
 	}
