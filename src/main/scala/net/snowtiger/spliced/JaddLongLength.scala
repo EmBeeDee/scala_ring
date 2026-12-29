@@ -136,6 +136,12 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	// Sixth split section in 65324, the most musical place for it
 	val long3f = "W B B H B IHWVVFMV W B B H IHWVVFMV B B B B H B W B B B B H IHWVVFMV W B B B H W W B B W H W B B B B H W H B W IHWVVFMV H B H IHWVVFMV W W B H H IHWVVFMV W W H B"
 
+	// Five split sections spaced evenly through the peal, with roughly 15-40 leads of tenors-together before, between and after them
+	val long4e = "B W B H B H B B W IHWVVFMV W B H H B H B B B W H IHWVVFMV H B H B B W W IHWVVFMV B W H B B W B B IHWVVFMV W W H B W W B H H IHWVVFMV B B W W B W B H H B"
+
+	// Six split sections spaced evenly through a different calling, with roughly 15-30 leads of tenors-together around them
+	val long5f = "W B H H W H IHWVVFMV B W H B B W B H H IHWVVFMV B H W B H B H W IHWVVFMV W H B B W H IHWVVFMV W B B B H B H H B IHWVVFMV B B W W H H B B IHWVVFMV W B W W B H H B"
+
 
 	//override val seed: Option[String] = Some("T 10016 8-Spliced (Score=1488, COM=256, LR=4, ATW=390, music=789/170/59/14, LWM=163)  SC-B AVLC-LS-BLDA- BDAVA-S-CDMCM- MA-CDB-B-DVDD VDD-DDA M-LD-L-VV V-BC BCB-SDC- BC-V MVM- MDAV-DCC S-LCBBBL-VAS-DDMM M-CMB-VL-LVM-LS-LLMLL-BDBA- V-AMCC-CVC V-DLL-MVCS-CCVS-V- VAAC-B SVM-MVB-SL-SVC- VBL-L SDA-VA V-SS SS-ADAA-SD- DCB-CBC-SM-LDL-MCMD CM-BSA- VLC-M- AVBAA-LL-D-LLDS- BCV-AA S-AS VL-BDD VAD-BMBB VDB-MBBM MD-DLA- V-BC B- VCV-LV- MDAV-AA S-LVA S-DCCVL-CVCD M-MCB-C-B-B SAM-D- VBBC- DDC-MDVB B- MA-ASLS AM-DAALM-BAC-MBM M-SSSV-BB-L SC-C- CL-SS A(37/97) B(43/170) C(43/68) D(41/114) L(35/77) M(37/87) S(34/66) V(43/110)  (LTLM=21, LA=40, homes=47, balance=79%)")
 	val calling = long1f
