@@ -126,6 +126,29 @@ object ScoreFactory
 		leastPop - comp.mostPopularMethodCount(counts)
 	}
 
+	/**
+	 * Scores the least used method as a percentage of the most used one. Each 1% is worth 10 points up to 60%, then steadily
+	 * less, down to 1 point from 80% upwards: 500 points at 50%, 600 at 60%, 710 at 80% and 730 for perfect balance.
+	 */
+	def slidingBalanceScore(comp: Composition, nMethods: Int): Int =
+	{
+		val counts = methodCounts(comp)
+		if (nMethods>comp.methodsUsed.size)
+			0
+		else
+			slidingBalanceScore(100.0*comp.leastPopularMethodCount(counts)/comp.mostPopularMethodCount(counts))
+	}
+	def slidingBalanceScore(percent: Double): Int =
+	{
+		val score = if (percent<=60)
+			10*percent
+		else if (percent<=80)
+			600 + 10*(percent-60) - 0.225*(percent-60)*(percent-60)
+		else
+			710 + (percent-80)
+		score.round.toInt
+	}
+
 	// Any balance difference of less than the number of methods is perfection. (Eh - why??!)
 	def balanceScore(comp: Composition) =
 	{
