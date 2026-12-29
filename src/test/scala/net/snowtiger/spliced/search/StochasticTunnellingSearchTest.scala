@@ -40,8 +40,14 @@ class StochasticTunnellingSearchTest
 
 	@Test def betaCoolsWhenTunnellingAndHeatsWhenStuck(): Unit =
 	{
-		assertTrue(search.adjustBeta(1.0, 0.5) > 1.0)
-		assertTrue(search.adjustBeta(1.0, 0.0) < 1.0)
+		assertTrue(search.adjustBeta(1000, 0.5) > 1000)
+		assertTrue(search.adjustBeta(1000, 0.0) < 1000)
+	}
+
+	@Test def neverHotterThanMaxTemperature(): Unit =
+	{
+		val hottest = (1 to 1000).foldLeft(1000.0)((beta, _)=> search.adjustBeta(beta, 0.0))
+		assertEquals(search.maxTemperature, 1/(hottest/2000), 1e-9)
 	}
 
 	@Test def searchImprovesOnSeedAndReturnsBestFound(): Unit =
@@ -56,7 +62,7 @@ class StochasticTunnellingSearchTest
 	@Test def reheatsFromBestWhenFrozen(): Unit =
 	{
 		Random.setSeed(1)
-		var scoreBeforeMove = 0
+		var scoreBeforeMove: Option[Int] = None
 		var frozenScores = List[Int]()
 		var restarts = List[(Int, Int)]()
 		var justReheated = false
@@ -64,18 +70,22 @@ class StochasticTunnellingSearchTest
 		{
 			override val movesBeforeReheat = 500
 			override def adjustBeta(beta: Double, averageTunnelE: Double) = 1e12
-			override def reheatedBeta =
+			override def minBeta =
 			{
-				frozenScores::= scoreBeforeMove
-				justReheated = true
-				super.reheatedBeta
+				// No moves have been made when this sets the starting temperature
+				for (score <- scoreBeforeMove)
+				{
+					frozenScores::= score
+					justReheated = true
+				}
+				super.minBeta
 			}
 			override def randomMoveAllowFalse(comp: Composition, triesLeft: Int) =
 			{
 				if (justReheated)
 					restarts::= (comp.score, bestComps.head.score)
 				justReheated = false
-				scoreBeforeMove = comp.score
+				scoreBeforeMove = Some(comp.score)
 				super.randomMoveAllowFalse(comp, triesLeft)
 			}
 		}
