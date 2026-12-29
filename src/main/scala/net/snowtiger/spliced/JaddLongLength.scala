@@ -198,7 +198,14 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0
 
-	def scoreFn(comp: Composition) = longLengthScore5(comp)
+	def scoreFn(comp: Composition) = longLengthScore6(comp)
+
+	def longLengthScore6(comp: Composition) =
+		ScoreFactory.slidingBalanceScore(comp, methods.size) +
+				ScoreFactory.strictLenScore(comp, 10000, 10240) +
+				ScoreFactory.softAtwMagnetScore(comp) +
+				comp.music(0)*2 -
+				comp.falseScore*60
 
 	def longLengthScore5(comp: Composition) =
 		ScoreFactory.balanceScore(comp, methods.size)*10 +
