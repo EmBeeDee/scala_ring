@@ -196,7 +196,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	def longLengthScore5(comp: Composition) =
 		ScoreFactory.balanceScore(comp, methods.size)*10 +
 				ScoreFactory.strictLenScore(comp, 10000, 10240) +
-				ScoreFactory.atwMagnetScore(comp)*2 +
+				ScoreFactory.softAtwMagnetScore(comp) +
 				comp.music(0)*2 -
 				comp.falseScore*60
 
