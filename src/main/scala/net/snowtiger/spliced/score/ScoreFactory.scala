@@ -141,8 +141,8 @@ object ScoreFactory
 	// Equals maxAtw when composition is ATW, half that if 1 away, a third that if 2 away, etc
 	def atwMagnetScore(comp: Composition): Int =
 	{
-		val maxAtw = comp.tables.methods.size*(comp.tables.method1.nLeads^2)
-		(maxAtw.toDouble/(1+maxAtw-comp.atwScore)).toInt
+		val maxAtw = comp.tables.methods.size*Math.pow(comp.tables.method1.nLeads,2)
+		(maxAtw/(1+maxAtw-comp.atwScore)).toInt
 	}
 
 	def laxLenScore(comp: Composition) =

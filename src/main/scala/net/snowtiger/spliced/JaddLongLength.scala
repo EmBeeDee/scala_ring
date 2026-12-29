@@ -133,8 +133,8 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	val long3f = "W B B H B IHWVVFMV W B B H IHWVVFMV B B B B H B W B B B B H IHWVVFMV W B B B H W W B B W H W B B B B H W H B W IHWVVFMV H B H IHWVVFMV W W B H H IHWVVFMV W W H B"
 
 
-	//override val seed: Option[String] = Some("T 10080 9-Spliced (Score=1242, COM=265, LR=4, ATW=439, music=711/156/51/14, LWM=177)  V-N-CVCDC-ADS-DCD-D-MM B- MMCDMM-DA LA-VS S-SA A-VL L-BCM-VM-VLL-CMDVL-VVAL-SNAM-CADL-BBB D-DLL-VLC-LC-NS-DCB-BVVDA V-S-NNN- N-MBD-DCM-BAD BV-VDD BB-N MV-BC- BLA-A-LVS- NC- CBD-NM AD- AN-D- NV-SLS- AMMS-CLCC-NC-N-CVB-N S-S-NA- SM-V-D AMM- DBL-L VADB-NDBD-BAV A-VCB-LCL-DA-NS-ALM-BAM-N-D- BVM-B-SN-V- B- SVL-DBA-CBM-BBB-D-MC B- N-DMM BBMM-SNAN-SC-CCB C-BV-VC-VBC-VDBVB-DCD V-D- SC-D-CDDC- VCCMCM-MMLC-M VC-M CVVBB-N-MA S-SV-DV SS-VAL-NS-MVV CL-DMCM V-LDBB-MM- BAC-DD A(28/40) B(43/159) C(43/74) D(43/140) L(26/16) M(40/65) N(25/40) S(25/40) V(42/137)  (LTLM=25, LA=64, homes=43, balance=58%)")
-	val calling = long1f
+	//override val seed: Option[String] = Some("T 10016 8-Spliced (Score=1488, COM=256, LR=4, ATW=390, music=789/170/59/14, LWM=163)  SC-B AVLC-LS-BLDA- BDAVA-S-CDMCM- MA-CDB-B-DVDD VDD-DDA M-LD-L-VV V-BC BCB-SDC- BC-V MVM- MDAV-DCC S-LCBBBL-VAS-DDMM M-CMB-VL-LVM-LS-LLMLL-BDBA- V-AMCC-CVC V-DLL-MVCS-CCVS-V- VAAC-B SVM-MVB-SL-SVC- VBL-L SDA-VA V-SS SS-ADAA-SD- DCB-CBC-SM-LDL-MCMD CM-BSA- VLC-M- AVBAA-LL-D-LLDS- BCV-AA S-AS VL-BDD VAD-BMBB VDB-MBBM MD-DLA- V-BC B- VCV-LV- MDAV-AA S-LVA S-DCCVL-CVCD M-MCB-C-B-B SAM-D- VBBC- DDC-MDVB B- MA-ASLS AM-DAALM-BAC-MBM M-SSSV-BB-L SC-C- CL-SS A(37/97) B(43/170) C(43/68) D(41/114) L(35/77) M(37/87) S(34/66) V(43/110)  (LTLM=21, LA=40, homes=47, balance=79%)")
+	val calling = long3e
 
 	//val methods = List(london, superlative, hainault, cornwall, ytterbium, mareham, lancashire, bolonium, glasgow, bristol)
 	//val methods = List(london, superlative, yorkshire, cornwall, ytterbium, mareham, lancashire, bolonium, glasgow, bristol)
@@ -154,7 +154,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 
 	// T 10016 9-Spliced (Score=1180, COM=270, LR=3, ATW=423, music=735/152/56/15, LWM=178)  V-Y Y-VBL-LS-SLD-V-MC B- MCCMCMM-B AC-B-DVS-YY-A-S-BC CL-LDM-CMLL-LM-VB-Y CL-SM-VBVB V-BC-L ALDL-BM LLM-CDA D-S-YC- YV-CVB-M DVLD-BVM-AL M-CV MCL-LC- DVMD-CCB-MB B- VD- DLL-C- SAC-Y- BC-CBL- BS-SM-LL LYL-VMB-YY-MCLL S-DL-V- CDCMCC-V-V MDM- MLV-CDDY-B-DBC-VDBDB-DVY-C-B V-MDB-LVADB-LAM-Y- CYM-CLCLC-CDS-V- DD- CM-VS-L ASM-LM-D-V B- VVCV-DCB-VAL S-BB VB-BV C-A-M D-BM D-ADS-MB BMB-V- AVAM-ML-CDVM- MLY-ACB-AAL VC-C CVDM-BCD-MV MD-M-DV Y-LM-VD D-LAL-DVVL-MCBBB-ML- SSV-DV A(18/30) B(41/106) C(46/70) D(40/152) L(44/90) M(45/99) S(17/34) V(45/135) Y(17/19)  (LTLM=23, LA=71, homes=48, balance=36%)
 	// T 10048 9-Spliced (Score=1134, COM=260, LR=5, ATW=429, music=722/167/50/13, LWM=171)  D-VBL-Y Y-ADS-CB-D-CC MVC- MYC-CCLL-YCBC-C A-AL C-YM-VC-BS-CCDDM-SL-MB-DB-LDL-MB BDAM-DDS-MB-MBBV V-Y D-CDA V-S-CLM- MA-ACB-DCVA-SL-CA-MV MV-DDC- VLM-B CC-CVA- B- CBD-VBY- V-D- CAV-V VCC- BS-L VC-VS S-M A-VAS-LCL-S-Y- BMD-V-BCM- MA-SAA-DY-DBBMMD-CCB M-SL MV-C-DV V-DDVVVB-LDM-DDAVB V-LDS- BCD-DBBM-B Y-V- VV- Y-VS-MBL-BM-D-V MVL- AVS-L MY-VBLC-YD-VSY C-MBM-M BBC-VVDM-LC V-DBDDD D-D- BLVB-V-D MMCL- BVDVAY-CA-VY-SC-DDS-CBBDD-SV-DB-BC-MMCC Y-BAL-CB V-BDVVB-Y- CBBCB-DD A(21/41) B(49/94) C(48/83) D(49/197) L(24/39) M(36/91) S(20/43) V(49/115) Y(18/19)  (LTLM=14, LA=51, homes=46, balance=36%)
-	val methods = List(ytterbium, adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
+	//val methods = List(ytterbium, adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
 
 	// T 10016 9-Spliced (Score=1406, COM=279, LR=5, ATW=438, music=728/180/48/14, LWM=169)  V-SS QQS-SL-VDQ-DAM-V-MC MS- MDMCMC-B CML-C VL-SC-ADQ-CCB-Q-BS-CL V-VCQVA-SA-QAM-BBA-SL-QB-LC-L V-QD D-SS V-S-CADL- CA-CA-SQAL S-BB LCM-CA-SL AL-C CQ- BAC-A-SQ- QL- VBDQMV-QM CQ- SAC-D- BM-MBL- BDL-VA VM-C S-M MLM-BQ-BV-Q-V- DVQ-D-BV- MLD-SAA-B-DBBB-S VA-SQQL-C-SLS-ACB-DDDM-ML V-SVC- ALC-B-DCQ-SAC- VALS- QQVL-SQS-L D-BM-SQ-SLVQM B- DVDBB-B BBD-QQV Q-BQ-CMVMD-A-M V-AVADA-BS-LAM-V- QQAA-V-MBL- AMDSQ-L LA-LL VC-C DAD-MMDQ-CD Q-DA-CBM-BC-L D-DCQC-BDM-BDVB V-D- VLC-DV A(34/59) B(37/88) C(37/75) D(36/106) L(33/25) M(32/100) Q(37/61) S(32/99) V(35/115)  (LTLM=25, LA=47, homes=47, balance=86%)
 	//val methods = List(queenCamel, adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
@@ -172,15 +172,15 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	// T 10080 9-Spliced (Score=1242, COM=265, LR=4, ATW=439, music=711/156/51/14, LWM=177)  V-N-CVCDC-ADS-DCD-D-MM B- MMCDMM-DA LA-VS S-SA A-VL L-BCM-VM-VLL-CMDVL-VVAL-SNAM-CADL-BBB D-DLL-VLC-LC-NS-DCB-BVVDA V-S-NNN- N-MBD-DCM-BAD BV-VDD BB-N MV-BC- BLA-A-LVS- NC- CBD-NM AD- AN-D- NV-SLS- AMMS-CLCC-NC-N-CVB-N S-S-NA- SM-V-D AMM- DBL-L VADB-NDBD-BAV A-VCB-LCL-DA-NS-ALM-BAM-N-D- BVM-B-SN-V- B- SVL-DBA-CBM-BBB-D-MC B- N-DMM BBMM-SNAN-SC-CCB C-BV-VC-VBC-VDBVB-DCD V-D- SC-D-CDDC- VCCMCM-MMLC-M VC-M CVVBB-N-MA S-SV-DV SS-VAL-NS-MVV CL-DMCM V-LDBB-MM- BAC-DD A(28/40) B(43/159) C(43/74) D(43/140) L(26/16) M(40/65) N(25/40) S(25/40) V(42/137)  (LTLM=25, LA=64, homes=43, balance=58%)
 	//val methods = List(lancashire, adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
 
-	//val methods = List(adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
+	val methods = List(adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
 	//val methods = List(adelaide, superlative, malpas, cornwall, bristol, lessness, deva)
 	//val methods = List(adelaide, malpas, cornwall, bristol, lessness, deva)
 
 	//override lazy val seedProvider = new OriginalCompSeedMayBeFalse(this)
 
 	//def generate() = onenudge(this)
-	//def generate(): Unit = reanneal(this)
-	def generate(): Unit = tunnel(this)
+	def generate(): Unit = reanneal(this)
+	//def generate(): Unit = tunnel(this)
 	//def generate() = prettyPrint()
 	//def generate() = assessMethods()
 	//def generate() = compareCallings()
@@ -193,7 +193,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	def longLengthScore5(comp: Composition) =
 		ScoreFactory.balanceScore(comp, methods.size)*10 +
 				ScoreFactory.strictLenScore(comp, 10000, 10240) +
-				ScoreFactory.atwMagnetScore(comp)*25 +
+				ScoreFactory.atwMagnetScore(comp)*2 +
 				comp.music(0)*2 -
 				comp.falseScore*60
 

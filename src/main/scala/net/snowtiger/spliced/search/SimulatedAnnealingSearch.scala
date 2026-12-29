@@ -17,7 +17,7 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 		out.println("Seeding from: "+seedComp)
 		highestMusicComp = seedComp
 		highestMusic = seedComp.music
-		search(seedComp, 1000000)
+		search(seedComp, 10000000)
 	}
 
 	def search(comp: Composition, kMax: Int) =
