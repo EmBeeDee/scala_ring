@@ -145,6 +145,19 @@ object ScoreFactory
 		(maxAtw/(1+maxAtw-comp.atwScore)).toInt
 	}
 
+	/**
+	 * Equals 800 when the composition is ATW, 727 if 1 away, 400 if 10 away, etc. The last few items are worth much less than
+	 * in atwMagnetScore, so once a search has reached ATW it can still give up an item to improve something else.
+	 */
+	def softAtwMagnetScore(comp: Composition): Int = softAtwMagnetScore(missingAtw(comp))
+	def softAtwMagnetScore(nMissing: Int): Int = 8000/(10+nMissing)
+
+	private def missingAtw(comp: Composition) =
+	{
+		val nWorkingBells = comp.tables.nbells-1
+		comp.tables.methods.size*nWorkingBells*nWorkingBells - comp.atwScore
+	}
+
 	def laxLenScore(comp: Composition) =
 	{
 		val length = comp.length
