@@ -17,10 +17,10 @@ object MatchCallingToSplices
 	def main(args: Array[String])
 	{
 		//major("atwGroupsExtra1.txt", 5, 6)
-		//major("atw8s4e.txt", 5, 6)
+		major("atw8s4e.txt", 5, 6)
 		//major("atw8s2b.txt", 5, 6)
 		//royal("atw10s.txt")
-		maximus("atwGroupsMaximus.txt")
+		//maximus("atwGroupsMaximus.txt")
 	}
 
 	def major(file: String, bucketNums: Int*)

@@ -24,7 +24,7 @@ object AtwGroupFinder extends AtwHelper
 		//val courseheads = genAllCourseHeads(nbells).toSet
 		val courseheads = genPositiveCourseHeads(nbells).toSet
 		val stage = new Stage(nbells)
-		val plainCoursePerms = stage.StageLeadheads.map{_.toPerm}.toArray
+		val plainCoursePerms = stage.LeadheadsByNumber.map{_.toPerm}.toArray
 		val permAGroup = plainCoursePerms(1)
 		val permBob = stage.callPerm(PN("14"))
 

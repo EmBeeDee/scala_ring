@@ -19,7 +19,7 @@ object SpliceFinder
 class SpliceFinder(nbells: Int)
 {
 	val stage = new Stage(nbells)
-	val lhOrders = stage.StageLeadheads.tail
+	val lhOrders = stage.LeadheadsByNumber.tail
 	var protoMethods = lhOrders.zipWithIndex.map{ (p)=> ProtoMethod(('A'+p._2).toChar, p._1.toPerm) }
 	val bestMaximusLHs = "ABCDEFHIJ".toSet
 	protoMethods = protoMethods.filter{(pm)=> bestMaximusLHs(pm.abbrev)}

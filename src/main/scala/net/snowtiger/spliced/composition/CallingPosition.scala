@@ -46,7 +46,10 @@ class Stage(val nbells: Int)
 	val rounds = Row(nbells)
 	private val PN1n = "1"+Row.Rounds(nbells-1)
 	private val protoMethod = new Method(nbells, PN1n+".12")
+	/** Plain course lead heads in the order they are rung, so the first lead head comes first and rounds last. */
 	val StageLeadheads = protoMethod.leadHeads
+	/** Plain course lead heads indexed by lead number: rounds is lead 0, the first lead head is lead 1. */
+	val LeadheadsByNumber = rounds::StageLeadheads.init
 
 	def maskAllButTenor(r: Row) = r.maskFrontBells(r.nbells-1)
 

@@ -11,7 +11,7 @@ import net.snowtiger.spliced.search.coursingorder.CoursingOrder
  */
 object AtwMethodBuilder
 {
-	val nbells = 12
+	val nbells = 8
 
 	val inputCompReader = new InputCompReader(nbells)
 	val inputFile = "major4sd.lst"

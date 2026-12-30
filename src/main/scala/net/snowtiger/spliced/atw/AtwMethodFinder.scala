@@ -199,7 +199,7 @@ object AtwMethodFinder
 	/** Uses the given (place notation, lhgroup) pairs to generate all prefix rows of the comp */
 	def genCompForPNMethods(comp: InputComp, pnMethods: List[(String, Seq[PN])]): List[Row] =
 	{
-		val plainCourseLeads = new Stage(nbells).StageLeadheads.map{_.toPerm}.toArray
+		val plainCourseLeads = new Stage(nbells).LeadheadsByNumber.map{_.toPerm}.toArray
 		val allLHGroups = pnMethods.map{_._1}.distinct
 		val lhPerms = CourseStructure.lhGroupsToLHOrders(nbells, allLHGroups).map{plainCourseLeads(_)}
 		val lhPermForGroup = Map[String,Perm]() ++ allLHGroups.zip(lhPerms)

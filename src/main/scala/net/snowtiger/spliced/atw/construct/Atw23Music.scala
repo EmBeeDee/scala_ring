@@ -61,7 +61,8 @@ case class CompRotMusic(perRotation: List[CompMusic])
 
 abstract class CumulativeSliceMusic[M, T <: CumulativeSliceMusic[M,T]](val perSlice: Map[Int,M])
 {
-	lazy val cumulative = new ArrayBuffer[M](8)
+	/** One entry per treble position; entries before the first populated slice are never read. */
+	lazy val cumulative = ArrayBuffer.fill[M](8)(null.asInstanceOf[M])
 	var cumulativeFill = 0
 
 	def total: M = getCumulative(8)

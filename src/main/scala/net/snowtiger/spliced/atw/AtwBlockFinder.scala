@@ -21,7 +21,7 @@ object AtwBlockFinder
 class AtwBlockFinder(nbells: Int, lhgs: String)
 {
 	val stage = new Stage(nbells)
-	val plainCoursePerms = stage.StageLeadheads.map{_.toPerm}.toArray
+	val plainCoursePerms = stage.LeadheadsByNumber.map{_.toPerm}.toArray
 	val bobPerm12 = stage.rounds.apply(PN("12")).apply(PN("14")).toPerm
 	val singlePerm12 = stage.rounds.apply(PN("12")).apply(PN("1234")).toPerm
 	val bobPerm18 = stage.rounds.apply(PN("18")).apply(PN("14")).toPerm

@@ -2,7 +2,8 @@ package net.snowtiger.spliced.atw
 
 import java.io.PrintStream
 
-import net.snowtiger.spliced.atw.NewAtwGroupFinder.{allCourses, nbells, plainCourseLeads, protoMethod}
+import net.snowtiger.spliced.atw.NewAtwGroupFinder.{allCourses, nbells, protoMethod}
+import net.snowtiger.spliced.composition.Stage
 import net.snowtiger.spliced.search.coursingorder.CoursingOrder
 
 /**
@@ -12,6 +13,8 @@ import net.snowtiger.spliced.search.coursingorder.CoursingOrder
 object NewAtwSetExtender
 {
 	val allowedCOs = CoursingOrder.positive.toSet
+
+	val plainCourseLeads = Stage(nbells).LeadheadsByNumber
 
 	val MaxCourses = 11
 	val MinMethods = MaxCourses
