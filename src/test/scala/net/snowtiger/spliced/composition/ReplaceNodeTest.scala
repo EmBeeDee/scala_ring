@@ -57,6 +57,7 @@ class ReplaceNodeTest
 		assertEquals(leads.map(_._2).toSet, comp.methodsUsed)
 		val methods = comp.methodsUsed.toList
 		assertEquals(methods.map{ (m)=> leads.count(_._2==m) }, comp.methodCounts(methods))
+		assertEquals(comp.methodCounts(methods).sorted, comp.leadsPerMethodUsed.toList.sorted)
 		val placeBells = for ((lh, method) <- leads; place <- 2 to lh.nbells) yield (method, lh.bellAt(place), place)
 		assertEquals(placeBells.toSet.size, comp.atwScore)
 		val rows = nodes.flatMap(_.toLeads).map(tables.leadTable.getInterned(_)).map(_.music) ++ plan.excludedLeads.map(tables.leadTable.getInterned(_).music)

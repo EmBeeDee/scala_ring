@@ -15,7 +15,7 @@ class FalseTotalsTest
 
 	private def checkEveryNode(nodes: Array[Node]): Unit =
 	{
-		val totals = new FalseTotals(nodes)
+		val totals = new FalseTotals(nodes, tables.falseLeadNumbers)
 		for (i <- nodes.indices)
 		{
 			val others = nodes.patch(i, Nil, 1)
@@ -35,11 +35,13 @@ class FalseTotalsTest
 
 	@Test def nodesWithoutLeads(): Unit = checkEveryNode(EmptyNode(composition.head) +: composition.tail)
 
-	/** The totals are only as long as the composition needs, so other nodes can have leads with higher numbers */
-	@Test def leadsNumberedAfterThoseInTheComposition(): Unit =
+	@Test def singleNode(): Unit = checkEveryNode(composition.take(1))
+
+	/** The leads of some nodes cross from one 64-bit word to the next */
+	@Test def moreLeadsThanFitInOneWord(): Unit =
 	{
-		val byHighest = allNodes.sortBy(_.falseLeads.max)
-		assertTrue(byHighest.head.falseLeadWords.length<byHighest.last.falseLeadWords.length)
-		checkEveryNode(Array(byHighest.head))
+		val nodes = Array.fill(8)(composition).flatten
+		assertTrue(nodes.map(_.leadNumbers.length).sum>128)
+		checkEveryNode(nodes)
 	}
 }

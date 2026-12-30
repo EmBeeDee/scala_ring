@@ -6,12 +6,15 @@ import net.snowtiger.spliced.tables.{Node, Tables}
 /**
  * Adjusts its totals when a node is replaced, instead of adding them up again from all the nodes.
  *
+ * @param makeNodes only called if the nodes are needed, which they aren't for most of the compositions tried by a search
  * @author mark
  */
 
-case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1: List[Node], workCount: WorkCount, music1: MusicCount, length1: Int, tables1: Tables)
-		extends ImmutableCompositionBase(nodes1, tables1)
+class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: () => List[Node], workCount: WorkCount, music1: MusicCount, length1: Int, tables1: Tables)
+		extends ImmutableCompositionBase(tables1)
 {
+	override lazy val nodes = makeNodes()
+
 	override def makeNew(nodes: List[Node], tables: Tables) =
 		Composition(nodes, tables)
 
@@ -23,6 +26,8 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 
 	override def methodCounts(methods: List[NamedMethod]) = methods.map(workCount.nLeads(_))
 
+	override def leadsPerMethodUsed = workCount.leadsPerMethodUsed
+
 	override def atwScore = workCount.atwScore
 
 	override def isAtw = workCount.isAtw
@@ -31,16 +36,18 @@ case class ImmutableFalseTrackerComposition(override val falseScore: Int, nodes1
 
 	private lazy val nodeArray = nodes.toArray
 	/** Only needed once a search tries to change this composition, which it never does for most of those it makes */
-	private lazy val falseTotals = new FalseTotals(nodeArray)
+	private lazy val falseTotals = new FalseTotals(nodeArray, tables.falseLeadNumbers)
 
 	override def getNodeAt(i: Int) = nodeArray(i)
 
 	override def replaceNode(i: Int, newNode: Node) =
 	{
 		val oldNode = nodeArray(i)
-		ImmutableFalseTrackerComposition(
+		// Kept separately so that the new composition holds on to these nodes, but not to the whole of this composition
+		val currentNodes = nodes
+		new ImmutableFalseTrackerComposition(
 			falseScore + falseAgainstOthers(newNode, i) - falseAgainstOthers(oldNode, i),
-			nodes.updated(i, newNode),
+			() => currentNodes.updated(i, newNode),
 			workCount.replace(tables.workIn(oldNode), tables.workIn(newNode)),
 			music + newNode.music - oldNode.music,
 			length + (newNode.length-oldNode.length)*tables.compPlan.nparts,
