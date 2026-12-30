@@ -28,10 +28,22 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 		search(seedComp, annealingMoves, logEvery(annealingMoves/progressReports))
 	}
 
-	/** The best score hardly moves while the search is hot, so the current score is shown too */
-	def logEvery(moves: Int): Progress = (k, t, current, best) =>
-		if (k%moves==0)
-			out.println(f"$k%,d moves, temperature $t%.1f, now ${current.score} F(${current.falseScore}), best $best")
+	/**
+	 * The best score hardly moves while the search is hot, so the current score is shown too.
+	 * The speed covers only the moves since the previous report, so that a slowdown part-way through is visible.
+	 */
+	def logEvery(moves: Int): Progress =
+	{
+		var lastReport = System.nanoTime()
+		(k, t, current, best) =>
+			if (k%moves==0)
+			{
+				val now = System.nanoTime()
+				val movesPerSecond = moves*1e9/(now-lastReport)
+				lastReport = now
+				out.println(f"$k%,d moves, temperature $t%.1f, $movesPerSecond%,.0f moves per second, now ${current.score} F(${current.falseScore}), best $best")
+			}
+	}
 
 	/** Silent unless given a progress function, so that searches which call this repeatedly can do their own logging */
 	def search(comp: Composition, kMax: Int, progress: Progress = quiet) =
