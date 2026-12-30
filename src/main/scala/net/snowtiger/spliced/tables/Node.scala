@@ -4,7 +4,6 @@ import net.snowtiger.ringing.{NamedMethod, Row}
 import net.snowtiger.spliced.composition.{NodeType, _}
 
 import scala.collection.BitSet
-import scala.collection.immutable.BitSet.BitSetN
 
 /**
  * A specific instance of a node, from a given starting LH, with a given set of methods.
@@ -25,12 +24,6 @@ trait Node extends Numberable
 	var leads: BitSet = _
 	/** The members of leads. There are only a few, so going through them is much quicker than intersecting the BitSets. */
 	lazy val leadNumbers: Array[Int] = leads.toArray
-	/** The 64-bit words of falseLeads, which are shared with it rather than copied unless there are only one or two */
-	lazy val falseLeadWords: Array[Long] = falseLeads match
-	{
-		case bits: BitSetN => bits.elems
-		case bits => bits.toBitMask
-	}
 	/** Worked out by the Tables when first needed */
 	var work: Work = _
 	var rank: Double = 0.0

@@ -10,7 +10,7 @@ import scala.collection.{BitSet, mutable}
  * @author mark
  */
 
-abstract class ImmutableCompositionBase(val nodes: List[Node], val tables: Tables) extends Composition
+abstract class ImmutableCompositionBase(val tables: Tables) extends Composition
 {
 	def makeNew(nodes: List[Node], tables: Tables): ImmutableCompositionBase
 

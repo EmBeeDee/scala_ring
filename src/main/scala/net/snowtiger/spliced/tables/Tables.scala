@@ -41,6 +41,15 @@ class Tables(searchDef: SearchDefinition)
 	/** Can't be used until the tables have been built */
 	lazy val excludedWork: WorkCount = workIndex.emptyCount + workIndex.work(compPlan.excludedLeads.toList.map{ (lead)=> (lead.startLH, lead.method) })
 
+	/** For each lead number, the numbers of the leads which are false against it. Can't be used until the tables have been built. */
+	lazy val falseLeadNumbers: Array[Array[Int]] =
+	{
+		val falseLeads = Array.fill(leadTable.size+1)(Array[Int]())
+		for (lead <- leadTable.getAll)
+			falseLeads(lead.n) = lead.falseLeads.toArray
+		falseLeads
+	}
+
 	def workIn(node: Node): Work =
 	{
 		if (node.work==null)

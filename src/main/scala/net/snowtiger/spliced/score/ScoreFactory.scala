@@ -132,11 +132,23 @@ object ScoreFactory
 	 */
 	def slidingBalanceScore(comp: Composition, nMethods: Int): Int =
 	{
-		val counts = methodCounts(comp)
-		if (nMethods>comp.methodsUsed.size)
+		val counts = comp.leadsPerMethodUsed
+		if (nMethods>counts.length)
 			0
 		else
-			slidingBalanceScore(100.0*comp.leastPopularMethodCount(counts)/comp.mostPopularMethodCount(counts))
+		{
+			// Uses a while loop because this is called for every move of a search
+			var least = counts(0)
+			var most = counts(0)
+			var i = 1
+			while (i<counts.length)
+			{
+				least = math.min(least, counts(i))
+				most = math.max(most, counts(i))
+				i+= 1
+			}
+			slidingBalanceScore(100.0*least/most)
+		}
 	}
 	def slidingBalanceScore(percent: Double): Int =
 	{

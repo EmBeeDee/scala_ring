@@ -86,6 +86,9 @@ trait Composition extends Ordered[Composition]
 	/** Includes methods in excluded leads */
 	def methodCounts(methods: List[NamedMethod]): List[Int]
 
+	/** The number of leads of each method used, without saying which is which. Includes methods in excluded leads. */
+	def leadsPerMethodUsed: Array[Int] = methodCounts(methodsUsed.toList).toArray
+
 	def leastPopularMethodCount(counts: List[Int]): Int = counts.reduceLeft{(a,b) => math.min(a,b)}
 
 	def mostPopularMethodCount(counts: List[Int]): Int = counts.reduceLeft{(a,b) => math.max(a,b)}
@@ -261,7 +264,7 @@ object Composition
 		val compPlan = tables.compPlan
 		new ImmutableFalseTrackerComposition(
 			falseScore(nodes),
-			nodes,
+			() => nodes,
 			nodes.foldLeft(tables.excludedWork){ (count, node)=> count + tables.workIn(node) },
 			MusicCount.sumAll(compPlan.excludedMusic, nodes.map{_.music}),
 			nodes.map{_.length}.sum*compPlan.nparts + compPlan.excludedLength,

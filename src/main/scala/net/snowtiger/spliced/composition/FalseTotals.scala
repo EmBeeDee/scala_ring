@@ -7,79 +7,96 @@ import net.snowtiger.spliced.tables.Node
  * without comparing it with each of the others. The composition is not expected to change; one with different nodes needs
  * new totals.
  *
- * Sets of leads are held as arrays of 64-bit words, in the same way as a BitSet: lead n is bit n%64 of word n/64.
+ * A search tries nodes at random from hundreds of megabytes of tables, so reading the falseness of each one from there means
+ * waiting for main memory. These totals only need the lead numbers of the node, and are small enough to stay in the
+ * processor's cache.
  *
+ * @param falseLeads for each lead number, the numbers of the leads which are false against it
  * @author mark
  */
-class FalseTotals(nodes: Array[Node])
+class FalseTotals(nodes: Array[Node], falseLeads: Array[Array[Int]])
 {
-	/** Always includes the leads of the nodes, because every lead is false against itself */
-	private val nWords = nodes.map(_.falseLeadWords.length).max
+	/** A lead has a separate position for each time it appears in the composition */
+	private val nWords = (nodes.map(_.leadNumbers.length).sum+63)/64
+	/** For each lead, a set of the positions in the composition which are false against it, with position n as bit n%64 of word n/64 */
+	private val falsePositions = new Array[Long](falseLeads.length*nWords)
+	/** For each node, the set of its positions */
+	private val nodePositions = new Array[Long](nodes.length*nWords)
 	/** For each lead, the number of nodes which are false against it */
-	private val nFalseNodes = new Array[Int](nWords*64)
-	private val leadWords = new Array[Long](nWords)
-	/** Holds a lead again each time it is found in another node, because leadWords can only hold it once */
-	private var repeatedLeads: List[Int] = Nil
+	private val nFalseNodes = new Array[Int](falseLeads.length)
 
-	for (node <- nodes)
+	countFalseness()
+
+	private def countFalseness(): Unit =
 	{
-		countFalseLeads(node.falseLeadWords)
-		for (lead <- node.leadNumbers)
+		val lastNodeCounted = Array.fill(falseLeads.length)(-1)
+		var position = 0
+		for (i <- nodes.indices; lead <- nodes(i).leadNumbers)
 		{
-			val bit = 1L<<(lead%64)
-			if ((leadWords(lead/64)&bit)==0)
-				leadWords(lead/64)|= bit
-			else
-				repeatedLeads = lead::repeatedLeads
+			val word = position/64
+			val bit = 1L<<(position%64)
+			nodePositions(i*nWords + word)|= bit
+			for (falseLead <- falseLeads(lead))
+			{
+				falsePositions(falseLead*nWords + word)|= bit
+				if (lastNodeCounted(falseLead)!=i)
+				{
+					lastNodeCounted(falseLead) = i
+					nFalseNodes(falseLead)+= 1
+				}
+			}
+			position+= 1
 		}
 	}
-
-	private def countFalseLeads(falseLeadWords: Array[Long]): Unit =
-		for (w <- falseLeadWords.indices)
-		{
-			var word = falseLeadWords(w)
-			while (word!=0)
-			{
-				nFalseNodes(w*64 + java.lang.Long.numberOfTrailingZeros(word))+= 1
-				// Clears the lowest bit
-				word&= word-1
-			}
-		}
 
 	/**
 	 * The falseness, counted in both directions, between the given node and every node of the composition except the one at
 	 * position i. Doesn't include the internal falseness of any node.
 	 */
 	def falseAgainstOthers(node: Node, i: Int): Int =
-		nodesFalseAgainstLeadsOf(node) + leadsFalseAgainst(node) - node.countFalseLeadsIn(nodes(i)) - nodes(i).countFalseLeadsIn(node)
+		nodesFalseAgainstLeadsOf(node, i) + leadsFalseAgainst(node, i)
 
-	/** Uses a while loop because this is called for every move of a search */
-	private def nodesFalseAgainstLeadsOf(node: Node): Int =
+	/** Uses while loops because this is called for every move of a search */
+	private def nodesFalseAgainstLeadsOf(node: Node, excluded: Int): Int =
 	{
 		val leads = node.leadNumbers
 		var total = 0
 		var i = 0
 		while (i<leads.length)
 		{
-			if (leads(i)<nFalseNodes.length)
-				total+= nFalseNodes(leads(i))
+			total+= nFalseNodes(leads(i))
+			var inExcluded = 0L
+			var w = 0
+			while (w<nWords)
+			{
+				inExcluded|= falsePositions(leads(i)*nWords + w) & nodePositions(excluded*nWords + w)
+				w+= 1
+			}
+			if (inExcluded!=0)
+				total-= 1
 			i+= 1
 		}
 		total
 	}
 
-	/** Uses a while loop because this is called for every move of a search */
-	private def leadsFalseAgainst(node: Node): Int =
+	/** Uses while loops because this is called for every move of a search */
+	private def leadsFalseAgainst(node: Node, excluded: Int): Int =
 	{
-		val falseLeadWords = node.falseLeadWords
-		val n = math.min(falseLeadWords.length, nWords)
+		val leads = node.leadNumbers
 		var total = 0
-		var i = 0
-		while (i<n)
+		var w = 0
+		while (w<nWords)
 		{
-			total+= java.lang.Long.bitCount(falseLeadWords(i)&leadWords(i))
-			i+= 1
+			var positions = 0L
+			var i = 0
+			while (i<leads.length)
+			{
+				positions|= falsePositions(leads(i)*nWords + w)
+				i+= 1
+			}
+			total+= java.lang.Long.bitCount(positions & ~nodePositions(excluded*nWords + w))
+			w+= 1
 		}
-		if (repeatedLeads.isEmpty) total else total + repeatedLeads.count(node.falseLeads.contains(_))
+		total
 	}
 }
