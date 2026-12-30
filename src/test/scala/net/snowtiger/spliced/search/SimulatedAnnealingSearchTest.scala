@@ -23,7 +23,7 @@ class SimulatedAnnealingSearchTest
 		val best = search.varyFromSeed().head
 		assertEquals(List(500, 1000, 1500, 2000), progressLines.map(_.takeWhile(_!=' ').filter(_.isDigit).toInt))
 		assertTrue(progressLines.last.contains("best "+best))
-		assertTrue(progressLines.forall(_.matches("""[\d,]+ moves, temperature [\d.]+, [\d,]+ moves per second, now .*""")))
+		assertTrue(progressLines.forall(_.matches("""[\d,]+ moves, temperature [\d.]+, [\d,]+ moves/s, now .*""")))
 	}
 
 	@Test def repeatedAnnealingDoesNotLogProgressOfEachAnneal(): Unit =
