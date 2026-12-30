@@ -41,7 +41,7 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 				val now = System.nanoTime()
 				val movesPerSecond = moves*1e9/(now-lastReport)
 				lastReport = now
-				out.println(f"$k%,d moves, temperature $t%.1f, $movesPerSecond%,.0f moves per second, now ${current.score} F(${current.falseScore}), best $best")
+				out.println(f"$k%,d moves, temperature $t%.1f, $movesPerSecond%,.0f moves/s, now ${current.score} F(${current.falseScore}), best $best")
 			}
 	}
 
