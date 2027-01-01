@@ -1,0 +1,117 @@
+# Three-part all-the-work peals of the Core 7
+
+Searches for true peals of the Core 7 with all the work (343 of 343), tenors together, which are as nearly an exact three-part as possible. The methods are Bristol (B), Cambridge (C), Cornwall (O), Lessness (E), London (L), Superlative (S) and Yorkshire (Y).
+
+The code is C++, Python and some standalone Scala, so it sits outside `src` and is not part of the Maven build. It carries on from `PPE3PartInexact.scala` and the `atw3part` package.
+
+| Folder | What is in it |
+|---|---|
+| `peals` | The 24 best peals, with CompLib grids |
+| `results` | Everything else worth keeping from the searches, including near misses |
+| `search` | The search programs |
+| `tools` | The prover, the scorer and the CompLib grid maker |
+
+## How the peals are written
+
+`-` is a bob (14) and `'` a single (1234), written after the lead they are called at. `|` ends a part. Brackets mark leads that are not the same in every part. CompLib and other composers write W for Cornwall.
+
+Three of bells 2 to 6 change places from part to part and the other two come back to where they started. 7 and 8 are at home at every part end and course each other throughout.
+
+## The peals
+
+All 24 are true with all the work, by two provers which share no code. Peal X is `peals/X.txt`, and its CompLib grid is `peals/X-complib-3part.tsv`. U has no grid.
+
+A substitution is a stretch of leads rung differently in one part, or one course that differs from part to part. A to H came before the rule that a substitution should lie between one call and the next, and break it in many places.
+
+| Peal | CompLib name | Changes | Substitutions | 5678s (back) | 8765s | 4-bell runs | Changes of method | Longest run of a method | Fewest and most leads of a method |
+|---|---|---|---|---|---|---|---|---|---|
+| A | ATW1 | 5088 | many | 16 (11) | 8 | 113 | 118 | 4 | 17–28 |
+| D | ATW3 | 5216 | many | 19 (13) | 9 | 110 | 129 | 3 | 15–29 |
+| E | ATW2 | 5280 | many | 9 (6) | 12 | 120 | 123 | 4 | 17–37 |
+| F | ATW4 | 5120 | many | 25 (17) | 9 | 113 | 137 | 3 | 13–28 |
+| G | – | 5024 | many | 19 (15) | 6 | 115 | 130 | 3 | 18–29 |
+| H | ATW5 | 5088 | many | 24 (18) | 4 | 115 | 134 | 4 | 15–26 |
+| J | ATW6 | 5056 | 5 | 30 (24) | 14 | 138 | 129 | 4 | 19–28 |
+| K | ATW7 | 5408 | 4 | 25 (15) | 4 | 109 | 106 | 5 | 16–31 |
+| L | – | 5120 | 4 | 22 (14) | 4 | 109 | 116 | 5 | 14–28 |
+| M | ATW8 | 5184 | 4 | 27 (24) | 17 | 131 | 119 | 4 | 16–29 |
+| N | ATW9 | 5120 | 3 | 24 (14) | 4 | 109 | 104 | 7 | 10–30 |
+| P | – | 5184 | 4 | 20 (14) | 16 | 108 | 112 | 5 | 15–28 |
+| Q | ATW10 | 5184 | 3 | 21 (14) | 3 | 113 | 104 | 5 | 13–29 |
+| R | – | 5184 | 4 | 27 (24) | 17 | 135 | 122 | 4 | 15–29 |
+| S | – | 5024 | 4 | 24 (21) | 17 | 127 | 116 | 4 | 19–28 |
+| T | ATW11 | 5152 | 4 | 24 (24) | 9 | 128 | 123 | 5 | 10–42 |
+| U | – | 5152 | 3 | 18 (18) | 9 | 106 | 92 | 7 | 11–36 |
+| V | ATW12 | 5120 | 2 | 24 (24) | 15 | 115 | 100 | 7 | 18–33 |
+| W | ATW13 | 5120 | 3 | 27 (24) | 15 | 135 | 101 | 8 | 15–33 |
+| X | ATW14 | 5056 | 4 | 27 (24) | 18 | 131 | 123 | 4 | 14–41 |
+| Y | ATW15 | 5120 | 3 | 27 (24) | 15 | 134 | 98 | 8 | 16–33 |
+| Z | ATW16 | 5152 | 3 | 25 (22) | 17 | 147 | 108 | 7 | 11–39 |
+| AA | ATW17 | 5152 | 3 | 25 (22) | 17 | 143 | 112 | 4 | 11–39 |
+| AB | ATW18 | 5056 | 2 | 24 (24) | 15 | 115 | 106 | 7 | 16–33 |
+
+24 is the most 5678s there can be at the back. The best on fewest substitutions are V and AB. Of those with three, Z has the most music and W and Y the best mixture.
+
+## How the searches developed
+
+1. **`search/early`** (Scala): an exact block with two courses in each part whose methods differ from part to part, then a few substitutions in single parts. `Core7Blocks.scala` holds the tables; `shared`, `sections`, `subs` and `blocks` each look for a different kind of peal. Found A to L.
+2. **`search/linked-blocks`** (C++ and Python): blocks that are always round and linked, annealed towards truth and all the work.
+   - `fill*.cpp` and `rank-blocks-by-music.cpp` take a block and look for the substitutions to complete it. Found M to S.
+   - `seven-courses-plus-inserted*.cpp` search a block together with whole courses put in in one part and one course that differs by part. Found T onwards.
+   - `change-a-run.cpp` and `put-a-run-in.cpp` finish near misses with one more change.
+   - `climb*.py`, `long-run*.py`, `chase-near-misses.py` and `shake-good-callings.py` run those programs for hours at a time. Shaking a good calling hard and letting it settle elsewhere found far more than starting from nothing.
+3. **`search/whole-courses`** (C++ and Python): complete searches, not annealing. See below.
+
+## What has been ruled out
+
+A whole course of one method rings all of that method's work, so a block built from whole courses only has to be true and to link up. There are few enough of these to try every one. In each search below, the methods not in whole courses may be split up in any way, and the tenors are together.
+
+| Design | Most changes | Result |
+|---|---|---|
+| Exact, whole courses of all seven methods | any | None: no seven such courses are true together |
+| Exact, five or six whole courses | 5184 | None |
+| One substitution, a whole course of one method put in in one part; four or more whole courses in the block | 5120 | None |
+
+Still open: exact peals with fewer than five whole courses, one substitution with fewer than four whole courses in the block, and one substitution where the course put in has more than one method.
+
+`check-search.py` tests that the search leaves nothing out.
+
+## The results
+
+| File | Contents |
+|---|---|
+| `best.txt`, `found.txt`, `improved.txt`, `shared-family-A.txt` | The first peals, and relatives of A |
+| `two-parts-same.txt`, `part-end-34256.txt`, `shared-first.txt`, `shared-improved.txt` | Relatives of D and E, and others with part end 34256 |
+| `three-notes.txt`, `four-notes.txt` | Three or four CompLib footnotes: relatives of F, G and H |
+| `one-section.txt`, `four-sections.txt` | Substitutions between one call and the next: relatives of J, K and L |
+| `four-notes-5184.txt`, `three-notes-5184.txt`, `four-notes-one-part-each.txt`, `three-notes-more-bristol.txt` | Relatives of M, N, P and Q, up to 5184 changes |
+| `musical-four-substitutions.txt` | Relatives of R and S |
+| `seven-courses-plus-two-peals.txt`, `two-`, `three-` and `four-substitution-peals.txt` | The best of the long run: relatives of T to Y |
+| `found-musical-run.txt`, `found-overnight.txt` | The best on each calling from the later runs, among them Z, AA and AB |
+| `near-two-substitutions.txt`, `near-inserted-courses.txt` | True and round, but a few pieces of work short |
+| `seven-course-blocks.txt`, `balanced-three-notes-blocks.txt`, `musical-blocks-with-lessness-lead.txt`, `one-piece-short-four-notes.txt`, `one-short-three-notes-musical.txt`, `one-or-two-short-three-notes.txt` | Blocks only, one part each, some used as starting points |
+
+## Building and running
+
+`./build.sh` builds the C++ programs beside their sources. The Python needs nothing beyond its standard library. Run the searches from an empty work folder, because they write their files there.
+
+```
+python3 tools/prover.py
+python3 search/linked-blocks/check-grid.py peals/V.txt peals/V-complib-3part.tsv
+python3 search/whole-courses/check-search.py
+python3 search/whole-courses/every-choice.py 2 0 54 1 6 exact
+python3 search/whole-courses/prove-found.py exact.found
+python3 search/linked-blocks/long-run-musical.py run1 .05 1 600
+```
+
+- `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
+- `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
+- `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
+
+The Scala uses this project's `Row`, `PN` and `NamedMethod`. Compile the files in `search/early` first, then `shared`, `sections` and `blocks`, each with those before it on the class path; `subs` needs only the first two.
+
+## Credits
+
+David B Wilson's exact three-part 5088 of these methods without London ([CompLib 141144](https://complib.org/composition/141144)) gave the idea for the whole-course searches. It is also noted in `PPE3Part.scala`, and the prover and `check-search.py` use it as a test.
+
+Richard Weeks has an exact three-part of all seven methods with the tenors split, in 5376 changes ([CompLib 142952](https://complib.org/composition/142952)).

@@ -1,0 +1,182 @@
+236 proved 0 not; substitutions {4: 236}
+--- 4 substitutions
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 135, 'com': 122, 'longest': 4, 'balance': 51} score 110.0 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' CYYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 135, 'com': 121, 'longest': 4, 'balance': 51} score 110.0 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOL/LELLLLO ; part 3: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' CYYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 124, 'longest': 4, 'balance': 51} score 110.0 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 29, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 122, 'longest': 4, 'balance': 51} score 110.0 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 2: OBB/YLSSO ; part 1: OY/LEOBBE ; part all: LELELLL/ESSYC/LEELOO ; part 1: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 135, 'com': 119, 'longest': 5, 'balance': 51} score 109.8 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOO/LELLLLL ; part 3: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOO' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLL' OOS- BE' CYYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 124, 'longest': 3, 'balance': 50} score 109.6 {'Y': 16, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 26, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELELLO/ESSYC ; part 2: YYCCSYC/CCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BO' YYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLO' OOS- BO' CCYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YYCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 125, 'longest': 4, 'balance': 51} score 109.6 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 121, 'longest': 4, 'balance': 50} score 109.6 {'Y': 16, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 26, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: YYCCSYC/CCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' YYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' CCYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YYCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 135, 'com': 122, 'longest': 4, 'balance': 46} score 109.5 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' CYYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 124, 'longest': 4, 'balance': 51} score 109.5 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOL/LELLLLO ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 124, 'longest': 4, 'balance': 46} score 109.5 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 131, 'com': 124, 'longest': 3, 'balance': 51} score 109.5 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELELLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLO' OOS- BE' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 29, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 122, 'longest': 4, 'balance': 46} score 109.5 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 2: OBB/YLSSO ; part 1: OY/LEOBBE ; part all: LELELLL/ESSYC/LEELOO ; part 1: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 121, 'longest': 4, 'balance': 51} score 109.4 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 131, 'com': 122, 'longest': 4, 'balance': 51} score 109.2 {'Y': 15, 'S': 21, 'L': 22, 'B': 24, 'E': 24, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 122, 'longest': 4, 'balance': 50} score 109.2 {'Y': 16, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 26, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: YYCCSYC/CCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' YYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' CCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 121, 'longest': 4, 'balance': 46} score 109.2 {'Y': 14, 'L': 20, 'S': 23, 'C': 24, 'B': 25, 'E': 26, 'O': 30}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEEEOL/EELLLLO/ESSYC ; part 2: CYYCSYC/YCYYCSY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYYCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' EELLLLO' OOS- BE' YCYYCSY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYYCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 125, 'longest': 4, 'balance': 46} score 109.1 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 124, 'longest': 4, 'balance': 46} score 109.0 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOL/LELLLLO ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 131, 'com': 124, 'longest': 3, 'balance': 46} score 109.0 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELELLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLO' OOS- BO' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 121, 'longest': 4, 'balance': 46} score 108.9 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 116, 'longest': 4, 'balance': 48} score 108.9 {'Y': 14, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 28, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LEELOO/LELELLL ; part 3: CCCCSCC/YYYYCYY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BE' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' YYYYCYY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 136, 'com': 116, 'longest': 4, 'balance': 43} score 108.9 {'Y': 13, 'L': 21, 'S': 22, 'B': 25, 'E': 25, 'C': 26, 'O': 30}
+   part 1: OBB/YLOBO ; part 3: OY/LEOBBE ; part all: ESSYY/LELLOO/LEEELLL ; part 3: CCCYSYC/YYYCCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYY' OOS- BE' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LELLOO' OOS- BE' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LEEELLL' OOS- BE' YYYCCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 136, 'com': 122, 'longest': 4, 'balance': 36} score 108.8 {'Y': 12, 'L': 21, 'S': 22, 'B': 23, 'E': 24, 'C': 27, 'O': 33}
+   part 1: OBB/YLOBO ; part 3: OY/LEOEEE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CO- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOEEE- E' LELELLL' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 123, 'longest': 4, 'balance': 40} score 108.8 {'Y': 12, 'L': 21, 'S': 22, 'B': 25, 'E': 25, 'C': 27, 'O': 30}
+   part 1: OBB/YLOBO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 131, 'com': 122, 'longest': 4, 'balance': 46} score 108.8 {'Y': 15, 'E': 21, 'S': 21, 'L': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 129, 'com': 122, 'longest': 4, 'balance': 51} score 108.8 {'Y': 15, 'L': 21, 'S': 21, 'B': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOO/LELELLL/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 114, 'longest': 5, 'balance': 48} score 108.7 {'Y': 14, 'S': 21, 'L': 22, 'B': 24, 'E': 24, 'C': 28, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LEELOO/LELLLLL ; part 3: CCCCSCC/YYYYCYY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BE' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLL' OOS- BE' YYYYCYY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 125, 'longest': 3, 'balance': 40} score 108.7 {'Y': 12, 'L': 21, 'S': 22, 'B': 25, 'E': 25, 'C': 27, 'O': 30}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEELOL/LELELLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 124, 'longest': 4, 'balance': 36} score 108.7 {'Y': 12, 'L': 21, 'S': 22, 'B': 23, 'E': 24, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOEEE ; part all: LEELOL/LELELLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOEEE- E' LELELLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 121, 'longest': 4, 'balance': 41} score 108.7 {'Y': 12, 'L': 21, 'B': 24, 'S': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 135, 'com': 121, 'longest': 4, 'balance': 36} score 108.7 {'Y': 12, 'L': 21, 'S': 22, 'B': 23, 'E': 24, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOEEE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOEEE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 122, 'longest': 4, 'balance': 41} score 108.5 {'Y': 12, 'L': 22, 'B': 24, 'E': 24, 'S': 24, 'C': 27, 'O': 29}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 123, 'longest': 4, 'balance': 40} score 108.5 {'Y': 12, 'L': 22, 'S': 22, 'E': 24, 'B': 25, 'C': 27, 'O': 30}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 122, 'longest': 4, 'balance': 36} score 108.5 {'Y': 12, 'L': 22, 'S': 22, 'B': 23, 'E': 23, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOEEE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOEEE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 116, 'longest': 4, 'balance': 43} score 108.4 {'Y': 14, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 28, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LEELOO/LELELLL ; part 3: CCCCSCC/YYYYCYY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BO' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' YYYYCYY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 123, 'longest': 4, 'balance': 36} score 108.4 {'Y': 12, 'L': 21, 'E': 22, 'S': 22, 'B': 25, 'C': 27, 'O': 33}
+   part 1: OBB/YLOBO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 123, 'longest': 4, 'balance': 36} score 108.4 {'Y': 12, 'L': 21, 'S': 22, 'E': 23, 'B': 24, 'C': 27, 'O': 33}
+   part 1: OBB/YLOBO ; part 3: OY/LEOBEE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBEE- E' LELELLL' OOS- BO' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 125, 'longest': 3, 'balance': 36} score 108.3 {'Y': 12, 'L': 21, 'E': 22, 'S': 22, 'B': 25, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEELOL/LELELLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLO' OOS- BO' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 122, 'longest': 4, 'balance': 41} score 108.3 {'Y': 12, 'L': 21, 'B': 24, 'S': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEELOO/LELELLL ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 122, 'longest': 4, 'balance': 36} score 108.3 {'Y': 12, 'L': 21, 'E': 22, 'S': 22, 'B': 25, 'C': 27, 'O': 33}
+   part 1: OBB/YLOBO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOL/LELLLLO ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 121, 'longest': 4, 'balance': 37} score 108.3 {'Y': 12, 'L': 21, 'E': 22, 'B': 24, 'S': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 122, 'longest': 4, 'balance': 36} score 108.2 {'Y': 12, 'L': 21, 'E': 22, 'S': 22, 'B': 25, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEEEOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 129, 'com': 122, 'longest': 4, 'balance': 46} score 108.2 {'Y': 15, 'L': 21, 'S': 21, 'E': 22, 'B': 24, 'C': 27, 'O': 32}
+   part 3: OBB/YLSSO ; part 2: OY/LEOBBE ; part all: LEELOO/LELELLL/ESSYC ; part 2: YCCCSYC/CYYYCCY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' YCCCSYC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELELLL' OOS- BO' CYYYCCY' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BO' YCCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 114, 'longest': 5, 'balance': 43} score 108.2 {'Y': 14, 'E': 21, 'S': 21, 'L': 22, 'B': 24, 'C': 28, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LEELOO/LELLLLL ; part 3: CCCCSCC/YYYYCYY
+   O' OLLOB' CE- SSESY- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BO' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOO' OOS- BO' CCCCSCC' O' B' | O' OLLOB' CE- SSESY- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLL' OOS- BO' YYYYCYY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 121, 'longest': 4, 'balance': 41} score 108.2 {'Y': 12, 'L': 21, 'B': 24, 'S': 24, 'E': 25, 'C': 27, 'O': 29}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYC/LEEEOL/LELLLLO ; part 3: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOL' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BE' YCYYCCY' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 116, 'longest': 4, 'balance': 40} score 108.1 {'Y': 13, 'L': 21, 'E': 22, 'B': 24, 'S': 24, 'C': 26, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LELEOO/LEELLLL ; part 3: CCCYSYC/YYYCCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BO' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LELEOO' OOS- BO' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LEELLLL' OOS- BO' YYYCCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 132, 'com': 123, 'longest': 4, 'balance': 36} score 108.1 {'Y': 12, 'E': 21, 'L': 22, 'S': 22, 'B': 25, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOBBE ; part all: LEELOL/LELLLLO/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEELOL' OOS- BO' CYCCSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LELLLLO' OOS- BO' YCYYCCY' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BO' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 31, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 134, 'com': 115, 'longest': 4, 'balance': 40} score 108.0 {'Y': 13, 'L': 21, 'E': 22, 'B': 24, 'S': 24, 'C': 26, 'O': 32}
+   part 1: OBB/YLSSO ; part 3: OY/LEOBBE ; part all: ESSYY/LELLOO/LEEELLL ; part 3: CCCYSYC/YYYCCCY
+   O' OLLOB' CE- SSESS- CESC- LC- L' BBB- YLSSO- CEO' OY- E' ESSYY' OOS- BO' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LELLOO' OOS- BO' CCCYSYC' O' B' | O' OLLOB' CE- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOBBE- E' LEEELLL' OOS- BO' YYYCCCY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5184, 'back': 24, 'front': 3, 'rev': 17, 'runs': 133, 'com': 119, 'longest': 5, 'balance': 36} score 108.0 {'Y': 12, 'L': 21, 'S': 22, 'B': 23, 'E': 24, 'C': 27, 'O': 33}
+   part 3: OBB/YLOBO ; part 2: OY/LEOEEE ; part all: LEEEOO/LELLLLL/ESSYC ; part 2: CYCCSYC/YCYYCCY
+   O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' OY- E' LEEEOO' OOS- BE' CYCCSYC' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- OBB- CEO' LEOEEE- E' LELLLLL' OOS- BE' YCYYCCY' O' B' | O' OLLOB' CO- SSESS- CESC- LC- L' BBB- YLOBO- CEO' OY- E' ESSYC' OOS- BE' CYCCSYC' O' B' |
+{'notes': 4, 'changed': 29, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 131, 'com': 121, 'longest': 5, 'balance': 58} score 103.8 {'L': 17, 'Y': 17, 'S': 19, 'C': 24, 'B': 25, 'O': 26, 'E': 29}
+   part 3: BB|EO/L|OB ; part 1: LEY/OOBBE ; part all: LELLELL/EEEELLL/CYYSSYC ; part 3: CYYCYC/YCYSSY
+   L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' LELLELL' OOS- BE' CCYYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' EEEELLL' OOS- BE' CCYYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' CYYSSYC' OOS- BE' CYCYSSY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 131, 'com': 123, 'longest': 5, 'balance': 58} score 103.8 {'L': 17, 'Y': 18, 'S': 19, 'C': 23, 'B': 25, 'O': 26, 'E': 29}
+   part 3: BB|EO/L|OB ; part 1: LEY/OOBBE ; part all: LELLELL/EEEELLL/CCYSSYC ; part 3: YCYYCYC/CYCYSSY
+   L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' LELLELL' OOS- BE' YCYYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' EEEELLL' OOS- BE' YCYYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' CCYSSYC' OOS- BE' CYCYSSY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 131, 'com': 119, 'longest': 5, 'balance': 65} score 103.4 {'L': 19, 'Y': 19, 'C': 20, 'S': 21, 'O': 24, 'B': 25, 'E': 29}
+   part 2: BB|EO/L|OB ; part 3: LEY/OOBBE ; part all: LEELELO/CSSSSSC/EELELLL ; part 3: YSYYYSC/CYCCCYY
+   B' L' EOLOB' CO- SCESS- CEYY- EC- L' BBB- EOB- B' LEY- E' LEELELO' OOS- BE' YSYYYSC' O' | B' L' EOLOB' CO- SCESS- CEYY- EC- L' BL- OBB- B' LEY- E' CSSSSSC' OOS- BE' YSYYYSC' O' | B' L' EOLOB' CO- SCESS- CEYY- EC- L' BBB- EOB- B' OOBBE- E' EELELLL' OOS- BE' CYCCCYY' O' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 130, 'com': 119, 'longest': 5, 'balance': 58} score 103.1 {'L': 17, 'Y': 17, 'S': 19, 'C': 24, 'B': 25, 'O': 26, 'E': 29}
+   part 1: BB|EO/L|OB ; part 3: LEY/OOBBE ; part all: LEEEELL/CCYSSYC/EELLLLL ; part 2: YCCYCYC/CYYYSSY
+   L' EOLOB' CO- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' LEEEELL' OOS- BE' YCCYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' CCYSSYC' OOS- BE' CYYYSSY' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' EELLLLL' OOS- BE' YCCYCYC' O' B' |
+{'notes': 4, 'changed': 29, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 130, 'com': 117, 'longest': 5, 'balance': 55} score 103.1 {'Y': 16, 'L': 17, 'S': 19, 'B': 25, 'C': 25, 'O': 26, 'E': 29}
+   part 2: BB|EO/L|OB ; part 3: LEY/OOBBE ; part all: LEEEELL/CYYSSYC/EELLLLL ; part 2: CCYCYC/YYYSSY
+   L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' LEEEELL' OOS- BE' CCCYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' CYYSSYC' OOS- BE' CYYYSSY' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' EELLLLL' OOS- BE' CCCYCYC' O' B' |
+{'notes': 4, 'changed': 29, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 129, 'com': 121, 'longest': 5, 'balance': 53} score 103.1 {'L': 17, 'Y': 17, 'S': 19, 'O': 23, 'C': 24, 'B': 25, 'E': 32}
+   part 3: BB|EO/L|OB ; part 1: LEY/OOBBE ; part all: LELLELL/EEEELLL/CYYSSYC ; part 3: CYYCYC/YCYSSY
+   L' EOLOB' CE- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' LELLELL' OOS- BE' CCYYCYC' O' B' | L' EOLOB' CE- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' EEEELLL' OOS- BE' CCYYCYC' O' B' | L' EOLOB' CE- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' CYYSSYC' OOS- BE' CYCYSSY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 129, 'com': 123, 'longest': 5, 'balance': 53} score 103.0 {'L': 17, 'Y': 18, 'S': 19, 'O': 23, 'C': 23, 'B': 25, 'E': 32}
+   part 3: BB|EO/L|OB ; part 1: LEY/OOBBE ; part all: LELLELL/EEEELLL/CCYSSYC ; part 3: YCYYCYC/CYCYSSY
+   L' EOLOB' CE- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' LELLELL' OOS- BE' YCYYCYC' O' B' | L' EOLOB' CE- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' EEEELLL' OOS- BE' YCYYCYC' O' B' | L' EOLOB' CE- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' CCYSSYC' OOS- BE' CYCYSSY' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 128, 'com': 122, 'longest': 4, 'balance': 58} score 102.9 {'L': 17, 'Y': 17, 'S': 20, 'C': 23, 'B': 25, 'O': 26, 'E': 29}
+   part 1: BB|EO/L|OB ; part 3: LEY/OOBBE ; part all: LEELELL/CCSSSYC/EELELLL ; part 2: YYCYCYC/CCYYSSY
+   L' EOLOB' CO- SSESS- CEYC- EC- O' BL- OBB- B' LEY- E' LEELELL' OOS- BE' YYCYCYC' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' LEY- E' CCSSSYC' OOS- BE' CCYYSSY' O' B' | L' EOLOB' CO- SSESS- CEYC- EC- O' BBB- EOB- B' OOBBE- E' EELELLL' OOS- BE' YYCYCYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 130, 'com': 117, 'longest': 4, 'balance': 57} score 102.9 {'L': 16, 'S': 19, 'Y': 19, 'C': 22, 'B': 26, 'O': 27, 'E': 28}
+   part 3: BB|OB/L|EO ; part 3: LEY/OOBBE ; part all: LEELLLL/CCSSSYC/EELEELO ; part 2: YCCYCYC/CYYYSCY
+   L' EOLOB' CO- SSESS- CEYY- EC- O' BBB- OBB- B' LEY- E' LEELLLL' OOS- BE' YCCYCYC' O' B' | L' EOLOB' CO- SSESS- CEYY- EC- O' BBB- OBB- B' LEY- E' CCSSSYC' OOS- BE' CYYYSCY' O' B' | L' EOLOB' CO- SSESS- CEYY- EC- O' BL- EOB- B' OOBBE- E' EELEELO' OOS- BE' YCCYCYC' O' B' |
+{'notes': 4, 'changed': 30, 'length': 5024, 'back': 21, 'front': 3, 'rev': 17, 'runs': 129, 'com': 119, 'longest': 5, 'balance': 59} score 102.9 {'L': 19, 'Y': 19, 'C': 20, 'O': 21, 'S': 21, 'B': 25, 'E': 32}
+   part 2: BB|EO/L|OB ; part 3: LEY/OOBBE ; part all: LEELELO/CSSSSSC/EELELLL ; part 3: YSYYYSC/CYCCCYY
+   B' L' EOLOB' CE- SCESS- CEYY- EC- L' BBB- EOB- B' LEY- E' LEELELO' OOS- BE' YSYYYSC' O' | B' L' EOLOB' CE- SCESS- CEYY- EC- L' BL- OBB- B' LEY- E' CSSSSSC' OOS- BE' YSYYYSC' O' | B' L' EOLOB' CE- SCESS- CEYY- EC- L' BBB- EOB- B' OOBBE- E' EELELLL' OOS- BE' CYCCCYY' O' |

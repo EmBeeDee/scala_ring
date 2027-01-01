@@ -1,0 +1,16 @@
+import T._
+import Core._
+import java.util.SplittableRandom
+/** Walks among true blocks at a steady temperature and tries to fill each with k substitutions */
+object Hunt { def main(a:Array[String]):Unit={ val g=a.map(_.split("=")).filter(_.length==2).map(x=>x(0)->x(1)).toMap; def dd(k:String,v:Double)=g.get(k).map(_.toDouble).getOrElse(v); val k=dd("k",4).toInt; val limit=dd("limit",45); val T=dd("threads",1).toInt; val D=dd("D",40).toInt; val G=dd("G",3).toInt; val need=dd("need",1).toInt
+		val starts=g("files").split(",").flatMap(f=>scala.io.Source.fromFile(f).getLines()).filter(_.count(_=='@')==2).distinct.map(Sect.parse(_)); val z0=System.nanoTime; def secs=(System.nanoTime-z0)/1e9; val lock=new Object; val seenSol=scala.collection.mutable.HashSet[String]()
+		val byD=new Array[Long](64); val byG=Array.ofDim[Long](64,8); var moves=0L; var took=0L; var listed=0L; var solved=0L; var hits=0L; var nodes=0L; var capped=0L; val leastAt=new Array[Long](8); var trueNow=0L
+		val th=(0 until T).map{w=>new Thread(){ override def run()={ val rnd=new SplittableRandom(dd("seed",1).toLong*1000+w); val f=new Filler(k,dd("long",8).toInt,need,60000); val seen=new java.util.HashSet[Long](); val c=new Chain(rnd.nextLong(),dd("lo",50).toInt,dd("hi",57).toInt,dd("wP",1.2),dd("wR",1.5),0.1); var mv=0L; var tk=0L; val period=dd("period",3e6).toLong; val tLow=dd("t",0.3); val d1=new Array[Long](64); val g1=Array.ofDim[Long](64,8); var ls=0L; var sv=0L; var nd=0L; var cp=0L; val la=new Array[Long](8); var tn=0L
+			while(secs<limit){ if(mv%period==0){ val s=starts(rnd.nextInt(starts.length)); c.load(s.n,s.h,s.z) }
+				if(mv%256==0) c.turn(rnd.nextInt(c.n)); c.t=if(mv%period<period/10) dd("hot",0.6) else tLow; mv+=1
+				if(c.move()){ tk+=1; if(c.pairs==0){ tn+=1; if(c.lost<=D&&seen.add(c.hash)){ if(seen.size>3000000) seen.clear(); d1(c.lost)+=1
+					if(c.square()){ f.load(c.n,c.h,c.z); f.list(); ls+=1; if(f.bound(k)>=f.missing){ val gr=f.greedy(); g1(c.lost)(math.min(7,gr))+=1; if(gr<=G){ sv+=1; val r=f.solve(dd("nodes",200000).toLong); nd+=f.nodes; if(f.nodes>=dd("nodes",200000)) cp+=1; if(f.least<7) la(f.least)+=1
+						if(r.nonEmpty) lock.synchronized{ hits+=1; for(x<-r.take(6)){ val s=f.solution(x); val q=new Sect.Run(1,new Sect.Opt(6,171,0,0,0,0,0,0,-1)); q.load(s); q.check(); require(q.pairs+q.miss==0,"not true"); val l=Sect.line(s); if(q.leads>=157&&q.leads<=171&&seenSol.add(l)){ println(s"FOUND [${secs.toInt}s] lost ${c.lost} ${q.sum1} :: ${q.text._2}"); println("  "+q.text._1); println(l); System.out.flush() } } } } } } } } } }
+			lock.synchronized{ moves+=mv; took+=tk; listed+=ls; solved+=sv; nodes+=nd; capped+=cp; trueNow+=tn; for(i<-0 until 64){ byD(i)+=d1(i); for(j<-0 until 8) byG(i)(j)+=g1(i)(j) }; for(j<-0 until 8) leastAt(j)+=la(j) } } } }; th.foreach(_.start()); th.foreach(_.join())
+		println(f"k $k t ${dd("t",0.3)}%.2f moves ${moves/1e6}%.1fM (${moves/secs/1e3}%.0fk/s) taken ${100.0*took/moves}%.1f%% true ${100.0*trueNow/math.max(1,took)}%.1f%% of taken, blocks listed $listed solved $solved nodes $nodes capped $capped blocks filled $hits; all fixed work but these lacking ${leastAt.mkString(" ")}")
+		for(i<-0 until 64 if byD(i)>0) println(s"lost $i blocks ${byD(i)} greedy leaves 0..7+: ${byG(i).mkString(" ")}") } }

@@ -1,0 +1,37 @@
+Core 7 all the work, exact three part apart from the varied courses in [ ] and one changed stretch in { }.
+- bob (14), ' single (1234), | part end.
+
+5088 true, 343/343, com 118, longest run 4, balance 60% (B26 C17 E28 L21 O28 S22 Y17), 24 bobs 18 singles; as written: runs 113, 5678/8765 24, 65s 7, queens 0
+  SSSEC' OBBBBO- L' [ELLELEL]' EE- BE' [CYCSCYC]' OOS- BY- LOOO- SYECS- BLEC' OO- OBB- |
+  SSSEC' OBBBBO- L' [LELELEL]' EE- BE' [YCSYSYC]' OOS- BY- LOOO- SYECS- BLEC' OO- OBB- |
+  SSSEC' OBBBBO- L' [LEELELE]' EE- BE' [YSYCYYY]' OOS- BY- LOOO- SYECS- BLEC' {BLO- YC- } |
+
+5056 true, 343/343, com 108, longest run 4, balance 46% (B28 C15 E22 L20 O32 S25 Y16), 24 bobs 18 singles; as written: runs 112, 5678/8765 23, 65s 7, queens 0
+  SSSEC' OBBBBO- L' [ELELLLL]' OB- BE' [SYCYYYC]' OOY- BS- LOOO- SSECS- BLEY' OO- OBB- |
+  SSSEC' OBBBBO- L' [LELELEL]' OB- BE' [CCYSSYC]' OOY- BS- LOOO- SSECS- BLEY' OO- OBB- |
+  SSSEC' OBBBBO- L' [EEELELE]' OB- BE' [YCYCCYY]' OOY- BS- LOOO- SSECS- BLEY' OO- {SC- } |
+
+5056 true, 343/343, com 105, longest run 4, balance 50% (B28 C16 E23 L19 O32 S24 Y16), 24 bobs 18 singles; as written: runs 115, 5678/8765 26, 65s 7, queens 0
+  SSSEC' OBBBBO- L' [LELLLEE]' OB- BE' [YYCYSYY]' OOY- BS- LOOO- SSECS- BLEY' OO- {SC- } |
+  SSSEC' OBBBBO- L' [LEELELL]' OB- BE' [CCYCCYC]' OOY- BS- LOOO- SSECS- BLEY' OO- OBB- |
+  SSSEC' OBBBBO- L' [ELEEEEL]' OB- BE' [CYCSYYC]' OOY- BS- LOOO- SSECS- BLEY' OO- OBB- |
+
+5152 true, 343/343, com 115, longest run 4, balance 46% (B31 C15 E26 L16 O32 S25 Y16), 30 bobs 18 singles; as written: runs 113, 5678/8765 23, 65s 7, queens 0
+  SSSEC' OBBBBO- L' [LELEELE]' OB- BE' [CSYYCYC]' OOY- BS- LOOO- SSECS- BO- EY- E' BO- OBB- |
+  SSSEC' OBBBBO- L' [ELLEELE]' OB- BE' [YCYSYYC]' OOY- BS- LOOO- SSECS- BO- EY- E' BO- OBB- |
+  SSSEC' OBBBBO- L' [LEELLEL]' OB- BE' [CYCCSYY]' OOY- BS- LOOO- SSECS- BO- EY- E' BO- {SC- } |
+
+5088 true, 343/343, com 112, longest run 7, balance 30% (B23 C23 E25 L12 O40 S18 Y18), 18 bobs 32 singles; as written: runs 123, 5678/8765 23, 65s 9, queens 0
+  O' OBEE' [YCSCSCS]' O' BCSCO- OOB' Y' [EELLLLE]' O' O' OC' Y- OC- YSO- BBBBBBB- CES- EEOO|
+  O' OBEE' [SYCYCYY]' O' BCSCO- OOB' Y' [LLELEEL]' O' O' OC' Y- OC- YSO- BBBBBBB- CES- EEOO|
+  O' OBEE' [CSYSYSY]' O' BCSCO- OOB' Y' [LLELELE]' O' O' OC' Y- OC- YS{C' SEO' CS- YO- } CES- EEOO|
+
+5120 true, 343/343, com 121, longest run 7, balance 19% (B41 C10 E27 L21 O42 S11 Y8), 22 bobs 26 singles; as written: runs 105, 5678/8765 28, 65s 15, queens 1
+  B- OBOBO' LOBEEO- BOB- BBO' BB- ES' [ELELEEL]' E- EOBBO' BOLOB' O- L' [CCSCCCC]' OB- EO|
+  B- OBOBO' LOBE{O' E- CCC- OS- Y' } O' BB- ES' [LELEELL]' E- EOBBO' BOLOB' O- L' [YYYYYYY]' OB- EO|
+  B- OBOBO' LOBEEO- BOB- BBO' BB- ES' [LELLLLE]' E- EOBBO' BOLOB' O- L' [SSCSSSS]' OB- EO|
+
+4992 true, 343/343, com 125, longest run 4, balance 25% (B39 C10 E25 L20 O36 S15 Y11), 21 bobs 24 singles; as written: runs 106, 5678/8765 23, 65s 13, queens 0
+  B- OBOEO' LES- BOB- BBO' BB- ES' [ELELEEL]' CYS- EOBBO' BOLOB' O- L' [CCSCCCC]' OB- EO|
+  B- OBOEO' LES- BOB- BBO' BB- ES' [LELEELL]' {YSY- } EOBBO' BOLOB' O- L' [YYYCYYY]' OB- EO|
+  B- OBOEO' LES- BOB- BBO' BB- ES' [ELLLLEE]' CYS- EOBBO' BOLOB' O- L' [SSCYSSS]' OB- EO|
