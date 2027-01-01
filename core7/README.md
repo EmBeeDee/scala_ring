@@ -2,7 +2,7 @@
 
 Searches for true peals of the Core 7 with all the work (343 of 343), tenors together, which are as nearly an exact three-part as possible. The methods are Bristol (B), Cambridge (C), Cornwall (O), Lessness (E), London (L), Superlative (S) and Yorkshire (Y).
 
-The code is C++, Python and some standalone Scala, so it sits outside `src` and is not part of the Maven build. It carries on from `PPE3PartInexact.scala` and the `atw3part` package.
+The code is C++, Python, Java and some standalone Scala, so it sits outside `src` and is not part of the Maven build. It carries on from `PPE3PartInexact.scala` and the `atw3part` package.
 
 | Folder | What is in it |
 |---|---|
@@ -60,7 +60,7 @@ A substitution is a stretch of leads rung differently in one part, or one course
    - `seven-courses-plus-inserted*.cpp` search a block together with whole courses put in in one part and one course that differs by part. Found T onwards.
    - `change-a-run.cpp` and `put-a-run-in.cpp` finish near misses with one more change.
    - `climb*.py`, `long-run*.py`, `chase-near-misses.py` and `shake-good-callings.py` run those programs for hours at a time. Shaking a good calling hard and letting it settle elsewhere found far more than starting from nothing.
-3. **`search/whole-courses`** (C++ and Python): complete searches, not annealing. See below.
+3. **`search/whole-courses`** (C++, Python and Java): complete searches, not annealing. See below.
 
 ## What has been ruled out
 
@@ -71,10 +71,11 @@ A whole course of one method rings all of that method's work, so a block built f
 | Exact, whole courses of all seven methods | any | None: no seven such courses are true together |
 | Exact, five or six whole courses | 5184 | None |
 | One substitution, a whole course of one method put in in one part; four or more whole courses in the block | 5120 | None |
+| One substitution, a course which differs by part and has the work of two or three methods; whole courses of the rest, or of all but one | any | None: 184 sets of courses are true together, all with one method split, and none gives a peal |
 
-Still open: exact peals with fewer than five whole courses, one substitution with fewer than four whole courses in the block, and one substitution where the course put in has more than one method.
+Still open: exact peals with fewer than five whole courses, one substitution with fewer than four whole courses in the block, one substitution where the course put in has more than one method, and one course which differs by part with two or more methods split.
 
-`check-search.py` tests that the search leaves nothing out.
+`check-search.py` tests that the C++ search leaves nothing out. `VariedCourse.java`, which did the searches with a course which differs by part, has its own tests (`check`).
 
 ## The results
 
@@ -102,9 +103,13 @@ python3 search/whole-courses/check-search.py
 python3 search/whole-courses/every-choice.py 2 0 54 1 6 exact
 python3 search/whole-courses/prove-found.py exact.found
 python3 search/linked-blocks/long-run-musical.py run1 .05 1 600
+java search/whole-courses/VariedCourse.java sets
+java search/whole-courses/VariedCourse.java CY BESO L 280 8
+java search/whole-courses/VariedCourse.java check 1 8
 ```
 
 - `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
+- `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 3 and the number of threads. It needs Java 16 or later.
 - `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
 - `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
 
