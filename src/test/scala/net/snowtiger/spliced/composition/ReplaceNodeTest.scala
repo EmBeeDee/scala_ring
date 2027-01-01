@@ -62,6 +62,7 @@ class ReplaceNodeTest
 		assertEquals(placeBells.toSet.size, comp.atwScore)
 		val rows = nodes.flatMap(_.toLeads).map(tables.leadTable.getInterned(_)).map(_.music) ++ plan.excludedLeads.map(tables.leadTable.getInterned(_).music)
 		assertEquals(MusicCount.sumAll(rows).toString, comp.music.toString)
+		assertEquals(MethodRunsTest.simplestLongestRun(nodes, plan.nparts), comp.longestNoComRun)
 	}
 }
 

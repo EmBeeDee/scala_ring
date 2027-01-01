@@ -54,29 +54,8 @@ trait Composition extends Ordered[Composition]
 		com * compPlan.nparts
 	}
 
-	def longestNoComRun: Int =
-	{
-		val methodList = nodes.flatMap(_.methods)
-		var longest = 0
-		var current = 1
-		var prev = methodList.head
-		var tail = methodList.tail
-		if (compPlan.nparts>1)
-			tail++= prev::tail.takeWhile(_==prev)
-		for (m <- tail)
-		{
-			if (m==prev)
-			{
-				current+= 1
-				if (current>longest)
-					longest = current
-			}
-			else
-				current = 1
-			prev = m
-		}
-		longest
-	}
+	/** The most consecutive leads of one method */
+	def longestNoComRun: Int = MethodRuns.longestRun(nodes, compPlan.nparts)
 
 	/** Includes methods used in excluded leads */
 	def methodsUsed: Set[NamedMethod]
@@ -268,6 +247,7 @@ object Composition
 			nodes.foldLeft(tables.excludedWork){ (count, node)=> count + tables.workIn(node) },
 			MusicCount.sumAll(compPlan.excludedMusic, nodes.map{_.music}),
 			nodes.map{_.length}.sum*compPlan.nparts + compPlan.excludedLength,
+			() => MethodRuns.longestRun(nodes, compPlan.nparts),
 			tables)
 	}
 

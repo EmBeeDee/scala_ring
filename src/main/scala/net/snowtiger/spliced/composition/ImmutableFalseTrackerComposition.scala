@@ -7,10 +7,12 @@ import net.snowtiger.spliced.tables.{Node, Tables}
  * Adjusts its totals when a node is replaced, instead of adding them up again from all the nodes.
  *
  * @param makeNodes only called if the nodes are needed, which they aren't for most of the compositions tried by a search
+ * @param findLongestRun only called if the longest run is needed, which depends on the score function
  * @author mark
  */
 
-class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: () => List[Node], workCount: WorkCount, music1: MusicCount, length1: Int, tables1: Tables)
+class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: () => List[Node], workCount: WorkCount, music1: MusicCount, length1: Int,
+                                       findLongestRun: () => Int, tables1: Tables)
 		extends ImmutableCompositionBase(tables1)
 {
 	override lazy val nodes = makeNodes()
@@ -21,6 +23,8 @@ class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: 
 	override lazy val length = length1
 
 	override lazy val music = music1
+
+	override lazy val longestNoComRun = findLongestRun()
 
 	override lazy val methodsUsed: Set[NamedMethod] = workCount.methodsUsed
 
@@ -38,6 +42,8 @@ class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: 
 	/** Only needed once a search tries to change this composition, which it never does for most of those it makes */
 	private lazy val falseTotals = new FalseTotals(nodeArray, tables.falseLeadNumbers)
 
+	private lazy val methodRuns = new MethodRuns(nodeArray, compPlan.nparts)
+
 	override def getNodeAt(i: Int) = nodeArray(i)
 
 	override def replaceNode(i: Int, newNode: Node) =
@@ -45,12 +51,14 @@ class ImmutableFalseTrackerComposition(override val falseScore: Int, makeNodes: 
 		val oldNode = nodeArray(i)
 		// Kept separately so that the new composition holds on to these nodes, but not to the whole of this composition
 		val currentNodes = nodes
+		val currentRuns = methodRuns
 		new ImmutableFalseTrackerComposition(
 			falseScore + falseAgainstOthers(newNode, i) - falseAgainstOthers(oldNode, i),
 			() => currentNodes.updated(i, newNode),
 			workCount.replace(tables.workIn(oldNode), tables.workIn(newNode)),
 			music + newNode.music - oldNode.music,
 			length + (newNode.length-oldNode.length)*tables.compPlan.nparts,
+			() => currentRuns.longestWith(newNode, i),
 			tables)
 	}
 
