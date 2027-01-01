@@ -9,15 +9,15 @@ import java.util.concurrent.atomic.*;
  * The varied course must ring all the work of 5, 6 and 7 in its own methods: with three parts, that means each of those
  * methods is rung in some part at each of its seven leads. Every other method is either a whole course, rung alike in all parts
  * and in any number of pieces, or is split up in any way. What the varied course lacks for 2, 3 and 4 may come from the block.
- * Any other method with the same lead heads may be rung in the varied course too. But if that is a split method, only blocks which
- * have all its work outside the varied course are found, so the search is not complete for such a choice.
+ * Any other method with the same lead heads may be rung in the varied course too, and if it is a split method it may do some of its
+ * work there (the helped method): then the block must do only what the varied course could not.
  *
  * The search is depth first over the leads of one part. It starts from one lead of one course, which is enough because every
  * block passes through them all. Branches are cut only where the leads left cannot be enough to reach the courses not yet
  * rung, or to finish the split methods.
  *
  * Arguments: varied methods (or - for none), whole methods, split methods (or -), most leads in a part, threads.
- * Or: sets, to count the sets of courses for every choice of methods. Or: check, the test (1, 2 or 3) and threads.
+ * Or: sets, to count the sets of courses for every choice of methods. Or: check, the test (1 to 4) and threads.
  */
 public class VariedCourse
 {
@@ -222,44 +222,81 @@ public class VariedCourse
 		return same;
 	}
 
-	/** Chooses the methods of the varied course in each part */
+	/**
+	 * Chooses the methods of the varied course in each part. There are 21 places, a lead in a part, and up to three methods for each, so
+	 * every set of choices is the bits of a long. The place or piece of work with the fewest choices left is always settled first.
+	 */
 	static class Filler
 	{
-		final int[][] head = new int[7][3];
-		final List<int[]> choices = new ArrayList<>();
-		final int[][] chosen = new int[7][];
-		final Set<Integer> rows = new HashSet<>();
-		Set<Integer> workNeeded;
+		final int[][] head = new int[7][3], chosen = new int[7][3];
+		final List<Integer> group, methods;
+		/** The choices which cannot go with each choice: another method at the same place, or a lead false to it */
+		final long[] clash = new long[63];
+		final int[][] rowsOf = new int[63][];
 
 		Filler(int course, List<Integer> methods)
 		{
+			this.methods = methods;
+			group = sameLeadHeads(methods.get(0));
 			for (int i = 0; i<7; i++) for (int h = 0; h<HEADS; h++) if (orbit[h]==courses[course][i]) head[i][part[h]] = h;
-			List<Integer> group = sameLeadHeads(methods.get(0));
-			List<int[]> withOthers = new ArrayList<>();
-			for (int a : group) for (int b : group) for (int c : group)
-				if (List.of(a, b, c).containsAll(methods)) (methods.containsAll(List.of(a, b, c)) ? choices : withOthers).add(new int[]{a, b, c});
-			choices.addAll(withOthers);
+			Map<Integer, Long> withRow = new HashMap<>();
+			for (int x = 0; x<63; x++)
+				if (x%3<group.size())
+				{
+					rowsOf[x] = Arrays.stream(lead(heads.get(head[x/9][x/3%3]), group.get(x%3))).mapToInt(VariedCourse::key).toArray();
+					for (int row : rowsOf[x]) withRow.merge(row, 1L<<x, (a, b) -> a|b);
+				}
+			for (int x = 0; x<63; x++)
+				if (rowsOf[x]!=null)
+				{
+					for (int row : rowsOf[x]) clash[x]|= withRow.get(row);
+					clash[x] = (clash[x]|7L<<x/3*3)&~(1L<<x);
+				}
 		}
-		/** True to the rows already rung, and with at least the work given */
-		boolean fill(Set<Integer> rowsRung, Set<Integer> work) { rows.clear(); rows.addAll(rowsRung); workNeeded = work; return fill(0); }
-		private boolean fill(int i)
+		/** True to the rows already rung, and with at least the work given. Without any other method of the group, if that can be done. */
+		boolean fill(Set<Integer> rowsRung, Set<Integer> work)
 		{
-			if (i==7)
+			long all = 0, varied = 0;
+			for (int x = 0; x<63; x++)
+				if (rowsOf[x]!=null && Arrays.stream(rowsOf[x]).noneMatch(rowsRung::contains))
+				{
+					all|= 1L<<x;
+					if (methods.contains(group.get(x%3))) varied|= 1L<<x;
+				}
+			// one of each of these sets of choices is needed: a method at each place, each varied method at each lead, and the work
+			List<Long> needs = new ArrayList<>();
+			for (int i = 0; i<21; i++) needs.add(7L<<i*3);
+			for (int i = 0; i<7; i++) for (int m : methods) needs.add(0b1001001L<<i*9+group.indexOf(m));
+			for (int w : work)
 			{
-				Set<Integer> missing = new HashSet<>(workNeeded);
-				for (int j = 0; j<7; j++) for (int p = 0; p<3; p++) missing.removeAll(workAt(head[j][p], chosen[j][p]));
-				return missing.isEmpty();
+				long can = 0;
+				for (int x = 0; x<63; x++) if (rowsOf[x]!=null && group.get(x%3)==w/100 && heads.get(head[x/9][x/3%3])[w%10]==w/10%10) can|= 1L<<x;
+				needs.add(can);
 			}
-			for (int[] choice : choices)
+			long[] list = needs.stream().mapToLong(Long::longValue).toArray();
+			return fill(varied, 0, list) || all!=varied && fill(all, 0, list);
+		}
+		private boolean fill(long left, long taken, long[] needs)
+		{
+			long next = 0;
+			int fewest = 64;
+			for (long need : needs)
+				if ((need&taken)==0)
+				{
+					int n = Long.bitCount(need&left);
+					if (n==0) return false;
+					if (n<fewest) { fewest = n; next = need&left; }
+				}
+			if (next==0)
 			{
-				List<Integer> added = new ArrayList<>();
-				boolean ok = true;
-				for (int p = 0; p<3 && ok; p++)
-					for (int[] row : lead(heads.get(head[i][p]), choice[p]))
-						if (rows.add(key(row))) added.add(key(row)); else { ok = false; break; }
-				chosen[i] = choice;
-				if (ok && fill(i+1)) return true;
-				rows.removeAll(added);
+				for (long t = taken; t!=0; t&= t-1) { int x = Long.numberOfTrailingZeros(t); chosen[x/9][x/3%3] = group.get(x%3); }
+				return true;
+			}
+			for (; next!=0; next&= next-1)
+			{
+				int x = Long.numberOfTrailingZeros(next);
+				if (fill(left&~clash[x], taken|1L<<x, needs)) return true;
+				left&= ~(1L<<x);
 			}
 			return false;
 		}
@@ -328,6 +365,8 @@ public class VariedCourse
 		final AtomicInteger leastMissing = new AtomicInteger(FAR);
 		final Set<String> blockStrings = ConcurrentHashMap.newKeySet();
 		boolean keepBlocks = false;
+		/** Whether the block must do what the varied course could not for the helped method. Off only for a test: then any block is tried. */
+		boolean demandHelped = true;
 	}
 
 	static class Joiner
@@ -336,17 +375,23 @@ public class VariedCourse
 		static final int SHARE_DEPTH = 4;
 		final Design d; final int[] set; final int maxLinks, share, shares; final Totals totals; final boolean prune;
 		final int variedMethod, startOrbit, startHead;
-		final int[] need = new int[ORBITS], linksTo = new int[ORBITS], nearest = new int[COURSES];
+		final int[] need = new int[ORBITS], linksTo = new int[ORBITS], nearest = new int[COURSES], wayBack = new int[ORBITS];
 		final boolean[] rung = new boolean[ORBITS], owed = new boolean[ORBITS], courseBegun = new boolean[COURSES], isSplit = new boolean[7];
-		final int[] missing = new int[7];
+		final int[] missing = new int[7], splitLeads = new int[7], split;
+		/** For each split method and piece of work, a lead which could do it when last looked for */
+		final int[][] witness = new int[7][28];
 		final int[] path = new int[ORBITS];
 		final long[][] taken;
 		int pathLength = 0, left, links = 0, run = 0, debt = 0, splitLeadsNeeded = 0;
 		long nodes = 0, shareCount = 0;
+		/** The split method which may be rung in the varied course, or -1; which of its leads there are still true; what those could do */
+		int helped = -1, open = 127;
+		final int[] couldDo = new int[128], closes;
 		boolean possible = true;
 
 		Joiner(Design d, int[] set, int maxLeads, int share, int shares, boolean prune, Totals totals)
 		{
+			split = d.split.stream().mapToInt(Integer::intValue).toArray();
 			this.d = d; this.set = set; this.share = share; this.shares = shares; this.totals = totals; this.prune = prune;
 			maxLinks = maxLeads-7*set.length;
 			left = 7*set.length;
@@ -360,8 +405,11 @@ public class VariedCourse
 					need[o] = i<v ? VARIED : d.whole.get(i-v);
 					for (int m : i<v ? d.varied : List.of(need[o])) or(taken[0], falseTo[o*7+m]);
 				}
-			for (int f : d.split) { isSplit[f] = true; missing[f] = (1<<28)-1; splitLeadsNeeded+= 7; }
+			for (int f : d.split) { isSplit[f] = true; missing[f] = (1<<28)-1; }
+			closes = findHelp();
+			for (int f : split) countSplitLeads(f);
 			findLinks();
+			findWaysBack();
 			startOrbit = courses[set[0]][0];
 			startHead = firstHead[startOrbit];
 			courseBegun[set[0]] = true;
@@ -376,6 +424,36 @@ public class VariedCourse
 		}
 
 		int methodAt(int o) { return need[o]==VARIED ? variedMethod : need[o]; }
+
+		/**
+		 * Each lead of the varied course has a part to spare for the helped method when two methods vary, so it may do its work for 5, 6 and 7
+		 * at any lead where it is true. A changing bell's place is done for all three bells only by the three leads which have one there.
+		 * Returns, for each lead of the block, which leads of the helped method in the varied course it is false to.
+		 */
+		private int[] findHelp()
+		{
+			if (d.varied.size()!=2) return null;
+			for (int f : d.split) if (sameLeadHeads(variedMethod).contains(f)) helped = f;
+			if (helped<0) return null;
+			int[] closes = new int[LEADS];
+			for (int i = 0; i<7; i++)
+			{
+				int x = courses[set[0]][i]*7+helped;
+				for (int y = 0; y<LEADS; y++) if (get(falseTo[x], y)) closes[y]|= 1<<i;
+			}
+			for (int i = 1; i<set.length; i++) for (int o : courses[set[i]]) open&= ~closes[o*7+d.whole.get(i-1)];
+			for (int s = 0; s<128; s++)
+				for (int w = 0; w<28; w++)
+				{
+					int n = 0;
+					for (int i = 0; i<7; i++) if ((s>>i&1)!=0) n+= workOf[courses[set[0]][i]*7+helped]>>w&1;
+					if (n>=(w<21 ? 1 : 3)) couldDo[s]|= 1<<w;
+				}
+			return closes;
+		}
+		/** The work of a split method which only leads still to come can do */
+		private int lacking(int f) { return f!=helped ? missing[f] : totals.demandHelped ? missing[f]&~couldDo[open] : 0; }
+		private void countSplitLeads(int f) { int n = leadsNeeded(lacking(f)); splitLeadsNeeded+= n-splitLeads[f]; splitLeads[f] = n; }
 
 		/** The fewest linking leads it takes to come into each needed lead by way of a call from some other */
 		private void findLinks()
@@ -402,6 +480,28 @@ public class VariedCourse
 			else if (links+1<dist[o]) { dist[o] = links+1; queue.add(o); }
 		}
 
+		/** The fewest linking leads, counting the one rung there, from each link to any needed lead */
+		private void findWaysBack()
+		{
+			Arrays.fill(wayBack, FAR);
+			for (int o = 0; o<ORBITS; o++) if (need[o]!=NOT_NEEDED) wayBack[o] = 0;
+			for (boolean changed = true; changed; )
+			{
+				changed = false;
+				for (int o = 0; o<ORBITS; o++)
+					if (need[o]==NOT_NEEDED)
+						for (int m = 0; m<7; m++)
+							if (trueInItself[o*7+m] && !get(taken[0], o*7+m))
+								for (int c = 0; c<3; c++)
+								{
+									int g = next[firstHead[o]][m][c];
+									if (g>=0 && wayBack[orbit[g]]+1<wayBack[o]) { wayBack[o] = wayBack[orbit[g]]+1; changed = true; }
+								}
+			}
+		}
+		/** Whether there are links enough to get back to a needed lead from the one with this head */
+		private boolean canReturn(int h) { return !prune || links+wayBack[orbit[h]]<=maxLinks; }
+
 		/** Each lead does one place of each of 5, 6 and 7, and three places for the other bells */
 		static int leadsNeeded(int missing)
 		{
@@ -410,11 +510,17 @@ public class VariedCourse
 		}
 		private boolean splitCanFinish(long[] taken)
 		{
-			for (int f : d.split)
-				work: for (int q = missing[f]; q!=0; q&= q-1)
+			for (int f : split)
+				work: for (int q = lacking(f); q!=0; q&= q-1)
 				{
-					long[] with = leadsWithWork[f][Integer.numberOfTrailingZeros(q)];
-					for (int i = 0; i<WORDS; i++) if ((with[i]&~taken[i])!=0) continue work;
+					int w = Integer.numberOfTrailingZeros(q), last = witness[f][w];
+					long[] with = leadsWithWork[f][w];
+					if (get(with, last) && !get(taken, last)) continue;
+					for (int i = 0; i<WORDS; i++)
+					{
+						long left = with[i]&~taken[i];
+						if (left!=0) { witness[f][w] = i*64+Long.numberOfTrailingZeros(left); continue work; }
+					}
 					return false;
 				}
 			return true;
@@ -432,7 +538,7 @@ public class VariedCourse
 		{
 			if (left>0 || part[h]==part[startHead]) return;
 			int n = 0;
-			for (int f : d.split) n+= Integer.bitCount(missing[f]);
+			for (int f : d.split) n+= Integer.bitCount(lacking(f));
 			final int miss = n;
 			totals.leastMissing.updateAndGet(x -> Math.min(x, miss));
 			if (n==0) block();
@@ -463,7 +569,7 @@ public class VariedCourse
 				debt = debtHere;
 				if (owes) { owed[plainNext] = true; debt+= linksTo[plainNext]; }
 				path[pathLength++] = m*3+c;
-				if (orbit[g]==startOrbit) finished(g); else if (fits()) go(g);
+				if (orbit[g]==startOrbit) finished(g); else if (fits() && canReturn(g)) go(g);
 				pathLength--;
 				if (owes) owed[plainNext] = false;
 			}
@@ -481,12 +587,12 @@ public class VariedCourse
 			{
 				int x = o*7+m;
 				if (!trueInItself[x] || get(before, x)) continue;
-				int missingWas = missing[m], neededWas = splitLeadsNeeded;
-				if (isSplit[m])
-				{
-					missing[m]&= ~workOf[x];
-					splitLeadsNeeded+= leadsNeeded(missing[m])-leadsNeeded(missingWas);
-				}
+				int missingWas = missing[m], openWas = open;
+				if (isSplit[m]) missing[m]&= ~workOf[x];
+				if (helped>=0) open&= ~closes[x];
+				boolean changed = missing[m]!=missingWas, closed = open!=openWas;
+				if (changed) countSplitLeads(m);
+				if (closed) countSplitLeads(helped);
 				if (fits())
 				{
 					for (int i = 0; i<WORDS; i++) after[i] = before[i]|falseTo[x][i];
@@ -495,13 +601,15 @@ public class VariedCourse
 						for (int c = 0; c<3; c++)
 						{
 							int g = next[h][m][c];
-							if (g<0) continue;
+							if (g<0 || !canReturn(g)) continue;
 							path[pathLength++] = m*3+c;
 							if (orbit[g]==startOrbit) finished(g); else go(g);
 							pathLength--;
 						}
 				}
-				missing[m] = missingWas; splitLeadsNeeded = neededWas;
+				missing[m] = missingWas; open = openWas;
+				if (changed) countSplitLeads(m);
+				if (closed) countSplitLeads(helped);
 			}
 			links--; run--;
 		}
@@ -517,7 +625,7 @@ public class VariedCourse
 				if (c>0) one.append(CALLS.charAt(c));
 				h = next[h][m][c];
 			}
-			if (totals.keepBlocks) totals.blockStrings.add(Arrays.toString(set)+" "+one);
+			if (totals.keepBlocks && helped<0) totals.blockStrings.add(Arrays.toString(set)+" "+one);
 			Filler filler = null;
 			if (!d.varied.isEmpty())
 			{
@@ -534,6 +642,7 @@ public class VariedCourse
 				filler = new Filler(set[0], d.varied);
 				if (!filler.fill(rows, work)) { totals.notFilled.incrementAndGet(); return; }
 			}
+			if (totals.keepBlocks && helped>=0) totals.blockStrings.add(Arrays.toString(set)+" "+one);
 			StringBuilder peal = new StringBuilder();
 			for (int p = 0, h = startHead; p<3; p++)
 			{
@@ -557,10 +666,12 @@ public class VariedCourse
 		}
 	}
 
-	static Totals run(Design d, List<int[]> sets, int maxLeads, int threads, boolean prune, boolean keepBlocks) throws Exception
+	static Totals run(Design d, List<int[]> sets, int maxLeads, int threads, boolean prune, boolean keepBlocks) throws Exception { return run(d, sets, maxLeads, threads, prune, keepBlocks, true); }
+	static Totals run(Design d, List<int[]> sets, int maxLeads, int threads, boolean prune, boolean keepBlocks, boolean demandHelped) throws Exception
 	{
 		Totals totals = new Totals();
 		totals.keepBlocks = keepBlocks;
+		totals.demandHelped = demandHelped;
 		int shares = maxLeads-7*(d.whole.size()+Math.min(1, d.varied.size()))>14 ? 24 : 1;
 		ExecutorService pool = Executors.newFixedThreadPool(threads);
 		List<Future<?>> jobs = new ArrayList<>();
@@ -627,7 +738,8 @@ public class VariedCourse
 	{
 		if (test.equals("1")) checkWilson(threads);
 		else if (test.equals("2")) checkCutting(threads);
-		else checkSplitting(threads);
+		else if (test.equals("3")) checkSplitting(threads);
+		else checkHelp(threads);
 	}
 
 	static void checkWilson(int threads) throws Exception
@@ -670,17 +782,43 @@ public class VariedCourse
 
 	static void checkSplitting(int threads) throws Exception
 	{
-		// 3. Blocks with a varied course and whole courses must be found again when one of the whole methods is declared split
+		// 3. Blocks with a varied course and whole courses must be found again when one of the whole methods is declared split.
+		// Only the sets of courses which the known blocks have are tried, as any others could only find more
 		for (String[] x : new String[][]{{"EL", "BSO", "BS", "O", "35"}, {"CY", "BE", "B", "E", "27"}, {"SY", "BC", "B", "C", "27"}, {"EL", "BS", "B", "S", "27"}})
 		{
 			Design all = new Design(x[0], x[1], "-"), some = new Design(x[0], x[2], x[3]);
 			int most = Integer.parseInt(x[4]);
-			Set<String> known = new HashSet<>(), again = new HashSet<>();
-			for (String s : run(all, courseSets(all, true), most, threads, true, true).blockStrings) known.add(rotated(s.substring(s.indexOf(']')+1)));
-			for (String s : run(some, courseSets(some, true), most, threads, true, true).blockStrings) again.add(rotated(s.substring(s.indexOf(']')+1)));
+			Set<String> known = new HashSet<>(), again = new HashSet<>(), theirSets = new HashSet<>();
+			for (String s : run(all, courseSets(all, true), most, threads, true, true).blockStrings)
+			{
+				known.add(rotated(s.substring(s.indexOf(']')+1)));
+				theirSets.add(s.substring(0, s.lastIndexOf(',', s.indexOf(']')))+"]");
+			}
+			List<int[]> sets = courseSets(some, true);
+			sets.removeIf(set -> !theirSets.contains(Arrays.toString(set)));
+			for (String s : run(some, sets, most, threads, true, true).blockStrings) again.add(rotated(s.substring(s.indexOf(']')+1)));
 			int missed = 0;
 			for (String s : known) if (!again.contains(s)) missed++;
 			System.out.println(all+" then "+some+", "+most+" leads: "+known.size()+" known, "+missed+" missed");
+		}
+	}
+
+	static void checkHelp(int threads) throws Exception
+	{
+		// 4. A split method rung partly in the varied course. Only the sets of courses with known blocks are used.
+		// Every block which joins up is tried the second time, whatever that method lacks
+		for (String[] x : new String[][]{{"CY", "BO", "S", "27"}, {"CS", "BO", "Y", "27"}, {"SY", "BO", "C", "27"}})
+		{
+			Design e = new Design(x[0], x[1], x[2]), all = new Design("CSY", x[1], "-");
+			int most = Integer.parseInt(x[3]);
+			Set<String> known = run(all, courseSets(all, true), most, threads, true, true).blockStrings;
+			List<int[]> sets = courseSets(e, true);
+			sets.removeIf(set -> known.stream().noneMatch(s -> s.startsWith(Arrays.toString(set)+" ")));
+			Totals cut = run(e, sets, most, threads, true, true), uncut = run(e, sets, most, threads, true, true, false);
+			int missed = 0;
+			for (String s : known) if (!cut.blockStrings.contains(s)) missed++;
+			System.out.println(e+", "+most+" leads: "+cut.blockStrings.size()+" blocks, "+uncut.blockStrings.size()+" trying every block, same: "+cut.blockStrings.equals(uncut.blockStrings)
+					+"; "+known.size()+" known with all three varied, "+missed+" missed; could not be filled "+cut.notFilled+" and "+uncut.notFilled);
 		}
 	}
 }

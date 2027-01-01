@@ -72,8 +72,9 @@ A whole course of one method rings all of that method's work, so a block built f
 | Exact, four or more whole courses | 5184 | None |
 | One substitution, a whole course of one method put in in one part; four or more whole courses in the block | 5120 | None |
 | One substitution, a course which differs by part and has the work of two or three methods; whole courses of the rest, or of all but one | any | None: 184 sets of courses are true together, all with one method split, and none gives a peal |
+| One substitution, a course which differs by part and has the work of two methods; whole courses of three of the rest, and the other two split | 5184 | None: 40 choices of methods, with 856 sets of courses true together |
 
-Still open: exact peals with fewer than four whole courses, one substitution with fewer than four whole courses in the block, one substitution where the course put in has more than one method, and one course which differs by part with two or more methods split.
+Still open: exact peals with fewer than four whole courses, one substitution with fewer than four whole courses in the block, one substitution where the course put in has more than one method, and one course which differs by part with two methods split, where that course has all three of Cambridge, Superlative and Yorkshire (77 sets of courses) or the peal is longer than 5184, or with more methods split.
 
 `check-search.py` tests that the C++ search leaves nothing out. `VariedCourse.java`, which did the searches with a course which differs by part, has its own tests (`check`).
 
@@ -109,7 +110,7 @@ java search/whole-courses/VariedCourse.java check 1 8
 ```
 
 - `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
-- `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 3 and the number of threads. It needs Java 16 or later.
+- `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 4 and the number of threads. It needs Java 16 or later.
 - `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
 - `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
 
