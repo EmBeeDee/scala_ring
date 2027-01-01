@@ -78,6 +78,8 @@ Still open: exact peals with fewer than four whole courses, one substitution wit
 
 `check-search.py` tests that the C++ search leaves nothing out. `VariedCourse.java`, which did the searches with a course which differs by part, has its own tests (`check`).
 
+`MusicSearch.java` looked for a more musical peal on the plan of AB. On AB's own calling it got no further than 427 against AB's 424, by this project's `MusicCompLib`, and still with seven leads of Bristol together. Starting from AA, and from X cut back to the same plan, it found no peal. It anneals, so this rules nothing out.
+
 ## The results
 
 | File | Contents |
@@ -107,10 +109,13 @@ python3 search/linked-blocks/long-run-musical.py run1 .05 1 600
 java search/whole-courses/VariedCourse.java sets
 java search/whole-courses/VariedCourse.java CY BESO L 280 8
 java search/whole-courses/VariedCourse.java check 1 8
+java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java AB 4 600 music=.008
+java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java check
 ```
 
 - `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
 - `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 4 and the number of threads. It needs Java 16 or later.
+- `MusicSearch.java` takes the peal to start from, the number of threads, how many seconds to run, and any settings to change (they are listed at the top of the file); or `check`, its test. It needs this project compiled and the Scala library on the class path, and Java 21.
 - `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
 - `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
 
