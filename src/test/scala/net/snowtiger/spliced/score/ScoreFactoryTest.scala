@@ -9,7 +9,7 @@ import org.junit.Test
 class ScoreFactoryTest
 {
 	@Test def softMagnetFallsGentlyFromFullAtw(): Unit =
-		assertEquals(List(800, 727, 400, 266), List(0, 1, 10, 20).map(ScoreFactory.softAtwMagnetScore(_)))
+		assertEquals(List(300, 272, 150, 100), List(0, 1, 10, 20).map(ScoreFactory.softAtwMagnetScore(_)))
 
 	@Test def softMagnetCountsItemsMissingFromEveryMethod(): Unit =
 	{

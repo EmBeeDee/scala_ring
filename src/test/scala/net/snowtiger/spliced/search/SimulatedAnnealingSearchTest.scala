@@ -22,7 +22,8 @@ class SimulatedAnnealingSearchTest
 		}
 		val best = search.varyFromSeed().head
 		assertEquals(List(500, 1000, 1500, 2000), progressLines.map(_.takeWhile(_!=' ').filter(_.isDigit).toInt))
-		assertTrue(progressLines.last.contains("best "+best))
+		// Compositions can tie for the best score, so the one logged is not always the one returned
+		assertTrue(progressLines.last.split("best ").last.contains("Score="+best.score+","))
 		assertTrue(progressLines.forall(_.matches("""[\d,]+ moves, temperature [\d.]+, [\d,]+ moves/s, now .*""")))
 	}
 
