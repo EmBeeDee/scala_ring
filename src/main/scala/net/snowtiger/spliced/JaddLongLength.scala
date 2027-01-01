@@ -180,7 +180,7 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 	val long7f2 = "W H H W W IHWVVFMV H W B H H B W H IHWVVFMV H B B B W W H H IHWVVFMV W W H W W M' M' H W IHWVVFMV B B B H W H IHWVVFMV H W H B H' H H H' IHWVVFMV W B H H W H H B W"
 
 
-	//override val seed: Option[String] = Some("T 10080 8-Spliced (Score=4214, COM=259, LR=5, ATW=392, music=900/197/70/18, LWM=149)  V-CB-CLL-BVBA- SDM-BC B- D-BVL-MB-CL-V ASS- LMBBBB-DBVDDV-SLL-DDB BD-CML M-CCC MCC-L-B CM-D- AV- ALS-MACC B- SDL-VLC-LAM-VADBV-VV VV- DS-BSDM- MLD-B AL-SD AVA-BVA A-DMMD M-LCC-VS- V-ADAS- SS-VDBA-SLCM-AA SL-SAL-D MVM- CA-ALAA-B-BB BBCB-DB M-CCM MCC-C V-ADBVD-L- D-MB CL-VS-DD D-VVDL-S-D MDSV- MMVCMC-SM-C BLLLL-BAV LV-S SLAS-CA MD-VA-DA SDA-C- SAL-CACAA-B-B CM-BDVDA- SSA- BC-CC MS- MVCS-L S-SD S-AMCS-MMDMC C-MV DL-VL-LC V-CVV-VBLC-B SS-DDAVB-L SDM-V- B- D-VDVVB A(37/109) B(41/63) C(43/86) D(43/138) L(36/71) M(36/102) S(36/75) V(43/256)  (LTLM=12, LA=43, homes=55, balance=83%) ATW")
+	override val seed: Option[String] = Some("T 10048 10-Spliced (Score=8035, COM=271, LR=4, ATW=490, music=996/231/75/18, LWM=127)  CBB-BYQDB-CMCY-CB B- BBL-SAR- D-DAY-LDQY-D-MLC- MMLM-CBCC-C Y-DDDC-Y SLYA-RY AR-L-DB-BBB LRQ- SAAC- AALL-SQ- BCQL-ML CR-AQ YQ-BBB-QM DD- DS-LD- BCRMB-AYRD-DRRM-QQC-LS-BRRC-DS- QYDCB-MDA- QCLM-BS-DY-B-D-SALYYS- BCQMMB-YAA-RL Q-AY LSQ-S R-Q MBMQM-C BBR-RM-QDQ- RAQ-LQ-DBDQR-CQ AYL-QCBA-CD-YLS- MQCML-YAA-C CCL-LCBRR-QMS-Q AM-DLD-B-QC B- SQ-SQY-B-MDAC-MB CQ- DD- QYS-YLAL- DDS-CCMC Y-RSR-ARM-MA-LS S-DL-DQ D-SQS-L RRMBC-SQA YY-BR-L YDL-RC CLA- QDA- SQ-DAM A(29/77) B(37/144) C(37/99) D(37/275) L(32/71) M(28/58) Q(37/111) R(26/44) S(25/68) Y(26/49)  (LTLM=20, LA=45, homes=45, balance=67%) ATW")
 	val calling = long4e
 
 	//val methods = List(rook, queenCamel, adelaide, superlative, malpas, venusium, cornwall, bristol, lessness, deva)
@@ -202,7 +202,15 @@ object JaddLongLength extends SplicedGenerator with SearchDefinitionBase with St
 
 	//override def acceptNode(node: Node, leads: List[Lead]) = node.methods.forall(_==bristol) || node.music(0)>0
 
-	def scoreFn(comp: Composition) = longLengthScore6(comp)
+	def scoreFn(comp: Composition) = longLengthScore7(comp)
+
+	def longLengthScore7(comp: Composition) =
+		ScoreFactory.slidingBalanceScore(comp, methods.size) +
+				ScoreFactory.strictLenScore(comp, 10000, 10240) +
+				ScoreFactory.softAtwMagnetScore(comp) +
+				comp.music(0)*7 -
+				comp.longestNoComRun*20 -
+				comp.falseScore*60
 
 	def longLengthScore6(comp: Composition) =
 		ScoreFactory.slidingBalanceScore(comp, methods.size) +

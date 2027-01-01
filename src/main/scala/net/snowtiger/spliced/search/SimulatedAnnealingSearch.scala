@@ -16,7 +16,7 @@ class SimulatedAnnealingSearch(searchDef: SearchDefinition) extends SearchBase(s
 
 	val quiet: Progress = (_, _, _, _) => ()
 
-	val annealingMoves = 2000000000
+	val annealingMoves = 1000000000
 	val progressReports = 200
 
 	def varyCompsUntilScoreMaximized(sortedSeeds: TreeSet[Composition])
