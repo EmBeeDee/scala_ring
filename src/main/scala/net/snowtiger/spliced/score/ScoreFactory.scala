@@ -185,7 +185,7 @@ object ScoreFactory
 	 * in atwMagnetScore, so once a search has reached ATW it can still give up an item to improve something else.
 	 */
 	def softAtwMagnetScore(comp: Composition): Int = softAtwMagnetScore(missingAtw(comp))
-	def softAtwMagnetScore(nMissing: Int): Int = 8000/(10+nMissing)
+	def softAtwMagnetScore(nMissing: Int): Int = 3000/(10+nMissing)
 
 	private def missingAtw(comp: Composition) =
 	{
