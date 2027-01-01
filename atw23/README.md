@@ -6,6 +6,7 @@ Searches for true one-part peals of 23 treble-dodging major methods in which eve
 |---|---|
 | `compositions.md` | The 31 peals worth keeping, each proved, with ratings for every peal and method |
 | `HANDOVER.md` | What the work is for, what has been decided and searched, and how to carry on |
+| `THEMES.md` | The method names and hidden words, the themes still unused, and how to change names on CompLib |
 | `search` | The search programs, the provers and their data |
 | `early` | The first programs, for groups, callings and music |
 | `setup.sh` | Makes the programs ready to run |

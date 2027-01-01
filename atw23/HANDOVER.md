@@ -1,6 +1,6 @@
 # Handover: one-part peals of 23-spliced major with all the work
 
-For whoever carries this on, person or Claude session. It says what Mark wants, what has been found, what has been searched and how, and what has not been tried. `README.md` says what the folders are and how to build the programs; `compositions.md` has the peals.
+For whoever carries this on, person or Claude session. It says what Mark wants, what has been found, what has been searched and how, and what has not been tried. `README.md` says what the folders are and how to build the programs; `compositions.md` has the peals; `THEMES.md` has the method names, and the themes and words still unused.
 
 State at 1 January 2027. No searches are running.
 
