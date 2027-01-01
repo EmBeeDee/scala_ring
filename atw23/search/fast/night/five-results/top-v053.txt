@@ -1,0 +1,17 @@
+v053 1280 sets 77 kept
+v23/v053.txt 77 sets, 77 allowed
+CompLib 5678 8765 runs4 method openings sections
+  no library methods
+   434.2 (478, 26, 23, 156, 862, 9, 39) 170/49 sections [9, 8, 7, 15] biggest 6 6 delight 15 [] 78s 0 stiff 17.5 false 87
+   434.2 (478, 26, 23, 156, 864, 9, 39) 170/49 sections [9, 9, 6, 15] biggest 6 6 delight 14 [] 78s 0 stiff 17.5 false 89
+   434.1 (478, 26, 23, 156, 862, 9, 38) 170/49 sections [9, 9, 6, 14] biggest 6 6 delight 15 [] 78s 0 stiff 17.5 false 88
+  unbeaten
+   434.2 (478, 26, 23, 156, 862, 9, 39) 170/49 sections [9, 8, 7, 15] biggest 6 6 delight 15 [] 78s 0 stiff 17.5 false 87
+   434.2 (478, 26, 23, 156, 864, 9, 39) 170/49 sections [9, 9, 6, 15] biggest 6 6 delight 14 [] 78s 0 stiff 17.5 false 89
+   433.8 (477, 26, 23, 156, 860, 9, 38) 170/49 sections [9, 9, 6, 14] biggest 6 6 delight 16 [] 78s 0 stiff 17.5 false 85
+   430.4 (473, 27, 23, 155, 830, 10, 38) 167/50 sections [10, 9, 7, 12] biggest 6 7 delight 15 [] 78s 0 stiff 11.0 false 88
+   430.3 (473, 27, 23, 155, 832, 10, 38) 167/50 sections [10, 9, 7, 12] biggest 6 7 delight 15 [] 78s 0 stiff 12.0 false 88
+   430.2 (473, 27, 23, 155, 832, 10, 37) 168/50 sections [10, 8, 7, 12] biggest 5 7 delight 14 [] 78s 0 stiff 11.0 false 92
+   430.2 (473, 27, 23, 155, 834, 10, 38) 168/50 sections [10, 9, 7, 12] biggest 5 7 delight 14 [] 78s 0 stiff 12.0 false 91
+   430.0 (473, 27, 23, 154, 838, 10, 40) 166/50 sections [10, 8, 7, 15] biggest 6 7 delight 14 [] 78s 0 stiff 11.0 false 94
+   430.0 (473, 27, 23, 154, 836, 10, 37) 166/50 sections [10, 8, 7, 12] biggest 6 7 delight 15 [] 78s 0 stiff 11.0 false 92

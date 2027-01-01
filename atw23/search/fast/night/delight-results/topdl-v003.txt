@@ -1,0 +1,27 @@
+v23/v003.txt 120 sets, 120 allowed
+CompLib 5678 8765 runs4 method openings sections
+  no library methods
+   422.6 (464, 24, 19, 155, 851, 15, 40) 168/43 sections [15, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 97
+   422.6 (464, 24, 19, 155, 851, 14, 39) 168/43 sections [14, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 97
+   422.6 (466, 24, 19, 157, 838, 15, 41) 170/43 sections [15, 7, 7, 12] biggest 5 12 delight 23 [] 78s 0 stiff 13.0 false 103
+  unbeaten
+   422.6 (464, 24, 19, 155, 851, 15, 40) 168/43 sections [15, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 97
+   422.6 (466, 24, 19, 157, 838, 15, 41) 170/43 sections [15, 7, 7, 12] biggest 5 12 delight 23 [] 78s 0 stiff 13.0 false 103
+   422.4 (469, 24, 19, 155, 837, 14, 42) 168/43 sections [14, 7, 8, 13] biggest 5 12 delight 23 [] 78s 0 stiff 13.0 false 107
+   422.4 (464, 24, 19, 155, 847, 13, 38) 168/43 sections [13, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 95
+   422.4 (464, 24, 19, 155, 847, 13, 38) 168/43 sections [13, 6, 6, 13] biggest 5 12 delight 23 [] 78s 0 stiff 12.0 false 95
+   422.4 (467, 24, 19, 153, 850, 15, 40) 166/43 sections [15, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 101
+   422.4 (467, 24, 19, 153, 850, 15, 40) 166/43 sections [15, 6, 6, 13] biggest 5 11 delight 23 [] 78s 0 stiff 12.0 false 101
+   422.4 (466, 24, 19, 157, 834, 13, 39) 170/43 sections [13, 7, 7, 12] biggest 5 11 delight 23 [] 78s 0 stiff 13.0 false 101
+   422.4 (466, 24, 19, 157, 834, 13, 39) 170/43 sections [13, 7, 7, 12] biggest 5 12 delight 23 [] 78s 0 stiff 13.0 false 101
+  most varied within 8
+   421.5 (471, 24, 19, 153, 830, 15, 43) 166/43 sections [15, 6, 8, 14] biggest 5 12 delight 23 [] 78s 0 stiff 12.0 false 110
+120 sets; 5678 8765 runs est method median under22 openings sections peal stiff false library index
+24 19 155 464 851 33 4 15 40 168/43 12.0 97 [] 0
+24 19 157 466 838 33 4 15 41 170/43 13.0 103 [] 2
+24 19 155 464 847 33 4 13 38 168/43 12.0 95 [] 7
+24 19 157 466 834 33 4 13 39 170/43 13.0 101 [] 11
+24 19 156 464 847 33 4 15 41 169/43 13.0 103 [] 42
+24 19 156 464 843 33 4 13 40 169/43 13.0 101 [] 48
+24 19 156 465 830 33 4 13 40 169/43 15.0 99 [] 93
+22 22 157 462 871 37 4 14 43 169/44 29.5 102 [] 106

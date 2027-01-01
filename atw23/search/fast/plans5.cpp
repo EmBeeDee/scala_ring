@@ -1,0 +1,25 @@
+// plans5 LIMIT LINKS OUT ONESIGN: every way to put two or three blocks together which the given sets of calls can join
+#include <algorithm>
+#include <array>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace std; typedef unsigned long long U; struct Bl{U m;array<float,240> f;}; string C[120]; double Mf[120],Mb[120]; int rel[120][120],sw[60]; struct Lk{int l,n,ns;int c[8];U p,q;}; vector<Lk> LK; unsigned rs=1; unsigned rnd(){rs^=rs<<13;rs^=rs>>17;rs^=rs<<5;return rs;}
+int ix(const string&s){for(int i=0;i<120;i++)if(C[i]==s)return i;return -1;}
+bool linked(U P,U Q){ static vector<const Lk*> v; v.clear(); for(auto&k:LK)if((k.p&P)==k.p&&(k.q&Q)==k.q)v.push_back(&k); U a=P?P&-P:0,b=P?0:Q&-Q; for(bool g=true;g;){g=false;for(auto*k:v)if(((k->p&a)||(k->q&b))&&((k->p&~a)||(k->q&~b))){a|=k->p;b|=k->q;g=true;}} return a==P&&b==Q; }
+// fewest singles over some random attempts at joining every course, each set of calls joining parts still separate; -1 if none worked
+int joinS(U P,U Q,int tries){ static vector<const Lk*> v; v.clear(); for(auto&k:LK)if((k.p&P)==k.p&&(k.q&Q)==k.q)v.push_back(&k); int cnt=__builtin_popcountll(P)+__builtin_popcountll(Q),best=-1; vector<pair<float,int>> o(v.size()); for(int t=0;t<tries;t++){ int p[120];for(int i=0;i<120;i++)p[i]=i;auto f=[&](int x){while(p[x]!=x)x=p[x];return x;}; bool use[120][7]={{0}}; int n=cnt,ns=0; for(size_t i=0;i<v.size();i++)o[i]={v[i]->ns/(float)(v[i]->n-1)+(rnd()%1000)/(t%3==0?4000.f:t%3==1?1500.f:700.f),(int)i}; sort(o.begin(),o.end());
+  for(auto&e:o){auto*k=v[e.second];int r[8];bool ok=true;for(int j=0;j<k->n&&ok;j++){if(use[k->c[j]][k->l])ok=false;r[j]=f(k->c[j]);for(int h=0;h<j;h++)if(r[h]==r[j])ok=false;}if(!ok)continue;for(int j=0;j<k->n;j++){use[k->c[j]][k->l]=true;if(j)p[r[j]]=r[0];}n-=k->n-1;ns+=k->ns;if(n==1)break;} if(n==1&&(best<0||ns<best))best=ns;} return best; }
+int main(int argc,char**argv){ double lim=atof(argv[1]); bool one=argc>4; {ifstream f("cmusic.txt");string s;double a,b;int i=0;while(f>>s>>a>>b){C[i]=s;Mf[i]=a;Mb[i++]=b;}} for(int x=0;x<120;x++)for(int c=0;c<120;c++){char m[128];for(int k=0;k<5;k++)m[(int)C[x][k]]="53246"[k];string t=C[c];for(char&q:t)q=m[(int)q];rel[c][x]=ix(t);} for(int i=0;i<60;i++){string t=C[i];for(char&q:t)q=q=='5'?'6':q=='6'?'5':q;sw[i]=ix(t)-60;}
+ {ifstream f(argv[2]);string line;while(getline(f,line)){stringstream s(line);Lk k;string w;s>>k.l>>k.n;k.p=k.q=0;for(int j=0;j<k.n;j++){s>>k.c[j];if(k.c[j]<60)k.p|=1ULL<<k.c[j];else k.q|=1ULL<<(k.c[j]-60);}s>>w;k.ns=0;for(char ch:w)k.ns+=ch=='s'||ch=='y';LK.push_back(k);}}
+ map<int,vector<Bl>> S[2]; for(int sg=0;sg<2;sg++){Bl z;z.m=0;z.f.fill(0);S[sg][0].push_back(z);for(int n=6;n<13;n++){ifstream g("../chk/all"+to_string(n)+".txt");U x;while(g>>x){Bl b;b.m=x;if(sg){U r=0,s=x;while(s){r|=1ULL<<sw[__builtin_ctzll(s)];s&=s-1;}b.m=r;}for(int st=0;st<120;st++){double a=0,c=0;U t=b.m;while(t){int q=__builtin_ctzll(t)+60*sg;t&=t-1;a+=Mf[rel[q][st]];c+=Mb[rel[q][st]];}b.f[st]=a;b.f[120+st]=c;}S[sg][n].push_back(b);}}}
+ struct R{float v;int st,ns;U m[3];}; int T[7][3]={{9,7,7},{10,7,6},{11,6,6},{9,8,6},{8,8,7},{12,11,0},{11,12,0}}; FILE*out=fopen(argv[3],"w");
+ for(auto&t:T)for(int o=0;o<(one?1:3);o++){ if(o&&t[o]==t[o-1])continue; int c=one?t[2]:t[o],a=one?t[0]:t[(o+1)%3],b=one?t[1]:t[(o+2)%3]; if(a<b)swap(a,b); if(!one&&(c==0||(t[2]==0&&b!=0)))continue; if(one&&t[0]<t[1])continue; auto&A=S[0][a];auto&B=S[0][b];auto&N=S[one?0:1][c]; vector<int> reps;{map<U,int> at;vector<bool> seen(A.size());for(int i=0;i<(int)A.size();i++)at[A[i].m]=i;for(int i=0;i<(int)A.size();i++)if(!seen[i]){reps.push_back(i);for(int by=0;by<60;by++){U r=0,s=A[i].m;while(s){int q=__builtin_ctzll(s);s&=s-1;r|=1ULL<<rel[q][by];}auto it=at.find(r);if(it!=at.end())seen[it->second]=true;}}}
+  long tot=0,lk=0; vector<R> top; map<int,pair<float,long>> by; for(int i:reps)for(auto&y:B){if(A[i].m&y.m)continue;for(auto&z:N){if(one&&((A[i].m|y.m)&z.m))continue;tot++;U P=A[i].m|y.m|(one?z.m:0),Q=one?0:z.m; float v=0;int bs=0;for(int d=0;d<240;d++){int q=d%120;if(!((q<60?P>>q:Q>>(q-60))&1))continue;float w=A[i].f[d]+y.f[d]+z.f[d];if(w>v){v=w;bs=d;}} if(v<lim||!linked(P,Q))continue;lk++;int js=joinS(P,Q,30);if(js<0)continue;auto&e=by[js];e.second++;e.first=max(e.first,v);top.push_back({v,bs,js,{A[i].m,y.m,z.m}});}}
+  sort(top.begin(),top.end(),[](const R&x,const R&y){return x.v>y.v;}); printf("%d+%d%s%d: %ld combinations, %ld linked, joined by singles:",a,b,one?"+":" with other sign ",c,tot,lk); for(auto&e:by)printf(" %d:%.1f(x%ld)",e.first,e.second.first,e.second.second); puts(""); fflush(stdout);
+  map<int,int> kept; for(auto&r:top){if(kept[r.ns]++>=400)continue;fprintf(out,"%.2f %d %d%s %d+%d%s%d",r.v,r.ns,r.st%120,r.st>=120?"b":"f",a,b,one?"+":"-",c);for(int k=0;k<3;k++){U m=r.m[k];int f=1;while(m){int x=__builtin_ctzll(m)+(k==2&&!one?60:0);m&=m-1;fprintf(out,"%s%s",f?" ":",",C[x].c_str());f=0;}}fprintf(out,"\n");}} }

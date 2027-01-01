@@ -1,0 +1,40 @@
+// big3 SECONDS THREADS SEED COURSES MUSICWEIGHT STEPS NODES OUT: plans of one group of whole courses of one sign, joined by bobs. Sets of courses which are the same but for the names of the bells count once.
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <random>
+#include <set>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <vector>
+using namespace std; typedef unsigned long long U; typedef array<int,7> W; struct B{int l;U m;}; typedef array<U,3> L3; typedef array<U,32> V32;
+static vector<W> base; static vector<U> bm; static vector<array<signed char,14>> bc; static vector<B> bobs; static int rel[120][120]; static float Mf[120],Mb[120]; static string CO[120];
+static int SAME=getenv("SAME")?atoi(getenv("SAME")):3; static int cnt(U m){return __builtin_popcountll(m);}
+static bool joined(U s){ U r=s&-s; for(bool g=true;g;){ g=false; for(auto&b:bobs) if((b.m&s)==b.m&&(b.m&r)&&(b.m&~r)){ r|=b.m; g=true; } } return r==s; }
+static double cover(U s,int*ways=nullptr){ int n[60]={0},w=0; const U o=~s; for(size_t i=0;i<bm.size();i++) if(!(bm[i]&o)){ w+=7; for(int k=0;k<14&&bc[i][k]>=0;k+=2) n[(int)bc[i][k]]+=bc[i][k+1]; } double e=0; for(U m=s;m;m&=m-1){ int k=n[__builtin_ctzll(m)]; e+=k?7.0/k:21; } if(ways) *ways=w; return e; }
+static float music(U s,int*st=nullptr){ float best=0; int cs[60],n=0; for(U m=s;m;m&=m-1) cs[n++]=__builtin_ctzll(m); for(int a=0;a<n;a++){ float f=0,b=0; for(int i=0;i<n;i++){ int c=rel[cs[i]][cs[a]]; f+=Mf[c]; b+=Mb[c]; } if(f>best){ best=f; if(st)*st=cs[a]; } if(b>best){ best=b; if(st)*st=cs[a]+120; } } return best; }
+static U canon(U s){ U best=~0ULL; for(U a=s;a;a&=a-1){ int x=__builtin_ctzll(a); U t=0; for(U m=s;m;m&=m-1) t|=1ULL<<rel[__builtin_ctzll(m)][x]; best=min(best,t); } return best; }
+struct Cover{ int K; vector<W> w; vector<V32> by,clash; int N; long nodes,limit; int best; vector<int> ch,ans; mt19937_64*r;
+  bool set(U s,mt19937_64&rr){ r=&rr; K=cnt(s); w.clear(); for(size_t i=0;i<bm.size();i++) if(!(bm[i]&~s)) for(int q=0;q<7;q++){ W z; for(int l=0;l<7;l++) z[l]=base[i][(l+q)%7]; w.push_back(z); } if(w.size()>2048) w.resize(2048); N=(w.size()+63)/64; int id[60],k=0; for(U m=s;m;m&=m-1) id[__builtin_ctzll(m)]=k++; by.assign(K*7,V32{}); for(size_t i=0;i<w.size();i++) for(int l=0;l<7;l++) by[id[w[i][l]]*7+l][i>>6]|=1ULL<<(i&63); clash.assign(w.size(),V32{}); for(size_t i=0;i<w.size();i++) for(int l=0;l<7;l++){ auto&b=by[id[w[i][l]]*7+l]; for(int z=0;z<N;z++) clash[i][z]|=b[z]; } return true; }
+  bool go(const V32&av,const vector<char>&done){ if(++nodes>limit) return false; best=max(best,(int)ch.size()); if((int)ch.size()==K){ ans=ch; return true; } int bn=1e9,bl=-1; for(int q=0;q<K*7;q++) if(!done[q]){ int n=0; for(int z=0;z<N;z++) n+=cnt(av[z]&by[q][z]); if(n<bn){ bn=n; bl=q; if(!n) return false; } } vector<int> o; for(int z=0;z<N;z++) for(U m=av[z]&by[bl][z];m;m&=m-1) o.push_back(z*64+__builtin_ctzll(m)); shuffle(o.begin(),o.end(),*r); V32 a=av; for(int i:o){ V32 b=a; for(int z=0;z<N;z++) b[z]&=~clash[i][z]; vector<char> d=done; for(int q=0;q<K*7;q++) if(by[q][i>>6]>>(i&63)&1) d[q]=1; ch.push_back(i); if(go(b,d)) return true; ch.pop_back(); a[i>>6]&=~(1ULL<<(i&63)); if(nodes>limit) return false; } return false; }
+  bool solve(long lim,int tries){ best=0; for(int t=0;t<tries;t++){ ch.clear(); nodes=0; limit=lim; V32 a{}; for(size_t i=0;i<w.size();i++) a[i>>6]|=1ULL<<(i&63); if(go(a,vector<char>(K*7,0))) return true; if(nodes<=lim) return false; } return false; } };
+int main(int argc,char**argv){ double secs=atof(argv[1]); int T=atoi(argv[2]),seed=atoi(argv[3]),K=atoi(argv[4]); double wm=atof(argv[5]); int N=atoi(argv[6]); long lim=atol(argv[7]);
+ { ifstream f("cmusic.txt"); for(int i=0;i<120;i++) f>>CO[i]>>Mf[i]>>Mb[i]; map<string,int> ix; for(int i=0;i<120;i++) ix[CO[i]]=i; for(int x=0;x<120;x++) for(int c=0;c<120;c++){ char q[128]; for(int k=0;k<5;k++) q[(int)CO[x][k]]="53246"[k]; string t=CO[c]; for(char&z:t) z=q[(int)z]; rel[c][x]=ix[t]; } }
+ { ifstream f("../chk/placements.txt"); W p; set<W> all; while(f>>p[0]>>p[1]>>p[2]>>p[3]>>p[4]>>p[5]>>p[6]) all.insert(p); set<W> seen; long bad=0; for(auto&q:all){ map<int,int> n; int mx=0; for(int c:q) mx=max(mx,++n[c]); if(mx>SAME||seen.count(q)) continue; W z=q; for(int i=0;i<7;i++){ bad+=!all.count(z); seen.insert(z); rotate(z.begin(),z.begin()+1,z.end()); } base.push_back(q); U m=0; array<signed char,14> c; c.fill(-1); int k=0; for(auto&x:n){ m|=1ULL<<x.first; c[k++]=x.first; c[k++]=x.second; } bm.push_back(m); bc.push_back(c); } printf("%zu ways up to rotation, %ld rotations missing\n",base.size(),bad); }
+ { ifstream f("links-bs.txt"); string line; set<pair<int,U>> seen; while(getline(f,line)){ stringstream s(line); int l,n,c; s>>l>>n; if(n!=3) continue; U m=0; bool ok=true; for(int i=0;i<3;i++){ s>>c; if(c>59) ok=false; else m|=1ULL<<c; } if(ok&&seen.insert({l,m}).second) bobs.push_back({l,m}); } } fflush(stdout);
+ auto t0=chrono::steady_clock::now(); auto now=[&]{ return chrono::duration<double>(chrono::steady_clock::now()-t0).count(); }; mutex mu; map<U,int> had; set<U> good; { ifstream f(argv[8]); string a; U s; string line; while(getline(f,line)){ stringstream g(line); g>>a>>s; good.insert(canon(s)); } } size_t old=good.size(); FILE*out=fopen(argv[8],"a"); long steps=0,runs=0,tried=0,gaveup=0; map<int,array<long,2>> byE;
+ vector<thread> th; for(int t=0;t<T;t++) th.emplace_back([&,t]{ mt19937_64 r(seed*7919+t); auto grow=[&](U&q){ int g=0; while(cnt(q)<K&&g++<300){ auto&b=bobs[r()%bobs.size()]; if((b.m&q)&&cnt(b.m|q)<=K) q|=b.m; } return cnt(q)==K; }; while(now()<secs){ U s=bobs[r()%bobs.size()].m; if(!grow(s)) continue; auto cost=[&](U q){ return cover(q)-(wm>0?wm*(music(q)-136):0); }; double e=cost(s); long st=0; set<U> near;
+   for(int step=0;step<N&&now()<secs;step++){ double te=2.0*pow(0.02,step/(double)N); U q=s; int drop=1+r()%2; for(int i=0;i<drop;i++){ int k=r()%cnt(q); U m=q; while(k--) m&=m-1; q&=~(m&-m); } if(!grow(q)||q==s||!joined(q)) continue; st++; double f=cost(q); if(f<=e||exp((e-f)/te)>(r()%1000000)/1e6){ s=q; e=f; if(step>N*3/10) near.insert(s); } }
+   { lock_guard<mutex> g(mu); steps+=st; runs++; } vector<pair<double,U>> v; for(U q:near) v.push_back({cost(q),q}); sort(v.begin(),v.end()); if(v.size()>500) v.resize(500); while(!v.empty()&&cover(v.back().second)>9.5) v.pop_back();
+   for(auto&x:v){ U c=canon(x.second); { lock_guard<mutex> g(mu); if(had[c]++) continue; tried++; } if(now()>secs) break; int ways; double cv=cover(x.second,&ways); Cover z; z.set(x.second,r); bool ok=z.solve(lim,1); lock_guard<mutex> g(mu); byE[(int)(cv*2)][ok]++; gaveup+=!ok&&z.nodes>lim; if(!ok||good.count(c)) continue;
+     vector<B> use; bool j=false; vector<B> w; for(auto&b:bobs) if((b.m&x.second)==b.m) w.push_back(b); for(int q=0;q<5000&&!j;q++){ shuffle(w.begin(),w.end(),r); int p[60]; for(int i=0;i<60;i++) p[i]=i; auto f=[&](int y){ while(p[y]!=y) y=p[y]; return y; }; int n=K; use.clear(); for(auto&b:w){ int a[3],k=0; for(U m=b.m;m;m&=m-1) a[k++]=f(__builtin_ctzll(m)); if(a[0]==a[1]||a[1]==a[2]||a[0]==a[2]) continue; p[a[1]]=a[0]; p[a[2]]=a[0]; use.push_back(b); n-=2; } j=n==1; }
+     int sx=0; float mz=music(x.second,&sx); if(!j) continue; good.insert(c); printf("%.0fs plan %zu: cover %.2f, %d ways, rough music %.1f\n",now(),good.size(),cv,ways,mz); fflush(stdout); fprintf(out,"%dg %llu |",K,x.second); for(int i:z.ans){ fprintf(out," "); for(int l=0;l<7;l++) fprintf(out,"%s%d",l?",":"",z.w[i][l]); } fprintf(out," # "); for(auto&b:use){ fprintf(out," %d:",b.l); int k=0; for(U m=b.m;m;m&=m-1) fprintf(out,"%s%d",k++?",":"",__builtin_ctzll(m)); } fprintf(out,"\n"); fflush(out); } } }); for(auto&x:th) x.join();
+ printf("gave up on %ld; ",gaveup); printf("%ld anneals, %ld steps, %ld different sets tried, new plans %zu; cover: not shared out / shared out:",runs,steps,tried,good.size()-old); for(auto&x:byE) printf(" %.1f: %ld/%ld",x.first/2.0,x.second[0],x.second[1]); printf("\n"); }

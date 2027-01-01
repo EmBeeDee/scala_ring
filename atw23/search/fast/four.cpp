@@ -1,0 +1,33 @@
+#include <chrono>
+#include <random>
+// Bobs-only plans of one sign made of whole-course blocks and part-course groups: N methods of a seven-block, ringing N leads in each of 7 courses.
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cstdio>
+#include <fstream>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <set>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+using namespace std; typedef unsigned long long U; int perm[60][60]; struct Bob{int l;U m;int c[3];}; vector<Bob> B; typedef array<int,7> Pl;
+struct Part{ U all; U at[7]; vector<Pl> p; }; map<int,vector<U>> W; map<int,vector<Part>> G; static U mv(U s,int*p){U r=0;while(s){r|=1ULL<<p[__builtin_ctzll(s)];s&=s-1;}return r;}
+static bool closes(const vector<Pl>&p){ // can lead head groups be given so that every course returns to a lead which is rung?
+ int n=p.size(); map<int,int> cell; for(auto&x:p)for(int l=0;l<7;l++)cell[x[l]*7+l]=1; set<int> to; function<bool(int)> go=[&](int i){ if(i==n)return true; for(int g=1;g<7;g++){vector<int> a;bool ok=true;for(int l=0;l<7&&ok;l++){int k=p[i][l]*7+(l+g)%7;ok=cell.count(k)&&!to.count(k);if(ok)a.push_back(k);}if(!ok)continue;for(int k:a)to.insert(k);if(go(i+1))return true;for(int k:a)to.erase(k);}return false;}; return go(0); }
+static int parts(U all,const U at[7]){ U in[60];int n=0;for(auto&b:B)if((b.m&at[b.l])==b.m)in[n++]=b.m;int k=0;U s=all;while(s){U r=s&-s;for(bool g=true;g;){g=false;for(int i=0;i<n;i++)if((in[i]&r)&&(in[i]&~r)){r|=in[i];g=true;}}s&=~r;k++;}return k;}
+static bool join(U all,const U at[7],vector<Bob>&out){ vector<Bob> v;for(auto&b:B)if((b.m&at[b.l])==b.m)v.push_back(b); long nodes=0; function<bool(size_t,array<char,60>,array<U,7>,int)> go=[&](size_t i,array<char,60> par,array<U,7> used,int left)->bool{ if(left==1)return true; if(++nodes>3000000||i==v.size()||(left-1)>2*(int)(v.size()-i))return false; auto&b=v[i]; int x=par[b.c[0]],y=par[b.c[1]],z=par[b.c[2]]; if(x!=y&&y!=z&&x!=z&&!(used[b.l]&b.m)){auto p=par;for(auto&q:p)if(q==y||q==z)q=x;auto u=used;u[b.l]|=b.m;out.push_back(b);if(go(i+1,p,u,left-2))return true;out.pop_back();}return go(i+1,par,used,left);}; array<char,60> p;for(int i=0;i<60;i++)p[i]=i;array<U,7> u{};return go(0,p,u,__builtin_popcountll(all)); }
+int main(){ {ifstream f("perms.txt");for(auto&p:perm)for(int&x:p)f>>x;} {ifstream f("links-bs.txt");string line;while(getline(f,line)){stringstream s(line);Bob b;int n;string w;s>>b.l>>n;if(n!=3)continue;b.m=0;bool pos=true;for(int&c:b.c){s>>c;if(c>59)pos=false;else b.m|=1ULL<<c;}if(pos){bool dup=false;for(auto&o:B)dup|=o.l==b.l&&o.m==b.m;if(!dup)B.push_back(b);}}}
+ vector<Pl> P;{ifstream f("../chk/placements.txt");Pl p;while(f>>p[0]>>p[1]>>p[2]>>p[3]>>p[4]>>p[5]>>p[6])P.push_back(p);} for(int n=6;n<=12;n++){ifstream f("../chk/all"+to_string(n)+".txt");U x;while(f>>x)W[n].push_back(x);}
+ auto reps=[&](const vector<U>&A){vector<U> r;unordered_set<U> seen;for(U a:A)if(!seen.count(a)){r.push_back(a);for(auto&p:perm)seen.insert(mv(a,p));}return r;};
+ // part-course groups from every sharing-out of every seven-block
+ long tl=0; set<vector<U>> have; for(U s:reps(W[7])){ vector<Pl> in; for(auto&p:P){bool ok=true;for(int c:p)ok&=s>>c&1;if(ok)in.push_back(p);} vector<int> cs;for(int i=0;i<60;i++)if(s>>i&1)cs.push_back(i); set<int> used;vector<Pl> ch; function<void()> til=[&]{ if(ch.size()==7){ tl++; for(int m=1;m<127;m++){int n=__builtin_popcount(m);if(n<2)continue;vector<Pl> q;for(int i=0;i<7;i++)if(m>>i&1)q.push_back(ch[i]);if(!closes(q))continue; for(auto&pm:perm){Part g;g.all=0;for(U&x:g.at)x=0;for(auto y:q){for(int l=0;l<7;l++){y[l]=pm[y[l]];g.at[l]|=1ULL<<y[l];g.all|=1ULL<<y[l];}g.p.push_back(y);} vector<U> key{(U)n,g.all,g.at[0],g.at[1],g.at[6]};if(have.insert(key).second)G[n].push_back(g);}}return;} int bc=-1,bl=0;for(int c:cs){for(int l=0;l<7;l++)if(!used.count(c*7+l)){bc=c;bl=l;break;}if(bc>=0)break;} for(auto&p:in)if(p[bl]==bc){bool ok=true;for(int l=0;l<7;l++)ok&=!used.count(p[l]*7+l);if(!ok)continue;for(int l=0;l<7;l++)used.insert(p[l]*7+l);ch.push_back(p);til();ch.pop_back();for(int l=0;l<7;l++)used.erase(p[l]*7+l);}}; til(); }
+ printf("bobs %zu, sharings-out of the seven-blocks %ld; part-course groups by size:",B.size(),tl); for(auto&g:G)printf(" %d:%zu (over %d courses)",g.first,g.second.size(),__builtin_popcountll(g.second[0].all)); puts(""); fflush(stdout);
+ for(int n=6;n<=12;n++) for(U a:W[n]){Part g;g.all=a;for(U&x:g.at)x=a;G[100+n].push_back(g);} FILE*out=fopen("four-plans.txt","w"); mutex mu; double end=60; auto t0=chrono::steady_clock::now(); auto now=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+ vector<vector<int>> T={{106,6,6,5},{106,107,5,5},{106,107,6,4},{106,107,107,3},{108,5,5,5},{108,6,5,4},{108,6,6,3},{108,107,5,3},{110,5,5,3},{110,6,4,3},{106,109,5,3},{106,109,4,4},{109,108,3,3},{111,6,6},{110,107,6,0},{111,107,5}};
+ map<string,map<int,long>> H; map<string,int> J; atomic<long> it{0}; vector<thread> th; for(int q=0;q<3;q++)th.emplace_back([&,q]{ mt19937 r(q*77+5); while(now()<end){ auto&t=T[it++%T.size()]; if(t.back()==0)continue; string nm; for(int x:t)nm+=(nm.empty()?"":"+")+(x>100?to_string(x-100)+"w":to_string(x)); int n=t.size(); vector<const Part*> c(n,nullptr); int best=99; vector<int> o(n); for(int i=0;i<n;i++)o[i]=i; shuffle(o.begin(),o.end(),r); bool fail=false; int stale=0,pos=0; while(stale<n&&now()<end){ int i=o[pos++%n]; U all=0,at[7]={0}; for(int k=0;k<n;k++)if(k!=i&&c[k]){all|=c[k]->all;for(int l=0;l<7;l++)at[l]|=c[k]->at[l];} auto&V=G[t[i]]; int b=99,cnt=0; const Part*w=nullptr; for(auto&g:V){ if(g.all&all)continue; U a2[7]; a2[0]=at[0]|g.at[0];a2[1]=at[1]|g.at[1];a2[6]=at[6]|g.at[6];a2[2]=a2[3]=a2[4]=a2[5]=0; int k=parts(all|g.all,a2); if(k<b){b=k;cnt=1;w=&g;}else if(k==b&&r()%++cnt==0)w=&g; } if(!w){fail=true;break;} bool full=true;c[i]=w;for(auto*x:c)full&=x!=nullptr; if(full){ if(b<best){best=b;stale=0;}else stale++; if(b==1)break; } } if(fail||best==99)continue; lock_guard<mutex> g(mu); H[nm][best]++; if(best==1){ U all=0,at[7]={0};for(auto*x:c){all|=x->all;for(int l=0;l<7;l++)at[l]|=x->at[l];} vector<Bob> j; if(join(all,at,j)){J[nm]++; fprintf(out,"%s %d courses",nm.c_str(),__builtin_popcountll(all)); for(auto*x:c){fprintf(out," | %llu",x->all);for(auto&p:x->p){fprintf(out," ");for(int l=0;l<7;l++)fprintf(out,"%s%d",l?",":"",p[l]);}}fprintf(out," # ");for(auto&x:j)fprintf(out," %d:%d,%d,%d",x.l,x.c[0],x.c[1],x.c[2]);fprintf(out,"\n");fflush(out);} } } }); for(auto&t:th)t.join(); for(auto&h:H){printf("%s:",h.first.c_str());for(auto&e:h.second)printf(" %d(x%ld)",e.first,e.second);if(J[h.first])printf("  JOINED BY BOBS ALONE x%d",J[h.first]);puts("");} fclose(out); }
