@@ -69,10 +69,10 @@ A whole course of one method rings all of that method's work, so a block built f
 | Design | Most changes | Result |
 |---|---|---|
 | Exact, whole courses of all seven methods | any | None: no seven such courses are true together |
-| Exact, five or six whole courses | 5184 | None |
+| Exact, four or more whole courses | 5184 | None |
 | One substitution, a whole course of one method put in in one part; four or more whole courses in the block | 5120 | None |
 
-Still open: exact peals with fewer than five whole courses, one substitution with fewer than four whole courses in the block, and one substitution where the course put in has more than one method.
+Still open: exact peals with fewer than four whole courses, one substitution with fewer than four whole courses in the block, and one substitution where the course put in has more than one method.
 
 `check-search.py` tests that the search leaves nothing out.
 
