@@ -54,7 +54,7 @@ object MethodLeads
 {
 	val nbells = 8
 	val rounds = Row(8)
-	val plainCourseLeads = new Stage(nbells).StageLeadheads.map{_.toPerm}.toArray
+	val plainCourseLeads = new Stage(nbells).LeadheadsByNumber.map{_.toPerm}.toArray
 	val pn12 = PN("12")
 	val pn18 = PN("18")
 	val allLHGroups = List("a","b","c","d","e","f", "g","h","j","k","l","m")

@@ -38,7 +38,7 @@ object ProtoMethod
 {
 	def apply(abbrev: Char, nbells: Int) =
 	{
-		val plainCourseLeads = new Stage(nbells).StageLeadheads.map{_.toPerm}.toArray
+		val plainCourseLeads = new Stage(nbells).LeadheadsByNumber.map{_.toPerm}.toArray
 		new ProtoMethod(abbrev, plainCourseLeads(lhOrder(abbrev)))
 	}
 

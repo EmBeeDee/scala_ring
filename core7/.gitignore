@@ -1,0 +1,5 @@
+__pycache__/
+search/linked-blocks/*
+!search/linked-blocks/*.*
+search/whole-courses/*
+!search/whole-courses/*.*
