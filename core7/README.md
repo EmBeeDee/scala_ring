@@ -92,7 +92,7 @@ Still open: exact peals with fewer than four whole courses, one substitution wit
 
 ## Annealing for simpler peals
 
-On 1 January 2027, versions of `MusicSearch.java` which are not kept here looked for peals with fewer substitutions than AB, or as few but no more than four leads of a method together. Each plan had between five minutes and half an hour, on one to four threads, mostly from 5024 to 5184 changes. None gave a new peal. They anneal, so none of this rules anything out: in about a minute the same program got no nearer than 4 to an exact peal without London, and there is one.
+On 1 January 2027, `MusicSearch.java` was given more plans, and looked for peals with fewer substitutions than AB, or as few but no more than four leads of a method together. Each plan had between five minutes and half an hour, on one to four threads, mostly from 5024 to 5184 changes. None gave a new peal. They anneal, so none of this rules anything out: in about a minute the same program got no nearer than 4 to an exact peal without London, and there is one.
 
 "Short" is false pairs of leads and missing pieces of work, added together.
 
@@ -118,7 +118,7 @@ EE-SSC'[LLLELLE]'SC-YO-OO-B-O'LYYO-L'E-EES-BBOBB-B-E-EOB-BO'[YCSYYCY]'O'B'O-OC-E
 EE-SSC'[ECL]'SC-YO-OO-B-O'LYYO-L'E-EES-BBOBB-B-E-EOB-BO'[CSYSSYC]'O'B'O-OC-EO |
 ```
 
-An exact finishing step tried every way to ring the two courses, in all the parts at once, for about 1.2 million blocks close to a peal. None could be finished, but it gave up on about 10,000 which had too many ways to try.
+An exact finishing step tried every way to ring the two courses, in all the parts at once, for about 1.2 million blocks close to a peal. None could be finished. Nearly all were ruled out quickly, but about 10,000 had too many ways to try and it gave up on them. They were almost all of those which needed the full search, so a peal on this plan could easily have been missed.
 
 ## The results
 
@@ -134,6 +134,7 @@ An exact finishing step tried every way to ring the two courses, in all the part
 | `found-musical-run.txt`, `found-overnight.txt` | The best on each calling from the later runs, among them Z, AA and AB |
 | `near-two-substitutions.txt`, `near-inserted-courses.txt` | True and round, but a few pieces of work short |
 | `seven-course-blocks.txt`, `balanced-three-notes-blocks.txt`, `musical-blocks-with-lessness-lead.txt`, `one-piece-short-four-notes.txt`, `one-short-three-notes-musical.txt`, `one-or-two-short-three-notes.txt` | Blocks only, one part each, some used as starting points |
+| `near-simpler-peals.txt` | The near misses from annealing for simpler peals, for `MusicSearch.java` to start from. Lines 1 to 34 have one course which differs by part, and lines 35 to 45 have two and are 1 short |
 
 ## Building and running
 
@@ -151,11 +152,12 @@ java search/whole-courses/VariedCourse.java CY BESO L 280 8
 java search/whole-courses/VariedCourse.java check 1 8
 java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java AB 4 600 music=.008
 java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java check
+java -Dkind=pair -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java results/near-simpler-peals.txt#39+40+41 4 600 work=.8 run=.6 music=.001 least=7 most=162
 ```
 
 - `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
 - `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 4 and the number of threads. It needs Java 16 or later.
-- `MusicSearch.java` takes the peal to start from, the number of threads, how many seconds to run, and any settings to change (they are listed at the top of the file); or `check`, its test. It needs this project compiled and the Scala library on the class path, and Java 21.
+- `MusicSearch.java` takes the peal to start from, or a file of near misses and the lines to use, the number of threads, how many seconds to run, and any settings to change (they are listed at the top of the file); or `check`, its test. `-Dkind=` chooses the plan: `both` (AB's, used if none is given), `exact`, `putin`, `differs` or `pair`. It needs this project compiled and the Scala library on the class path, and Java 21.
 - `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
 - `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
 
