@@ -1,0 +1,14 @@
+# Programs, unpacked data and results sit beside the source they belong to
+*
+!*/
+!.gitignore
+!*.md
+!*.py
+!*.sh
+!*.cpp
+!*.scala
+!/early/*.txt
+!/search/data.tar.gz
+!/search/fast/night/five-results/*
+!/search/fast/night/delight-results/*
+/search/fast/prove/

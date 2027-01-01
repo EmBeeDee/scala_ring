@@ -181,7 +181,7 @@ object ScoreFactory
 	}
 
 	/**
-	 * Equals 800 when the composition is ATW, 727 if 1 away, 400 if 10 away, etc. The last few items are worth much less than
+	 * Equals 300 when the composition is ATW, 272 if 1 away, 150 if 10 away, etc. The last few items are worth much less than
 	 * in atwMagnetScore, so once a search has reached ATW it can still give up an item to improve something else.
 	 */
 	def softAtwMagnetScore(comp: Composition): Int = softAtwMagnetScore(missingAtw(comp))

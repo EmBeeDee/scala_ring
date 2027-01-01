@@ -1,0 +1,8 @@
+// cov3 NODES TRIES SECONDS FILE: how often, and after how many steps, the leads of the known plans can be shared out
+#define main other
+#include "big3.cpp"
+#undef main
+int main(int argc,char**argv){ long lim=atol(argv[1]); int tries=atoi(argv[2]); double secs=atof(argv[3]);
+ { ifstream f("cmusic.txt"); for(int i=0;i<120;i++) f>>CO[i]>>Mf[i]>>Mb[i]; map<string,int> ix; for(int i=0;i<120;i++) ix[CO[i]]=i; for(int x=0;x<120;x++) for(int c=0;c<120;c++){ char q[128]; for(int k=0;k<5;k++) q[(int)CO[x][k]]="53246"[k]; string t=CO[c]; for(char&z:t) z=q[(int)z]; rel[c][x]=ix[t]; } }
+ { ifstream f("../chk/placements.txt"); W p; set<W> seen; while(f>>p[0]>>p[1]>>p[2]>>p[3]>>p[4]>>p[5]>>p[6]){ map<int,int> n; int mx=0; for(int c:p) mx=max(mx,++n[c]); if(mx>SAME||seen.count(p)) continue; W z=p; for(int i=0;i<7;i++){ seen.insert(z); rotate(z.begin(),z.begin()+1,z.end()); } base.push_back(p); U m=0; array<signed char,14> c; c.fill(-1); int k=0; for(auto&x:n){ m|=1ULL<<x.first; c[k++]=x.first; c[k++]=x.second; } bm.push_back(m); bc.push_back(c); } }
+ ifstream f(argv[4]); string line,a; U s; mt19937_64 r(3); while(getline(f,line)){ stringstream g(line); g>>a>>s; int w; double e=cover(s,&w); Cover z; z.set(s,r); auto t0=chrono::steady_clock::now(); auto el=[&]{ return chrono::duration<double>(chrono::steady_clock::now()-t0).count(); }; int ok=0,n=0; long nd=0; int b=0; for(;n<tries&&el()<secs;n++){ bool y=z.solve(lim,1); ok+=y; nd+=z.nodes; b=max(b,z.best); if(!y&&z.nodes<=lim){ printf("searched right through: impossible\n"); n++; break; } } printf("same as %llu: cover %.2f, %d ways; shared out %d of %d tries, %ld steps, deepest %d, %.1fs\n",canon(s),e,w,ok,n,nd,b,el()); fflush(stdout); } }

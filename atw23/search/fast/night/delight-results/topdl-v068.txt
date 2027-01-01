@@ -1,0 +1,21 @@
+v23/v068.txt 120 sets, 120 allowed
+CompLib 5678 8765 runs4 method openings sections
+  no library methods
+   425.2 (481, 28, 17, 152, 777, 11, 39) 161/45 sections [11, 7, 7, 14] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 100
+   425.2 (481, 28, 17, 152, 777, 11, 39) 161/45 sections [11, 7, 7, 14] biggest 5 8 delight 23 [] 78s 0 stiff 4.0 false 100
+   425.2 (481, 28, 17, 152, 777, 11, 39) 161/45 sections [11, 7, 7, 14] biggest 5 8 delight 23 [] 78s 0 stiff 4.0 false 100
+  unbeaten
+   425.2 (481, 28, 17, 152, 777, 11, 41) 161/45 sections [11, 7, 8, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 100
+   425.1 (480, 28, 17, 152, 779, 11, 39) 161/45 sections [11, 6, 8, 14] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   425.1 (480, 28, 17, 152, 779, 11, 39) 161/45 sections [11, 6, 7, 15] biggest 6 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   425.1 (480, 28, 17, 152, 779, 11, 39) 161/45 sections [11, 6, 7, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   425.1 (480, 28, 17, 152, 779, 11, 39) 161/45 sections [11, 6, 7, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   425.1 (480, 28, 17, 152, 779, 11, 39) 161/45 sections [11, 6, 8, 14] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   424.9 (480, 28, 17, 152, 777, 11, 40) 161/45 sections [11, 6, 8, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 98
+   423.3 (476, 28, 17, 148, 805, 11, 41) 157/45 sections [11, 7, 8, 15] biggest 5 9 delight 23 [] 78s 0 stiff 4.0 false 98
+   423.2 (475, 28, 17, 148, 807, 11, 40) 157/45 sections [11, 6, 8, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 96
+  most varied within 8
+   425.2 (481, 28, 17, 152, 777, 11, 41) 161/45 sections [11, 7, 8, 15] biggest 5 7 delight 23 [] 78s 0 stiff 4.0 false 100
+120 sets; 5678 8765 runs est method median under22 openings sections peal stiff false library index
+28 17 152 480 779 37 7 11 39 161/45 4.0 98 [] 16
+28 17 148 475 807 37 6 11 38 157/45 4.0 96 [] 62
