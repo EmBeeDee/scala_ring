@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.*;
  * Or: check, which tests the counting for the plan. MusicCompLib and the Scala library must be on the class path.
  *
  * Three more settings like kind: skip (a method whose work is not wanted, as a test on a problem with a known answer), and for pair, close
- * (how near a block must be to try every way, 8) and nodes (how long to spend on each one, 2000).
+ * (how near a block must be to try every way, 8) and nodes (how long to spend on each one, 200000; with 2000 it gives up on nearly all which need a full search).
  */
 public class MusicSearch
 {
@@ -902,7 +902,7 @@ public class MusicSearch
 	/** Tries every way of ringing the two courses which differ, in all the parts at once, for a block which is otherwise settled */
 	static class Finisher
 	{
-		static final int MOST_OPTIONS = 4000, MOST_NODES = Integer.getInteger("nodes", 2000);
+		static final int MOST_OPTIONS = 4000, MOST_NODES = Integer.getInteger("nodes", 200000);
 		static final Set<Long> seen = ConcurrentHashMap.newKeySet();
 		static final AtomicLong tried = new AtomicLong(), falseBlocks = new AtomicLong(), cannot = new AtomicLong(),
 				quick = new AtomicLong(), searched = new AtomicLong(), stopped = new AtomicLong(),

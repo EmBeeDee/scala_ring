@@ -92,7 +92,7 @@ Still open: exact peals with fewer than four whole courses, one substitution wit
 
 ## Annealing for simpler peals
 
-On 1 January 2027, `MusicSearch.java` was given more plans, and looked for peals with fewer substitutions than AB, or as few but no more than four leads of a method together. Each plan had between five minutes and half an hour, on one to four threads, mostly from 5024 to 5184 changes. None gave a new peal. They anneal, so none of this rules anything out: in about a minute the same program got no nearer than 4 to an exact peal without London, and there is one.
+On 1 January 2027, `MusicSearch.java` was given more plans, and looked for peals with fewer substitutions than AB, or as few but no more than four leads of a method together. Each plan had between five minutes and half an hour, on one to four threads, mostly from 5024 to 5184 changes; the plan with two differing courses then had another hour on eight. None gave a new peal. They anneal, so none of this rules anything out: in about a minute the same program got no nearer than 4 to an exact peal without London, and there is one.
 
 "Short" is false pairs of leads and missing pieces of work, added together.
 
@@ -118,7 +118,7 @@ EE-SSC'[LLLELLE]'SC-YO-OO-B-O'LYYO-L'E-EES-BBOBB-B-E-EOB-BO'[YCSYYCY]'O'B'O-OC-E
 EE-SSC'[ECL]'SC-YO-OO-B-O'LYYO-L'E-EES-BBOBB-B-E-EOB-BO'[CSYSSYC]'O'B'O-OC-EO |
 ```
 
-An exact finishing step tried every way to ring the two courses, in all the parts at once, for about 1.2 million blocks close to a peal. None could be finished. Nearly all were ruled out quickly, but about 10,000 had too many ways to try and it gave up on them. They were almost all of those which needed the full search, so a peal on this plan could easily have been missed.
+An exact finishing step tried every way to ring the two courses, in all the parts at once, for blocks close to a peal. In the first run, of about 1.2 million blocks, nearly all were ruled out quickly, but it stopped after 2,000 steps on each of the rest, and gave up on nearly all of those (about 10,000). The limit is now 200,000 steps. With that, a run of an hour from lines 35 to 45 of `near-simpler-peals.txt` tried about 1.27 million blocks, and made a full search of 15,183 of them. It gave up on 2, and none of the others could be finished. That only covers the blocks it reached, which began from similar callings, so it does not rule out the plan. The most musical block 1 short which it showed has music 437, and is line 46.
 
 ## The results
 
@@ -134,7 +134,7 @@ An exact finishing step tried every way to ring the two courses, in all the part
 | `found-musical-run.txt`, `found-overnight.txt` | The best on each calling from the later runs, among them Z, AA and AB |
 | `near-two-substitutions.txt`, `near-inserted-courses.txt` | True and round, but a few pieces of work short |
 | `seven-course-blocks.txt`, `balanced-three-notes-blocks.txt`, `musical-blocks-with-lessness-lead.txt`, `one-piece-short-four-notes.txt`, `one-short-three-notes-musical.txt`, `one-or-two-short-three-notes.txt` | Blocks only, one part each, some used as starting points |
-| `near-simpler-peals.txt` | The near misses from annealing for simpler peals, for `MusicSearch.java` to start from. Lines 1 to 34 have one course which differs by part, and lines 35 to 45 have two and are 1 short |
+| `near-simpler-peals.txt` | The near misses from annealing for simpler peals, for `MusicSearch.java` to start from. Lines 1 to 34 have one course which differs by part, and lines 35 to 46 have two and are 1 short |
 
 ## Building and running
 
