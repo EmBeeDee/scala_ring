@@ -1,0 +1,90 @@
+5152 23-Spliced Treble Dodging Major, one part, all the work, 161 different leads
+=================================================================================
+
+Found on 2 January 2027 by a repaired copy of AtwMethodFinder9, Mark's simulated annealing search of April 2015.
+
+As written, search 9 changes the composition in place and never puts it back when a move is rejected, so it wandered
+at random. The repair saves the position's slices (revSlices) before each move and restores them if it is rejected.
+This peal came from a test copy of the loop. Claude has since made the same repair in AtwMethodFinder9.scala itself.
+
+Plan:     Mythical Beasts (splice l1), with Lessness fixed as L
+Run:      12 threads, temperature 4 down to 0 over 15 minutes. This came from thread 6 after 546 seconds.
+Others:   3 more threads filled all 23 letters, in true atw 5152s, but none had 161 different leads. Two had 158 to 160.
+          The third had only 151 to 154, with Lessness as both L and W, so was really 22-spliced.
+          Search 9 does not check for repeated leads, or for the same method being used twice.
+Energy:   only the number of slices still to add, so nothing was done to choose musical methods.
+
+Proved by ringing it in full from the place notation: 5152 different changes, comes round, all the work.
+
+Methods in tdMajor.csv: L is Lessness S
+
+5152 changes, 156 changes of method, 39 bobs, 2 singles, music 111/23, 161 different leads
+
+53246  ITCHG-
+32546  TCHGLI-
+25346  CHG-
+25463  OWZYFs
+26453  DEBUNKs
+25463  R-
+25634  Y-
+26354  BUNKD-
+26543  KDEBUN-
+26435  UNKDEB-
+26354  E-
+23564  MPSVA-
+25634  FROWZ-
+25346  LIT-
+53246  L-
+52436  ZYFRO-
+24536  EBUNKD-
+45236  FROWZY-
+52436  W-
+54326  KDEB-
+43526  MPS-
+43265  SVAMP-
+43652  AMPS-
+46532  WZ-
+65432  ZYF-
+65324  FROWZY-
+65243  HGLITC-
+65432  ROW-
+54632  BUNKDE-
+46532  YFRO-
+45362  P-
+53462  AMPSV-
+34562  PSVAM-
+45362  SVAM-
+43652  V-
+43526  VA-
+35426  HGLIT-
+35264  GLITCH-
+35642  TCHGLI-
+35426  C-
+54326  UN-
+
+A c -56-1458-12-16-12-1458-16-78
+B c 58-36.1458-58-36.12-14.38.56-16.58
+C b 56-56.14-12.58.16-12-1258.34-36.18
+D e 36-38.14.56.12.58.36.12-34.1258-16-78
+E a -36-14-12-16.34-34.58-16-38
+F b -58-16-12.58.16-14-38-36-18
+G d -56.34.16-58.12.38-14-58.16-14.58
+H f -56-14-58.12.36-14-38-16-38
+I b -56-16.58-12.38-14-38-34-18
+K f -38-14.58.12.56.38-14-38-14-58
+L f -38-14-56-16-12-58-14-58
+M b -36-16-56-38-34-38-14-78
+N e 58-38.14-56-38-12-38.56-16.78
+O d 56-56.14-12.58.16-14-38.56-56.18
+P a 34.58-14-58-36.12-14.58-16-58
+R f 58-36.1458-56-16-14-58.12-56.18
+S b -56-1458-12-16-34-38.56-56.18
+T a -34-1458-12-38.14-14.38.16-16.38
+U g -58-14-58-38-14-58-56-38
+V f 56-36.1458-12.56.38.14-34.1258-56-58
+W f -38-14-12.58.36.12-14.58-56-78
+Y a -58-16.58-56.38-14-38-34-38
+Z b -34-16-58-16.34-14.58-56-18
+
+Half leads in order of letter, as read by AtwComposition(AtwPlan.MythicalBeasts, ...):
+-56-1458-12-16-12-1458-16-78 58-36.1458-58-36.12-14.38.56-16.58 56-56.14-12.58.16-12-1258.34-36.18 36-38.14.56.12.58.36.12-34.1258-16-78 -36-14-12-16.34-34.58-16-38 -58-16-12.58.16-14-38-36-18 -56.34.16-58.12.38-14-58.16-14.58 -56-14-58.12.36-14-38-16-38 -56-16.58-12.38-14-38-34-18 -38-14.58.12.56.38-14-38-14-58 -38-14-56-16-12-58-14-58 -36-16-56-38-34-38-14-78 58-38.14-56-38-12-38.56-16.78 56-56.14-12.58.16-14-38.56-56.18 34.58-14-58-36.12-14.58-16-58 58-36.1458-56-16-14-58.12-56.18 -56-1458-12-16-34-38.56-56.18 -34-1458-12-38.14-14.38.16-16.38 -58-14-58-38-14-58-56-38 56-36.1458-12.56.38.14-34.1258-56-58 -38-14-12.58.36.12-14.58-56-78 -58-16.58-56.38-14-38-34-38 -34-16-58-16.34-14.58-56-18

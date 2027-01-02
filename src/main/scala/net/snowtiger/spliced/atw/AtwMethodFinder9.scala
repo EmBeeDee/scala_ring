@@ -1,12 +1,33 @@
 package net.snowtiger.spliced.atw
 
-import net.snowtiger.spliced.atw.construct.{CompositionState, FinishedComposition, SearchPosition, SolutionOutputter}
+import net.snowtiger.spliced.atw.construct._
 
 import scala.util.Random
 
 /**
  * The simulated annealing algorithm applied to the results of a slalactite/stalagmite table build, i.e. running
  * across all possible methods for the composition. Uses fixed splices in natural splice order.
+ *
+ * <p>Bug fixed by Claude, January 2027. What Mark missed in 2015 is that {@link Composition} is mutable: randomMove()
+ * alters it in place and returns the same object, so in anneal() "state" and "newState" were one and the same. When a
+ * move was rejected, nothing put the composition back as it was. Every move therefore stuck, good or bad, the
+ * temperature had no effect, and the search was a random walk instead of an annealer. "best" was the same object too,
+ * so anneal() returned wherever it had ended up, not the best it had found, and tunnel() could never see an improvement.
+ *
+ * <p>Now a rejected move is undone, and "best" is a copy. A test version of this search with rejected moves undone went
+ * on to find a true 23-spliced on the Mythical Beasts plan: see atw/Atw23_search9_peal.txt.
+ *
+ * <p>Still to beware of: repeated leads. This search only makes sure that the rows are true, and that isn't enough. Two
+ * methods can share no rows in the composition, because they are rung to different coursing orders, and yet give a bell
+ * exactly the same blue line for a lead. An all the work peal should have 161 different leads, 7 for each of the 23
+ * methods, but neither randomMove() nor the energy knows about that. At worst the same method is used for two letters,
+ * as nothing prevents that either.
+ *
+ * <p>It does happen. In one test, four threads completed a true, all the work composition on the Mythical Beasts plan, but
+ * only one of them had 161 different leads. Two had between 158 and 160, and the other had Lessness twice, as L and as W,
+ * so was really only 22-spliced. Always check what this finds: {@link SolutionOutputter} counts the different leads and
+ * lists any repeats, and AtwComposition.isProved in the anneal package insists on all of them. The newer ClashAnnealer
+ * counts a shared lead as a clash, just like a false row, so steers away from them as it goes.
  *
  * @author mark
  */
@@ -22,6 +43,9 @@ class AtwMethodFinder9(nbells: Int) extends AtwMethodFinder8(nbells)
 
 	class Composition(searchPositions: Vector[SearchPosition]) extends CompositionState(searchPositions)
 	{
+		/** The position altered by the last move, and its slices before that move, so that it can be undone. */
+		private var lastMoved: Option[(SearchPosition, List[(RowArray, LeadSlice)])] = None
+
 		def seedFrom(solution: String): Unit =
 		{
 			val methods = new SolutionOutputter(solution).methods.map{_._2.head}
@@ -38,12 +62,29 @@ class AtwMethodFinder9(nbells: Int) extends AtwMethodFinder8(nbells)
 			finish //-music// + (200-mult.toInt)
 		}
 
-		/** Mutable, so returns this. */
-		def randomMove(): Composition =
+		/** Mutable: alters this composition in place. If the move is then rejected, {@link #undoMove} must be called. */
+		def randomMove(): Unit =
 		{
-			val i = Random.nextInt(searchPositions.size)
-			searchPositions(i).randomMove(searchPositions)
-			this
+			val position = searchPositions(Random.nextInt(searchPositions.size))
+			lastMoved = Some((position, position.revSlices))
+			position.randomMove(searchPositions)
+		}
+
+		/** Puts the composition back as it was before the last move. */
+		def undoMove(): Unit =
+		{
+			lastMoved.foreach{(p)=> p._1.revSlices = p._2}
+			lastMoved = None
+		}
+
+		/** A separate composition, which is not affected by later moves in this one. The method tables are shared. */
+		def copy: Composition =
+		{
+			new Composition(searchPositions.map{(pos)=>
+				val newPos = SearchPosition(pos.root)
+				newPos.revSlices = pos.revSlices
+				newPos
+			})
 		}
 
 		override def toString = energy+": "+super.toString
@@ -70,13 +111,14 @@ class AtwMethodFinder9(nbells: Int) extends AtwMethodFinder8(nbells)
 		}
 	}
 
-	def anneal(comp: Composition, kMax: Int) =
+	/** Returns the best composition found; the one passed in is not altered. */
+	def anneal(comp: Composition, kMax: Int): Composition =
 	{
 		def temperature(k: Int) = 4*(kMax - k).toDouble/kMax
 		//def temperature(k: Int) = 40*(kMax - k).toDouble/kMax
 
 		var k = 0
-		var state = comp
+		val state = comp.copy
 		var e = state.energy
 		var best = comp
 		var bestE = e
@@ -86,12 +128,11 @@ class AtwMethodFinder9(nbells: Int) extends AtwMethodFinder8(nbells)
 		while (k < kMax)
 		{
 			val t = temperature(k)
-			val newState = state.randomMove()
-			val newE = newState.energy
+			state.randomMove()
+			val newE = state.energy
 			if (acceptMove(e, newE, t))
 			{
 				nMoves+= 1
-				state = newState
 				e = newE
 				if (k>0 && k%1000000==0)
 				{
@@ -103,10 +144,14 @@ class AtwMethodFinder9(nbells: Int) extends AtwMethodFinder8(nbells)
 				}
 				if (newE <= bestE)
 				{
-					println("New best: "+(new FinishedComposition(newState)))
-					best = newState
+					println("New best: "+(new FinishedComposition(state)))
+					best = state.copy
 					bestE = newE
 				}
+			}
+			else
+			{
+				state.undoMove()
 			}
 			k+= 1
 		}
