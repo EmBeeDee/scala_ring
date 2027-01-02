@@ -50,7 +50,7 @@ A substitution is a stretch of leads rung differently in one part, or one course
 | AA | ATW17 | 5152 | 3 | 25 (22) | 17 | 143 | 112 | 4 | 11–39 |
 | AB | [ATW18](https://complib.org/composition/175831) | 5056 | 2 | 24 (24) | 15 | 115 | 106 | 7 | 16–33 |
 
-24 is the most 5678s there can be at the back. The best on fewest substitutions are V and AB. Of those with three, Z has the most music and W and Y the best mixture.
+24 is the most 5678s there can be at the back. The best of these on fewest substitutions are V and AB; there are now peals with one, if a few leads can have the tenors split (see below). Of those with three, Z has the most music and W and Y the best mixture.
 
 AB was made public on CompLib as ATW18 on 1 January 2027, the first of these to be published. CompLib and this table count its changes of method as 106. Counted round the peal, from the last lead back to the first as well, there are 107.
 
@@ -120,6 +120,29 @@ EE-SSC'[ECL]'SC-YO-OO-B-O'LYYO-L'E-EES-BBOBB-B-E-EOB-BO'[CSYSSYC]'O'B'O-OC-EO |
 
 An exact finishing step tried every way to ring the two courses, in all the parts at once, for blocks close to a peal. In the first run, of about 1.2 million blocks, nearly all were ruled out quickly, but it stopped after 2,000 steps on each of the rest, and gave up on nearly all of those (about 10,000). The limit is now 200,000 steps. With that, a run of an hour from lines 35 to 45 of `near-simpler-peals.txt` tried about 1.27 million blocks, and made a full search of 15,183 of them. It gave up on 2, and none of the others could be finished. That only covers the blocks it reached, which began from similar callings, so it does not rule out the plan. The most musical block 1 short which it showed has music 437, and is line 46.
 
+## One substitution, with a few leads of split tenors
+
+CompLib 149367, which Mark found in 2025, is 4448 changes with all the work. Yorkshire, Superlative and Cambridge are each rung in it as one whole course with the tenors split, one in each part, between two singles. The other 118 leads have the tenors together, and need only do the work of the other four methods. None of the searches above could find this, as they keep the tenors together throughout.
+
+`search/split-tenors` has two programs for this plan. On 2 January 2027 `OneCourse.java` found the first peals with only one substitution. This is the first, in 5184 changes:
+
+```
+L-LEC-OLLOB'L-OC'BLOL-OEOEO-B-L-L'BBB-BBB'EO-E'[CCCCCCC]'OOBB'SO'BE'EEEEE'E- |
+L-LEC-OLLOB'L-OC'BLOL-OEOEO-B-L-L'BBB-BBB'EO-E'[YYYYYYY]'OOBB'SO'BE'EEEEE'E- |
+L-LEC-OLLOB'L-OC'BLOL-OEOEO-B-L-L'BBB-BBB'EO-E'[SSSSSSS]'OOBB'SO'BE'EEEEE'E- |
+```
+
+The second has `LEY` for `LEC` in every part. Both are true with all the work, by two provers which share no code.
+
+| Peal | Changes | Music | Changes of method, round the peal | Longest run of a method | Leads of B, C, E, S, Y, L and O | Leads with the tenors split | Calls |
+|---|---|---|---|---|---|---|---|
+| With `LEC` | 5184 | 385 | 96 | 7 | 36, 13, 36, 10, 7, 27, 33 | 21 | 60 |
+| With `LEY` | 5184 | 383 | 96 | 7 | 36, 10, 36, 10, 10, 27, 33 | 21 | 60 |
+
+They have few leads of Cambridge, Superlative and Yorkshire, and those in the substitution are not spliced. `OneSection.java` looks for better ones: the leads which differ can be spliced, poor balance and long runs cost something, and the section can be made to vary in one part only.
+
+Of the sections which have Cambridge, Superlative and Yorkshire in one part each at every lead, only a whole course of each does all 147 pieces of their work. The best of the others do 141, so a spliced section needs some of the three methods in the rest of the block as well. With `-Deach=true` the search uses only these sections. So far it has come within two false pairs of leads of a peal, each counted once for its three copies, with a spliced section, 13 or more leads of each method and no more than four together. Varying one part only has come no nearer than 11 short, in 13 minutes. These searches anneal, so none of this rules anything out.
+
 ## The results
 
 | File | Contents |
@@ -134,6 +157,7 @@ An exact finishing step tried every way to ring the two courses, in all the part
 | `found-musical-run.txt`, `found-overnight.txt` | The best on each calling from the later runs, among them Z, AA and AB |
 | `near-two-substitutions.txt`, `near-inserted-courses.txt` | True and round, but a few pieces of work short |
 | `seven-course-blocks.txt`, `balanced-three-notes-blocks.txt`, `musical-blocks-with-lessness-lead.txt`, `one-piece-short-four-notes.txt`, `one-short-three-notes-musical.txt`, `one-or-two-short-three-notes.txt` | Blocks only, one part each, some used as starting points |
+| `one-substitution-peals.txt` | The two peals with one substitution, with 21 leads of split tenors |
 | `near-simpler-peals.txt` | The near misses from annealing for simpler peals, for `MusicSearch.java` to start from. Lines 1 to 34 have one course which differs by part, and lines 35 to 46 have two and are 1 short |
 
 ## Building and running
@@ -153,10 +177,13 @@ java search/whole-courses/VariedCourse.java check 1 8
 java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java AB 4 600 music=.008
 java -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java check
 java -Dkind=pair -cp "../target/classes;scala-library.jar" search/music/MusicSearch.java results/near-simpler-peals.txt#39+40+41 4 600 work=.8 run=.6 music=.001 least=7 most=162
+java -cp "../target/classes;scala-library.jar" search/split-tenors/OneCourse.java 4 600 moves=8
+java -Deach=true -cp "../target/classes;scala-library.jar" search/split-tenors/OneSection.java 4 1800 moves=1.5 each=13
 ```
 
 - `every-choice.py` takes the number of split methods, 1 to put a course in or 0 for none, the most leads in a part, the number of shares to cut each case into, how many to run at once, and a name for its files.
 - `VariedCourse.java` takes the methods of the varied course, the whole methods, the split method, the most leads in a part (280 is no limit) and the number of threads; or `sets`; or `check`, a test from 1 to 4 and the number of threads. It needs Java 16 or later.
+- `OneCourse.java` and `OneSection.java` take the number of threads, how many seconds to run, and any settings to change (they are listed at the top of each file); or `check`, their tests. `OneSection.java` can start from a file of peals or near misses (`from=`). They need the same class path as `MusicSearch.java`.
 - `MusicSearch.java` takes the peal to start from, or a file of near misses and the lines to use, the number of threads, how many seconds to run, and any settings to change (they are listed at the top of the file); or `check`, its test. `-Dkind=` chooses the plan: `both` (AB's, used if none is given), `exact`, `putin`, `differs` or `pair`. It needs this project compiled and the Scala library on the class path, and Java 21.
 - `long-run-musical.py` takes a name, the weight for music, a random seed and how many seconds to run.
 - `shake-good-callings.py` takes a name, the kind of start (`shake`, or `cold` to begin from nothing), then the same three. It needs a copy of `search/linked-blocks/donors` in the work folder.
